@@ -49,6 +49,29 @@ export const FEED_URL = "https://vfjofaniwtudzvadxpsd.supabase.co/functions/v1/r
  *  in race_pages.json next to this script (backend/race_pages.json, published as tools/race_pages.json in the Pages repo by
  *  backend/publish_legal.sh), which wins over this constant; the next run regenerates every page with it. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6821681201";
+/** b43 synlighet (#201, 2026-11-29): the race pages, the race index and the hubs open the approved custom product page "Lopp" in the
+ *  App Store (its ppid); guides and the site's home pages keep the default page. Only this one: never the Watch or Fråga coachen pages. */
+export const LOPP_PPID = "24e88f18-8938-4b37-8f6d-9247bff6c0be";
+/** b43 synlighet: the campaign each generated surface's App Store link carries (ct: lowercase, at most 40 characters; App Store Connect →
+ *  Analytics → Acquisition → Campaigns counts page views and downloads by it) and whether it opens the Lopp page. The site's own pages
+ *  carry theirs in their HTML (site-<lang>, kompis, grupp). */
+export const STORE_SURFACES = {
+  race: { ct: "lopp", ppid: LOPP_PPID }, index: { ct: "lopp-index", ppid: LOPP_PPID }, hub: { ct: "lopp-hub", ppid: LOPP_PPID }, guide: { ct: "guide", ppid: null },
+} as const;
+export type StoreSurface = keyof typeof STORE_SURFACES;
+/** App Store Connect's provider token (the pt= number of a campaign link): digits only. Anything else, the empty setting included, means
+ *  none: the links leave pt out and still open the app's page. */
+export const isProviderToken = (x: unknown): x is string => typeof x === "string" && /^\d{1,12}$/.test(x);
+/** An App Store link as a campaign link: ppid when given, pt only with a provider token, then ct and mt=8 (an app). */
+export function campaignUrl(base: string, o: { ct: string; pt?: string | null; ppid?: string | null }): string {
+  const u = new URL(base);
+  // the surface decides the product page: a ppid already in the base (appStoreUrl) never carries over to a surface on the default page
+  if (o.ppid) u.searchParams.set("ppid", o.ppid); else u.searchParams.delete("ppid");
+  if (isProviderToken(o.pt)) u.searchParams.set("pt", o.pt);
+  u.searchParams.set("ct", o.ct);
+  u.searchParams.set("mt", "8");
+  return u.toString();
+}
 /** The renderer's downloads, each with the SHA-256 of the file at that pinned address (review round 24): a file that is not exactly that
  *  one is never run or used, whatever the CDN serves. The wasm's hash is the npm package's own index_bg.wasm, the fonts' those jsDelivr
  *  lists for the package version. */
@@ -324,7 +347,7 @@ const T = {
     rights: "Arrangör eller rättighetsinnehavare? Begär ändring eller borttagning", officialName: "Officiellt namn",
     published: "Bana publicerad av arrangören på", elevAttribution: "Höjddata: Terrain Tiles (AWS Open Data) med data från bland annat SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED och 3DEP.",
     movedTitle: "Sidan har flyttat | Mila", moved: "Sidan har flyttat.", movedLink: "Till sidan",
-    store: "Hämta i App Store", nearbyH: "Fler lopp i närheten", organizer: "Arrangör",
+    store: "Hämta i App Store", findApp: "Sök på Mila coach i App Store", nearbyH: "Fler lopp i närheten", organizer: "Arrangör",
     disclaimer: "Uppgifterna kommer ur banfilen och arrangörens information. Kontrollera datum, starttider och regler hos arrangören.",
     disclaimerNoCourse: "Uppgifterna kommer från arrangörens information. Kontrollera datum, starttider och regler hos arrangören.",
     noCourse: "Banan publiceras inte som fil av arrangören, så här finns ingen karta eller höjdprofil. Banans sträckning finns hos arrangören.",
@@ -373,7 +396,7 @@ const T = {
     rights: "Organizer or rights holder? Ask for a change or a removal", officialName: "Official name",
     published: "Course published by the organizer on", elevAttribution: "Elevation data: Terrain Tiles (AWS Open Data), with data from SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED and 3DEP, among others.",
     movedTitle: "This page has moved | Mila", moved: "This page has moved.", movedLink: "Go to the page",
-    store: "Download on the App Store", nearbyH: "More races nearby", organizer: "Organizer",
+    store: "Download on the App Store", findApp: "Search for Mila coach in the App Store", nearbyH: "More races nearby", organizer: "Organizer",
     disclaimer: "Details come from the course file and the organizer's information. Check the date, start times and rules with the organizer.",
     disclaimerNoCourse: "Details come from the organizer's information. Check the date, start times and rules with the organizer.",
     noCourse: "The organizer does not publish the course as a file, so there is no map or elevation profile here. The organizer has the route.",
@@ -422,7 +445,7 @@ const T = {
     rights: "Veranstalter oder Rechteinhaber? Änderung oder Entfernung beantragen", officialName: "Offizieller Name",
     published: "Strecke vom Veranstalter veröffentlicht auf", elevAttribution: "Höhendaten: Terrain Tiles (AWS Open Data) mit Daten unter anderem aus SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED und 3DEP.",
     movedTitle: "Diese Seite ist umgezogen | Mila", moved: "Diese Seite ist umgezogen.", movedLink: "Zur Seite",
-    store: "Laden im App Store", nearbyH: "Weitere Läufe in der Nähe", organizer: "Veranstalter",
+    store: "Laden im App Store", findApp: "Im App Store nach Mila coach suchen", nearbyH: "Weitere Läufe in der Nähe", organizer: "Veranstalter",
     disclaimer: "Die Angaben stammen aus der Streckendatei und den Informationen des Veranstalters. Prüfe Datum, Startzeiten und Regeln beim Veranstalter.",
     disclaimerNoCourse: "Die Angaben stammen aus den Informationen des Veranstalters. Prüfe Datum, Startzeiten und Regeln beim Veranstalter.",
     noCourse: "Der Veranstalter veröffentlicht die Strecke nicht als Datei, daher gibt es hier keine Karte und kein Höhenprofil. Den Streckenverlauf findest du beim Veranstalter.",
@@ -471,7 +494,7 @@ const T = {
     rights: "Arrangør eller rettighetshaver? Be om endring eller fjerning", officialName: "Offisielt navn",
     published: "Løype publisert av arrangøren på", elevAttribution: "Høydedata: Terrain Tiles (AWS Open Data) med data fra blant annet SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED og 3DEP.",
     movedTitle: "Siden har flyttet | Mila", moved: "Siden har flyttet.", movedLink: "Til siden",
-    store: "Last ned fra App Store", nearbyH: "Flere løp i nærheten", organizer: "Arrangør",
+    store: "Last ned fra App Store", findApp: "Søk etter Mila coach i App Store", nearbyH: "Flere løp i nærheten", organizer: "Arrangør",
     disclaimer: "Opplysningene kommer fra løypefilen og arrangørens informasjon. Sjekk dato, starttider og regler hos arrangøren.",
     disclaimerNoCourse: "Opplysningene kommer fra arrangørens informasjon. Sjekk dato, starttider og regler hos arrangøren.",
     noCourse: "Arrangøren publiserer ikke løypa som fil, så her finnes verken kart eller høydeprofil. Løypetraseen finner du hos arrangøren.",
@@ -520,7 +543,7 @@ const T = {
     rights: "Arrangør eller rettighedshaver? Bed om ændring eller fjernelse", officialName: "Officielt navn",
     published: "Rute offentliggjort af arrangøren på", elevAttribution: "Højdedata: Terrain Tiles (AWS Open Data) med data fra bl.a. SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED og 3DEP.",
     movedTitle: "Siden er flyttet | Mila", moved: "Siden er flyttet.", movedLink: "Til siden",
-    store: "Hent i App Store", nearbyH: "Flere løb i nærheden", organizer: "Arrangør",
+    store: "Hent i App Store", findApp: "Søg efter Mila coach i App Store", nearbyH: "Flere løb i nærheden", organizer: "Arrangør",
     disclaimer: "Oplysningerne kommer fra rutefilen og arrangørens information. Tjek dato, starttider og regler hos arrangøren.",
     disclaimerNoCourse: "Oplysningerne kommer fra arrangørens information. Tjek dato, starttider og regler hos arrangøren.",
     noCourse: "Arrangøren offentliggør ikke ruten som fil, så her er hverken kort eller højdeprofil. Rutens forløb finder du hos arrangøren.",
@@ -569,7 +592,7 @@ const T = {
     rights: "Järjestäjä tai oikeuksien haltija? Pyydä muutosta tai poistoa", officialName: "Virallinen nimi",
     published: "Järjestäjän julkaisema reitti sivustolla", elevAttribution: "Korkeustiedot: Terrain Tiles (AWS Open Data), aineistoina muun muassa SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED ja 3DEP.",
     movedTitle: "Sivu on siirtynyt | Mila", moved: "Sivu on siirtynyt.", movedLink: "Siirry sivulle",
-    store: "Lataa App Storesta", nearbyH: "Lisää kisoja lähellä", organizer: "Järjestäjä",
+    store: "Lataa App Storesta", findApp: "Hae App Storesta: Mila juoksuvalmentaja", nearbyH: "Lisää kisoja lähellä", organizer: "Järjestäjä",
     disclaimer: "Tiedot ovat reittitiedostosta ja järjestäjän tiedoista. Tarkista päivä, lähtöajat ja säännöt järjestäjältä.",
     disclaimerNoCourse: "Tiedot ovat järjestäjän tiedoista. Tarkista päivä, lähtöajat ja säännöt järjestäjältä.",
     noCourse: "Järjestäjä ei julkaise reittiä tiedostona, joten tässä ei ole karttaa eikä korkeusprofiilia. Reitin kulku löytyy järjestäjältä.",
@@ -618,7 +641,7 @@ const T = {
     rights: "Organisateur ou ayant droit ? Demander une modification ou un retrait", officialName: "Nom officiel",
     published: "Parcours publié par l’organisateur sur", elevAttribution: "Données d’altitude : Terrain Tiles (AWS Open Data), avec notamment des données SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED et 3DEP.",
     movedTitle: "Cette page a été déplacée | Mila", moved: "Cette page a été déplacée.", movedLink: "Aller à la page",
-    store: "Télécharger dans l’App Store", nearbyH: "Autres courses à proximité", organizer: "Organisateur",
+    store: "Télécharger dans l’App Store", findApp: "Cherche Mila coach sur l’App Store", nearbyH: "Autres courses à proximité", organizer: "Organisateur",
     disclaimer: "Les informations proviennent du fichier du parcours et de l’organisateur. Vérifie la date, les heures de départ et le règlement auprès de l’organisateur.",
     disclaimerNoCourse: "Les informations proviennent de l’organisateur. Vérifie la date, les heures de départ et le règlement auprès de l’organisateur.",
     noCourse: "L’organisateur ne publie pas le parcours sous forme de fichier, il n’y a donc ici ni carte ni profil d’altitude. Le tracé est disponible auprès de l’organisateur.",
@@ -667,7 +690,7 @@ const T = {
     rights: "¿Organizador o titular de derechos? Solicitar un cambio o la retirada", officialName: "Nombre oficial",
     published: "Recorrido publicado por el organizador en", elevAttribution: "Datos de altitud: Terrain Tiles (AWS Open Data), con datos de SRTM, ArcticDEM, EU-DEM, GMTED2010, ETOPO1, NED y 3DEP, entre otros.",
     movedTitle: "Esta página se ha trasladado | Mila", moved: "Esta página se ha trasladado.", movedLink: "Ir a la página",
-    store: "Descárgalo en el App Store", nearbyH: "Más carreras cerca", organizer: "Organizador",
+    store: "Descárgalo en el App Store", findApp: "Busca Mila coach en el App Store", nearbyH: "Más carreras cerca", organizer: "Organizador",
     disclaimer: "Los datos proceden del archivo del recorrido y de la información del organizador. Comprueba la fecha, las horas de salida y el reglamento con el organizador.",
     disclaimerNoCourse: "Los datos proceden de la información del organizador. Comprueba la fecha, las horas de salida y el reglamento con el organizador.",
     noCourse: "El organizador no publica el recorrido como archivo, así que aquí no hay mapa ni perfil de altitud. El trazado está en la web del organizador.",
@@ -1395,6 +1418,10 @@ const storeBadge = (path: string, lang: Lang, url: string) => {
   const b = BADGE_LANGS.includes(lang) ? lang : "en";
   return `<a class="store" href="${esc(url)}"><img src="${esc(rel(path, `badges/app-store-${b}.svg`))}" alt="${esc(T[b].store)}" width="150" height="50"></a>`;
 };
+/** b43 synlighet (#201): the badge as the surface's campaign link, and under it one quiet line saying what to type in the App Store's
+ *  search (the site's small note style; no banner, no button). */
+const storeCta = (path: string, lang: Lang, ctx: Pick<Ctx, "appStore" | "appStorePt">, surface: StoreSurface) =>
+  `<div class="ctas">${storeBadge(path, lang, campaignUrl(ctx.appStore, { ...STORE_SURFACES[surface], pt: ctx.appStorePt }))}</div><p class="note find">${esc(T[lang].findApp)}</p>`;
 /** The languages whose badge artwork from Apple is in the site's badges/ (app-store-<lang>.svg); the others show the English badge, with
  *  its own words as the alt text, until Apple's localized artwork for them is added there (then add the language here). */
 const BADGE_LANGS: Lang[] = ["sv", "en", "de"];
@@ -1405,7 +1432,9 @@ const filterScript = `(()=>{const f=document.querySelector("form.filter");if(!f)
 
 // ------------------------------------------------------------------------------------------------------------- the pages
 
-type Ctx = { today: string; css: string; appStore: string; active: Race[]; slugs: Map<string, string>; ogImage: (r: Race | null, lang: Lang) => { image: string; large: boolean };
+type Ctx = { today: string; css: string; appStore: string;
+  /** b43 synlighet: App Store Connect's provider token for the campaign links (none = pt left out). */
+  appStorePt?: string | null; active: Race[]; slugs: Map<string, string>; ogImage: (r: Race | null, lang: Lang) => { image: string; large: boolean };
   /** The site has scene.js: the hero gets its scene in the browser. */
   sceneJs?: boolean;
   /** design-31: the site has its trail pictures (pictures/, from the app's own backdrops): hubs, indexes and guides end in a band. */
@@ -1461,7 +1490,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const official = displayName(r.name) !== r.name ? `<p class="meta">${esc(t.officialName)}${cl(lang)}${esc(r.name)}</p>` : "";
   const hero = `<div class="race-hero"${scene}><div class="eyebrow">${esc([t.races, country].filter(Boolean).join(" · "))}</div><h1>${esc(title)}</h1><p class="meta">${when}</p>${official}${org}
 <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`;
-  const button = `<div class="ctas">${storeBadge(path, lang, ctx.appStore)}</div><p class="brandline">${esc(t.brandLine)}</p>`;
+  const button = `${storeCta(path, lang, ctx, "race")}<p class="brandline">${esc(t.brandLine)}</p>`;
   const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p>${button}</div>`;
   const sections: string[] = [];
   // b40-lopptext: the coach's own text in the page's language when the register has one written from the race's current facts; then
@@ -1590,7 +1619,7 @@ export function indexPage(lang: Lang, page: number, pages: number, races: Race[]
   const countries = [...new Map(ctx.active.map((r) => [r.country_code ?? r.country ?? "", countryName(r, lang) ?? ""])).entries()].filter(([k]) => k).sort((a, b) => a[1].localeCompare(b[1], LOCALE[lang]));
   const filter = `<form class="filter" hidden aria-label="Filter"><label>${esc(t.filterDistance)}<select name="d"><option value="">${esc(t.all)}</option>${["a", "b", "c", "d"].map((b, i) => `<option value="${b}">${esc(t.buckets[i])}</option>`).join("")}</select></label><label>${esc(t.filterCountry)}<select name="c"><option value="">${esc(t.allCountries)}</option>${countries.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("")}</select></label></form><p id="nomatch" class="note" hidden>${esc(t.noMatch)}</p>`;
   const pager = pages > 1 ? `<nav class="pager" aria-label="${esc(t.pages)}">${page > 1 ? `<a href="${esc(rel(path, indexPath(lang, page - 1)))}" rel="prev">${esc(t.prev)}</a>` : ""}${Array.from({ length: pages }, (_, i) => i + 1).map((p) => p === page ? `<span aria-current="page">${p}</span>` : `<a href="${esc(rel(path, indexPath(lang, p)))}">${p}</a>`).join("")}${page < pages ? `<a href="${esc(rel(path, indexPath(lang, page + 1)))}" rel="next">${esc(t.next)}</a>` : ""}</nav>` : "";
-  const hero = `<div class="race-hero"><div class="eyebrow">${esc(t.races)}</div><h1>${esc(t.indexH1)}${page > 1 ? ` – ${esc(t.pageN(page))}` : ""}</h1><p class="lead">${esc(t.indexLead)}</p><p class="meta">${esc(t.count(total))}</p><div class="ctas">${storeBadge(path, lang, ctx.appStore)}</div><p class="brandline">${esc(t.brandLine)}</p><p class="note">${esc(t.notAffiliatedAll)}</p></div>`;
+  const hero = `<div class="race-hero"><div class="eyebrow">${esc(t.races)}</div><h1>${esc(t.indexH1)}${page > 1 ? ` – ${esc(t.pageN(page))}` : ""}</h1><p class="lead">${esc(t.indexLead)}</p><p class="meta">${esc(t.count(total))}</p>${storeCta(path, lang, ctx, "index")}<p class="brandline">${esc(t.brandLine)}</p><p class="note">${esc(t.notAffiliatedAll)}</p></div>`;
   // seo: the hubs on the first page (every other page reaches them through it)
   const browse = page === 1 ? hubNav(ctx.hubs ?? [], lang, path, S[lang].browseH) : "";
   const guides = page === 1 ? (ctx.guides ?? []).filter((g) => guideLangs(g).includes(lang)) : [];
@@ -2026,7 +2055,7 @@ export function hubPage(h: Hub, lang: Lang, ctx: Ctx): string {
   const intro = [s.hubIntro(rs.length), h.past ? HUB_HELD[lang](monthName(h.key, lang)) : "", h.about ? s.distAbout[h.about] : "", next ? s.hubNext(dateShort(next.next_date!, lang), raceTitle(next, lang)) : "",
     climbs.length >= 2 ? s.hubClimb(num(Math.min(...climbs), lang), num(Math.max(...climbs), lang)) : ""].filter(Boolean).join(" ");
   const item = (r: Race) => `<li><a href="${esc(rel(path, racePath(lang, ctx.slugs.get(r.id)!)))}">${esc(raceTitle(r, lang))}</a><span>${esc([held?.[r.id] ? cap(dateLong(held[r.id], lang)) : comingDate(r, today) ? cap(dateLong(r.next_date!, lang)) : t.noDateGroup, whereText(r, lang), kmText(r.km, lang), courseless(r) && !r.ascent ? null : `↑ ${num(r.ascent, lang)} m`].filter(Boolean).join(" · "))}</span></li>`;
-  const hero = `<div class="race-hero"><div class="eyebrow">${esc(t.races)}</div><h1>${esc(h.name[lang])}</h1><p class="lead">${esc(intro)}</p><div class="ctas">${storeBadge(path, lang, ctx.appStore)}</div><p class="brandline">${esc(t.brandLine)}</p></div>`;
+  const hero = `<div class="race-hero"><div class="eyebrow">${esc(t.races)}</div><h1>${esc(h.name[lang])}</h1><p class="lead">${esc(intro)}</p>${storeCta(path, lang, ctx, "hub")}<p class="brandline">${esc(t.brandLine)}</p></div>`;
   const list = `<section aria-labelledby="h-list"><h2 id="h-list">${esc(t.count(rs.length))}</h2><ul class="list">${rs.map(item).join("")}</ul></section>`;
   const more = hubNav((ctx.hubs ?? []).filter((x) => x.kind !== "city" || x.races[0].country_code === rs[0].country_code), lang, path, s.hubMore, h);
   const back = `<section><p><a href="${esc(rel(path, indexPath(lang)))}">${esc(t.allRaces)}</a></p><p class="note">${esc(t.notAffiliatedAll)}</p></section>`;
@@ -2119,7 +2148,7 @@ export function guidePage(g: Guide, lang: Lang, ctx: Ctx): string {
   const t = T[lang], doc = g[lang]!, path = guidePath(lang, g.slug[lang]!), langs = guideLangs(g);
   const alternates = Object.fromEntries(langs.map((l) => [l, guidePath(l, g.slug[l]!)])) as Partial<Record<Lang, string>>;
   const body = doc.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${b.p ? `<p>${esc(b.p)}</p>` : ""}${b.ul?.length ? `<ul>${b.ul.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`).join("");
-  const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p><div class="ctas">${storeBadge(path, lang, ctx.appStore)}</div><p class="brandline">${esc(t.brandLine)}</p></div>`;
+  const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p>${storeCta(path, lang, ctx, "guide")}<p class="brandline">${esc(t.brandLine)}</p></div>`;
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: doc.title, description: doc.description, inLanguage: lang, url: abs(path),
     ...(g.updated && isDay(g.updated) ? { dateModified: g.updated } : {}), image: [ctx.ogImage(null, lang).image],
     author: { "@type": "Organization", name: "Mila", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "Mila", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } } },
@@ -2183,7 +2212,10 @@ export const stable = (html: string) => {
   const main = /<main[ >][\s\S]*<\/main>/.exec(html)?.[0];
   const own = main ? [/<title>[\s\S]*?<\/title>/.exec(html)?.[0] ?? "", /<meta name="description" content="[^"]*">/.exec(html)?.[0] ?? "",
     ...(html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []), main].join("\n") : html;
-  return own.replace(/<span class="cd"[^>]*>[^<]*<\/span>/g, "").replace(/© \d{4} Mila/, "");
+  // b43 synlighet (#201): nor the App Store link's campaign (ct, pt, ppid) or the search line under the badge: a new campaign or provider
+  // token is no new content, so it moves no page's lastmod and sends nothing to IndexNow
+  return own.replace(/<span class="cd"[^>]*>[^<]*<\/span>/g, "").replace(/© \d{4} Mila/, "")
+    .replace(/(href="https:\/\/apps\.apple\.com\/[^"?]*)\?[^"]*"/g, '$1"').replace(/<p class="note find">[^<]*<\/p>/g, "");
 };
 async function readText(p: string): Promise<string | null> { try { return await Deno.readTextFile(p); } catch (e) { if (e instanceof Deno.errors.NotFound) return null; throw e; } }
 async function readBytes(p: string): Promise<Uint8Array | null> { try { return await Deno.readFile(p); } catch (e) { if (e instanceof Deno.errors.NotFound) return null; throw e; } }
@@ -2193,6 +2225,8 @@ const sameBytes = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.e
 export async function generate(o: { out: string; races: Race[]; ids?: Set<string>; today: string; png?: PngRenderer | null; appStore?: string; allowMassRemoval?: boolean; log?: (s: string) => void;
   /** seo: the App Store id (Smart App Banner), the IndexNow key (its file at the root), the guides (only approved ones are rendered). */
   appStoreId?: string | null; indexNowKey?: string | null; guides?: Guide[];
+  /** b43 synlighet: App Store Connect's provider token (race_pages.json "appStoreProviderToken"; empty = pt left out). */
+  appStoreProviderToken?: string | null;
   /** site-calm: draws a course's map (race_maps.ts mapRenderer); none: maps already there stay while their course does. */
   maps?: MapRenderer | null }): Promise<Report> {
   const out = o.out.replace(/\/+$/, ""), today = o.today, log = o.log ?? (() => {});
@@ -2254,6 +2288,7 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   const slugs = new Map(Object.entries(state.races).map(([id, s]) => [id, s.slug]));
   const css = minCss((await readText(`${out}/site.css`)) ?? FALLBACK_CSS) + minCss(RACE_CSS);
   const appStore = safeUrl(o.appStore, true) ?? APP_STORE_URL;
+  const appStorePt = isProviderToken(o.appStoreProviderToken) ? o.appStoreProviderToken : null;
 
   let written = 0;
   const put = async (rel: string, data: string | Uint8Array) => {
@@ -2313,7 +2348,7 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   const hubs = buildHubs(active, today), titles = new Map<string, string[]>();
   for (const r of active) { const k = pageTitle(r, "sv", false, today); titles.set(k, [...(titles.get(k) ?? []), r.id]); }
   const titleClash = new Set([...titles.values()].filter((ids) => ids.length > 1).flat());
-  const ctx: Ctx = { today, css, appStore, active, slugs, ogImage, hasMap, sceneJs: await exists("scene.js"), motionJs: await exists("motion.js"), besokJs: await exists("besok.js"), langJs: await exists("lang.js"), pictures: (await Promise.all(BAND_FILES.map((f) => exists(f)))).every(Boolean),
+  const ctx: Ctx = { today, css, appStore, appStorePt, active, slugs, ogImage, hasMap, sceneJs: await exists("scene.js"), motionJs: await exists("motion.js"), besokJs: await exists("besok.js"), langJs: await exists("lang.js"), pictures: (await Promise.all(BAND_FILES.map((f) => exists(f)))).every(Boolean),
     film: new Set((await Promise.all(LANGS.map(async (l) => (await Promise.all(FILM_FILES(l).map((f) => exists(f)))).every(Boolean) ? [l] : []))).flat()), appId: smartBannerMeta(o.appStoreId) ? o.appStoreId : null, hubs, titleClash, guides: o.guides };
 
   // 4. the race pages, and the pages of races that left; every indexed page's lastmod moves only when its content does
@@ -2482,12 +2517,15 @@ export function appMap(state: Pick<State, "races">): string {
   return JSON.stringify({ version: 1, races }) + "\n";
 }
 
-/** race_pages.json next to this script (published as tools/race_pages.json): the App Store link and id, and the IndexNow key. */
-export async function siteConfig(file = new URL("./race_pages.json", import.meta.url)): Promise<{ appStoreId: string | null; indexNowKey: string | null }> {
+/** race_pages.json next to this script (published as tools/race_pages.json): the App Store link and id, the IndexNow key and (b43
+ *  synlighet) App Store Connect's provider token for the campaign links, the one place both the race pages and the site's own pages
+ *  (site_banner.ts at publish) read it from; empty or not digits = none. */
+export async function siteConfig(file = new URL("./race_pages.json", import.meta.url)): Promise<{ appStoreId: string | null; indexNowKey: string | null; providerToken: string | null }> {
   try {
     const c = JSON.parse(await Deno.readTextFile(file));
-    return { appStoreId: smartBannerMeta(String(c?.appStoreId ?? "")) ? String(c.appStoreId) : null, indexNowKey: isIndexNowKey(c?.indexNowKey) ? c.indexNowKey : null };
-  } catch { return { appStoreId: null, indexNowKey: null }; }
+    return { appStoreId: smartBannerMeta(String(c?.appStoreId ?? "")) ? String(c.appStoreId) : null, indexNowKey: isIndexNowKey(c?.indexNowKey) ? c.indexNowKey : null,
+      providerToken: isProviderToken(c?.appStoreProviderToken) ? c.appStoreProviderToken : null };
+  } catch { return { appStoreId: null, indexNowKey: null, providerToken: null }; }
 }
 /** The guides' data file next to this script (race_pages_guides.json: a list of Guide); none when it is not there. Only entries with
  *  "approved": true ever become pages. */
@@ -2520,7 +2558,7 @@ if (import.meta.main) {
     // site-calm: the course maps, drawn at build time from OpenStreetMap (race_maps.ts); --no-maps keeps the maps that are there
     const maps = png && !args.includes("--no-maps") ? await mapRenderer(png, opt("--tmp")) : null;
     const r = await generate({ out, races: feed.races, ids: feed.ids, today, png, appStore: await configuredAppStore(), allowMassRemoval: args.includes("--allow-mass-removal"), log: console.warn,
-      appStoreId: cfg.appStoreId, indexNowKey: cfg.indexNowKey, guides: await configuredGuides(), maps });
+      appStoreId: cfg.appStoreId, appStoreProviderToken: cfg.providerToken, indexNowKey: cfg.indexNowKey, guides: await configuredGuides(), maps });
     // the changed addresses for the IndexNow step (--changed <file>: outside what the workflow commits)
     const changed = opt("--changed");
     if (changed) await Deno.writeTextFile(changed, r.changed.join("\n") + (r.changed.length ? "\n" : ""));

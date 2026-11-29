@@ -113,6 +113,8 @@ section>.eyebrow{margin-bottom:18px}
 .finale{text-align:center;padding:clamp(96px,14vw,180px) 0}
 .finale p{font-family:var(--display);font-weight:700;font-size:clamp(48px,8vw,104px);line-height:.95;margin:0;text-wrap:balance}
 .finale .ctas{justify-content:center}
+/* b43 synlighet (#201): the quiet line under the badge (what to type in the App Store's search) keeps the small note style here too */
+.finale p.find{font-family:inherit;font-weight:400;font-size:14px;line-height:1.5;margin:12px 0 0}
 
 /* Du i mitten (orbit, 2026-11-02): the runner in the centre, the coach as a ring around them, the eight areas of running around it; one
    picture on wide screens, the core and a list of cards from 860 px down. Orange = the runner, the accent = the coach; design-31: every
@@ -186,7 +188,7 @@ footer .provider{margin:16px 0 12px;color:var(--muted);font-size:13px}footer .pr
 html{scroll-behavior:smooth}
 .hero .eyebrow,.hero h1,.hero .tagline,.hero .lead{animation:rise .9s var(--ease) backwards}
 .hero h1{animation-delay:.08s}.hero .tagline{animation-delay:.22s}.hero .lead{animation-delay:.32s}
-.hero .ctas{animation:lift .9s var(--ease) .4s backwards}
+.hero .ctas,.hero .find{animation:lift .9s var(--ease) .4s backwards}
 .phones img{animation:lift 1.2s var(--ease) .15s backwards}.phones picture+picture img{animation-delay:.3s}
 .phones::before{animation:sunrise 2.6s ease-out backwards}
 .o-sweep{animation:sweep 48s linear infinite}

@@ -3,6 +3,8 @@
   "appStoreUrl": "https://apps.apple.com/app/id6821681201",
   "_noteAppStoreId": "Appens App Store-id (bara siffrorna i https://apps.apple.com/app/id…). Satt vid lanseringen; med id:t får alla sidor Apples Smart App Banner (loppsidorna vid nästa körning, webbplatsens egna sidor vid nästa publish_legal.sh).",
   "appStoreId": "6821681201",
+  "_noteAppStoreProviderToken": "App Store Connects leverantörsnummer för kampanjlänkarna (pt=…, bara siffror): App Store Connect → Analytics → Acquisition → Campaigns → Generate campaign link, siffran efter pt=. Tomt = länkarna utelämnar pt och fungerar ändå. Läses av loppsidorna och av webbplatsens egna sidor (site_banner.ts) vid nästa ./publish_legal.sh.",
+  "appStoreProviderToken": "",
   "_noteIndexNow": "IndexNow-nyckeln: offentlig med avsikt (filen /<nyckel>.txt i roten visar att sajten äger den). Byt den inte i onödan.",
   "indexNowKey": "63610914eef505b32ba8a34f4c06d8fd"
 }

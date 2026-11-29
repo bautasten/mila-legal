@@ -169,7 +169,7 @@
 
   // the names of the server's own vocabulary, in plain Swedish where the page shows them
   var NAMES = {
-    daily: "Dagens pass", review: "Veckogenomgång", plan: "Veckoplan", challenge: "Utmaning", gait: "Löpsteg", support: "Support", raceplan: "Loppplan",
+    daily: "Dagens pass", review: "Veckogenomgång", plan: "Veckoplan", challenge: "Utmaning", gait: "Löpteknik", support: "Support", raceplan: "Loppplan",
     racereadiness: "Loppberedskap", patterns: "Mönster", year: "Året", shoelife: "Skoliv", racepicks: "Loppförslag", mealplan: "Matplan", recipe: "Recept",
     recipesaved: "Sparade recept", cookbook: "Milas kokbok", avoidtags: "Kokboken: allergiorden", meal: "Måltid", runpair: "Duo: passpar", dailyprerun: "Duo: före passet", racejourney: "Loppresan", followq: "Följdfrågor",
     workout: "Pass", race: "Lopp", show: "Visa för någon", moment_shoe: "Sko", moment_milestone: "Milstolpe", moment_record: "Bästa insats", moment_mountain: "VO₂max-berget",
@@ -262,7 +262,9 @@
     commonPanels(d.common || null, d.not_measured);
   }
 
-  // the Kod tab: accounts in an offer-code period that do not pay after it; the small form (fewer than 5 accounts) is only the count
+  // the Kod tab: accounts in an offer-code period that do not pay after it; the small form (fewer than KOD_MIN accounts) is only the count
+  // KOD_MIN is the server's (_shared/kod.ts), sent with the data; 5 only for days stored before it was sent (b42-laga-fynd, #165)
+  function kodMin(x) { return num(x && x.min) || 5; }
   function kodTab(e) {
     var o = e.outcome || {}, pay = num(o.paying), left = num(o.left), end = num(o.ended);
     section("Kod", "konton vars senaste transaktion fortfarande är en erbjudandekod");
@@ -270,7 +272,7 @@
     tiles(c, [{ v: f0(e.in_code), l: "I kodperiod nu" }, { v: f0(end), l: "Koden slut, inget betalt efter" },
       { v: f0(pay), l: "Betalar efter koden", d: "räknas i Produktion" }, { v: f0(left), l: "Gick vidare efter koden, betalar inte nu", d: "räknas i Produktion" },
       { v: pay + left + end > 0 ? pct((pay + left) / (pay + left + end)) : "–", l: "Andel som gick vidare efter koden" }]);
-    if (e.small) { note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. Färre än 5 konton: bara antal visas, och de räknas fortfarande i Produktion."); return; }
+    if (e.small) { note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. Färre än " + f0(kodMin(e)) + " konton: bara antal visas, och de räknas fortfarande i Produktion."); return; }
     note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. De räknas inte i Produktion.");
     growthPanels(e.growth);
     moneyPanels(e.money, e.est);
@@ -308,10 +310,10 @@
     c.appendChild(days);
     c.appendChild(el("p", "analysis big", r.analysis || "Ingen analys den dagen (coachen kunde inte tillfrågas)."));
     note(c, "Dygnet " + r.day + " i svensk tid. Coachen skrev slutsatserna från siffrorna för båda byggena; de gäller hela rapporten (gemensamt). Admin- och granskarkonton är inte med. Önskemålens citat och korrläsningens exempel står bara i mejlet.");
-    // b41-kod-dash: the day's Kod as kept with the report (from 5 accounts not in App Store's numbers below; fewer: counts only)
+    // b41-kod-dash: the day's Kod as kept with the report (from KOD_MIN accounts not in App Store's numbers below; fewer: counts only)
     var kd = (r.numbers || {}).kod;
     if (kd) {
-      var kn = num(kd.in_code) + num(kd.ended), kc = card("Kod", kn >= 5 ? "erbjudandekoder: inte med i App Store nedan" : "erbjudandekoder: färre än 5, räknas i App Store nedan", 4);
+      var kn = num(kd.in_code) + num(kd.ended), km = kodMin(kd), kc = card("Kod", kn >= km ? "erbjudandekoder: inte med i App Store nedan" : "erbjudandekoder: färre än " + f0(km) + ", räknas i App Store nedan", 4);
       kc.appendChild(el("p", "sub", "I kodperiod nu " + f0(kd.in_code) + " · koden slut, inget betalt efter " + f0(kd.ended) + " · betalar efter koden " + f0(kd.paying) + " · gick vidare efter koden, betalar inte nu " + f0(kd.left)));
       if (kd.today) kc.appendChild(el("p", "sub", "Under dygnet: " + Object.keys(kd.today).map(function (k) { var l = KEYS.filter(function (x) { return x[0] === k; })[0]; return (l ? l[1] : k) + " " + f0(kd.today[k]); }).join(", ")));
       else if (kd.failed) kc.appendChild(el("p", "sub", "Kods dygn kunde inte räknas (App Store är ändå utan dem)."));

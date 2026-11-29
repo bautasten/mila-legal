@@ -2730,136 +2730,136 @@
  },
  "pages": {
   "/consumer-health-data.html": {
-   "hash": "2973badef11cb06e6c505ee7",
-   "lastmod": "2026-11-25"
+   "hash": "f714cc28e1d66e523f845a63",
+   "lastmod": "2026-11-29"
   },
   "/index-da.html": {
-   "hash": "4050c61d7cc53331e2e8d072",
-   "lastmod": "2026-11-27"
+   "hash": "d9ce98f3272650eacdc00896",
+   "lastmod": "2026-11-29"
   },
   "/index-de.html": {
-   "hash": "79bdd0e32ff1eb71ca371896",
-   "lastmod": "2026-11-27"
+   "hash": "bb7a958b1842a170e5d784ab",
+   "lastmod": "2026-11-29"
   },
   "/index-es.html": {
-   "hash": "04260cdcde1eb356221f5cb7",
-   "lastmod": "2026-11-27"
+   "hash": "ebcfb02c11edffa437b01d97",
+   "lastmod": "2026-11-29"
   },
   "/index-fi.html": {
-   "hash": "165505c61d73b2b7fa71061c",
-   "lastmod": "2026-11-27"
+   "hash": "7549764ade37c6c27f05624f",
+   "lastmod": "2026-11-29"
   },
   "/index-fr.html": {
-   "hash": "658a9c8890d82f7cf51149d6",
-   "lastmod": "2026-11-27"
+   "hash": "722233c86b4c61225030b486",
+   "lastmod": "2026-11-29"
   },
   "/index-nb.html": {
-   "hash": "5934292869ee895d41c78de4",
-   "lastmod": "2026-11-27"
+   "hash": "e78dd16f47da491583120bda",
+   "lastmod": "2026-11-29"
   },
   "/index.html": {
-   "hash": "6442dd55c1563838a4f9b274",
-   "lastmod": "2026-11-27"
+   "hash": "e787f72fc5d9861c97344839",
+   "lastmod": "2026-11-29"
   },
   "/privacy-da.html": {
-   "hash": "0b682f88ec787a3bc060ab25",
-   "lastmod": "2026-11-25"
+   "hash": "5e851d0ae2d36ed5f433f1f4",
+   "lastmod": "2026-11-29"
   },
   "/privacy-de.html": {
-   "hash": "e137d801518cff776242875b",
-   "lastmod": "2026-11-25"
+   "hash": "bf93c9c4580f918885db4b3b",
+   "lastmod": "2026-11-29"
   },
   "/privacy-en.html": {
-   "hash": "ab4443fc4e617de87a0b839b",
-   "lastmod": "2026-11-25"
+   "hash": "e3581627b8a4ae580d2b1adb",
+   "lastmod": "2026-11-29"
   },
   "/privacy-es.html": {
-   "hash": "f14ec238644b40a916e490c1",
-   "lastmod": "2026-11-25"
+   "hash": "6baac1a6f3c4d40a96893026",
+   "lastmod": "2026-11-29"
   },
   "/privacy-fi.html": {
-   "hash": "585b34cb0e6e0ba9a951731f",
-   "lastmod": "2026-11-25"
+   "hash": "62bc7c6681147d0fce2f315d",
+   "lastmod": "2026-11-29"
   },
   "/privacy-fr.html": {
-   "hash": "51fcdc945773aa4546e5c109",
-   "lastmod": "2026-11-25"
+   "hash": "1b79521baa8f927ced4d7adc",
+   "lastmod": "2026-11-29"
   },
   "/privacy-nb.html": {
-   "hash": "0dcdfdd4d2b6b1e13b3a4039",
-   "lastmod": "2026-11-25"
+   "hash": "521e487e570baeb64dc8135a",
+   "lastmod": "2026-11-29"
   },
   "/privacy.html": {
-   "hash": "67e51eeb3058ad561d315673",
-   "lastmod": "2026-11-25"
+   "hash": "7c7a689adb68bc1c1faaf6ca",
+   "lastmod": "2026-11-29"
   },
   "/support-da.html": {
-   "hash": "e0f6101222fb04405d02ee91",
-   "lastmod": "2026-11-24"
+   "hash": "a5fd9c1cae47569339944009",
+   "lastmod": "2026-11-29"
   },
   "/support-de.html": {
-   "hash": "2e3d486949bf25a82785c563",
-   "lastmod": "2026-11-24"
+   "hash": "e533bc7b068f60a0fa5bc2b8",
+   "lastmod": "2026-11-29"
   },
   "/support-es.html": {
-   "hash": "b81233b49c3125d70929d5de",
-   "lastmod": "2026-11-24"
+   "hash": "67f83775e5c9f4a5e391b804",
+   "lastmod": "2026-11-29"
   },
   "/support-fi.html": {
-   "hash": "6674ada90d6906b3d8f4cb3e",
-   "lastmod": "2026-11-24"
+   "hash": "eb1d2f2a92a4a86ee43c1a06",
+   "lastmod": "2026-11-29"
   },
   "/support-fr.html": {
-   "hash": "0372418f0b3b3859236cc50b",
-   "lastmod": "2026-11-24"
+   "hash": "1c3422f2055fc36e41b374e7",
+   "lastmod": "2026-11-29"
   },
   "/support-nb.html": {
-   "hash": "078e6a10340995f56a5a8c02",
-   "lastmod": "2026-11-24"
+   "hash": "e8f82f45f24eddc3751cbf98",
+   "lastmod": "2026-11-29"
   },
   "/support-sv.html": {
-   "hash": "9b7669042e8ae6fb7f3c4c49",
-   "lastmod": "2026-11-24"
+   "hash": "218823273c4bfacb0eefb26c",
+   "lastmod": "2026-11-29"
   },
   "/support.html": {
    "hash": "66ff6194961ade4d97e5f109",
    "lastmod": "2026-11-24"
   },
   "/sv.html": {
-   "hash": "3b0ca64c82e6d5042945a7db",
-   "lastmod": "2026-11-27"
+   "hash": "a076d9996fc2c01f14ef76c9",
+   "lastmod": "2026-11-29"
   },
   "/terms-da.html": {
-   "hash": "d61323f6799501682547c852",
-   "lastmod": "2026-11-25"
+   "hash": "3c6fc5d3506ffd038f34325d",
+   "lastmod": "2026-11-29"
   },
   "/terms-de.html": {
-   "hash": "cf89f93365139043755710b6",
-   "lastmod": "2026-11-25"
+   "hash": "ac89b7f54d55876789f982d2",
+   "lastmod": "2026-11-29"
   },
   "/terms-en.html": {
-   "hash": "85eba0a4dcc1a4a8e28ba557",
-   "lastmod": "2026-11-25"
+   "hash": "bcf8fc8f5bd28cb3293bf474",
+   "lastmod": "2026-11-29"
   },
   "/terms-es.html": {
-   "hash": "588da3cf632038d5043ed8e9",
-   "lastmod": "2026-11-25"
+   "hash": "6f2fd4e251b25b84754c443e",
+   "lastmod": "2026-11-29"
   },
   "/terms-fi.html": {
-   "hash": "4dd7740a58bbb5e43ef79c2f",
-   "lastmod": "2026-11-25"
+   "hash": "3c5076a0f6842e4994854815",
+   "lastmod": "2026-11-29"
   },
   "/terms-fr.html": {
-   "hash": "35b5741d5cef2104d893039c",
-   "lastmod": "2026-11-25"
+   "hash": "47afc4a1f3a0504cef7cd246",
+   "lastmod": "2026-11-29"
   },
   "/terms-nb.html": {
-   "hash": "567b7527b11b925d6abc7e73",
-   "lastmod": "2026-11-25"
+   "hash": "0e146bbdba1919c33e8530d0",
+   "lastmod": "2026-11-29"
   },
   "/terms.html": {
-   "hash": "b0e16cef99c0072501a7362e",
-   "lastmod": "2026-11-25"
+   "hash": "1fc28ad11d6e365d329bb761",
+   "lastmod": "2026-11-29"
   },
   "da/lob/": {
    "hash": "ad73588a6a46c9b91c6e40a0",

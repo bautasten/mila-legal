@@ -6,7 +6,7 @@
 
 - Runners aged 18 and over, from the first easy runs to marathons, ultras and trail races.
 - iPhone users. Mila has its own Apple Watch app; other watches and rings (for example Garmin, COROS, Suunto and Polar) work when their app syncs to Apple Health. Polar and Suunto can also be connected directly, and Mila works with COROS: runners can connect their COROS account in the app. No watch: runs recorded with the iPhone work too.
-- Mila requires a subscription (the monthly plan and the yearly plan paid upfront start with a free trial week in the App Store). It gives general training advice, not medical advice.
+- Mila requires a subscription (with a free trial week on the yearly plan in the App Store). It gives general training advice, not medical advice.
 
 ## What Mila does
 
@@ -33,6 +33,7 @@
 - [Mila (suomi)](https://milacoach.app/index-fi.html)
 - [Mila (français)](https://milacoach.app/index-fr.html)
 - [Mila (español)](https://milacoach.app/index-es.html)
+- [Download on the App Store](https://apps.apple.com/app/id6821681201)
 - [Races](https://milacoach.app/en/races/): courses, elevation profiles, pace tables and FAQs for the races in Mila's race register (Swedish: https://milacoach.app/lopp/, German: https://milacoach.app/de/laeufe/, Norwegian: https://milacoach.app/nb/lop/, Danish: https://milacoach.app/da/lob/, Finnish: https://milacoach.app/fi/kisat/, French: https://milacoach.app/fr/courses/, Spanish: https://milacoach.app/es/carreras/)
 - [Support and contact](https://milacoach.app/support.html) (also in Swedish, German, Norwegian, Danish, Finnish, French and Spanish: support-sv.html, support-de.html, support-nb.html, support-da.html, support-fi.html, support-fr.html, support-es.html)
 - [Privacy policy](https://milacoach.app/privacy-en.html)

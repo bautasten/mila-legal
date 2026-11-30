@@ -1598,6 +1598,12 @@
    "og": "0c91714a87cdce8da48ca808",
    "map": "da0fd349a07fe2c6"
   },
+  "c7f82056-cf22-4113-98fa-cf6fd58bedb1": {
+   "slug": "medio-maraton-valencia-trinidad-alfonso-zurich-21k",
+   "name": "Medio Maratón Valencia Trinidad Alfonso Zurich",
+   "first": "2026-11-30",
+   "og": "aa0849fb8ab59c564c2107d5"
+  },
   "6a77a035-fa02-48e2-95dd-8470810cc074": {
    "slug": "medtronic-twin-cities-marathon-42k",
    "name": "Medtronic Twin Cities Marathon",
@@ -2726,6 +2732,13 @@
    "name": "Zurich Maratón de Sevilla",
    "first": "2026-10-15",
    "og": "15e72f3d7f6cb07d20b897ae"
+  },
+  "af9e42c7-ad39-4b53-b3db-7c5134f84aa0": {
+   "slug": "zurich-rock-n-roll-running-series-madrid-maraton-42k",
+   "name": "Zurich Rock 'n' Roll Running Series Madrid – Maratón 42K",
+   "first": "2026-11-30",
+   "og": "9d2296c03fa97fbdbdf36daa",
+   "map": "373a5e46a2079a6c"
   }
  },
  "pages": {
@@ -2862,7 +2875,7 @@
    "lastmod": "2026-11-29"
   },
   "da/lob/": {
-   "hash": "2bbb707b0676fa86242f846f",
+   "hash": "82c2b160d1d88d5d0271961a",
    "lastmod": "2026-11-30"
   },
   "da/lob/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -2870,8 +2883,8 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "c43a260c4a9db1ce93e6c199",
-   "lastmod": "2026-11-26"
+   "hash": "1f32562d52ba22b070b62276",
+   "lastmod": "2026-11-30"
   },
   "da/lob/20-km-de-bruxelles/": {
    "hash": "af3f01a3f8ba6ccb8a3419b6",
@@ -3018,7 +3031,7 @@
    "lastmod": "2026-11-30"
   },
   "da/lob/behobia-san-sebastian-20k/": {
-   "hash": "e0f367e8f3cb06f281f710d0",
+   "hash": "c79afb511376973f2fcbad6e",
    "lastmod": "2026-11-30"
   },
   "da/lob/belfast-city-marathon-42k/": {
@@ -3062,7 +3075,7 @@
    "lastmod": "2026-11-27"
   },
   "da/lob/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "4e3955f0ea6ed719b67b6033",
+   "hash": "051f9ec34c7a873e908d7244",
    "lastmod": "2026-11-30"
   },
   "da/lob/birkebeinerlopet-21-km/": {
@@ -3126,207 +3139,207 @@
    "lastmod": "2026-11-27"
   },
   "da/lob/by/annecy/": {
-   "hash": "c8deaf3c61782d7be54908a2",
+   "hash": "9f391c3e5d6a65c1eb3fdfbb",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/arefjallen/": {
-   "hash": "85dedb2eea558e2bbb6c48cf",
+   "hash": "b6f888d66496fccb3a76988c",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/barcelona/": {
-   "hash": "cfdd954781ddb57b1f672562",
+   "hash": "ee7bb18e8f9410857ebfc07c",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/bastad/": {
-   "hash": "36ef3d3ed97b606287f31894",
+   "hash": "3e3150a4e0326b24df92c1ec",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/bergen/": {
-   "hash": "6b984feb333aa5557f76b899",
+   "hash": "a57af8c5e31fafaa4cb7cde5",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/berlin/": {
-   "hash": "9a0ad36cf93865947d4d4e63",
+   "hash": "723a42e660deb1f7df843a16",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/budapest/": {
-   "hash": "f55267d75c887f110157b557",
+   "hash": "df7493d45322819354f7eab1",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/cape-town/": {
-   "hash": "e8c924af2bce016c05c7401c",
+   "hash": "ee573c2f5bf9cfa14d50c62a",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/castellon-de-la-plana/": {
-   "hash": "dd2fe1e60f8c0293281a4992",
+   "hash": "6657a008d9a32693d509056b",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/courmayeur/": {
-   "hash": "6a0ce72df598c51c753a295d",
+   "hash": "a317401e53fb064dc58dfa85",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/goteborg/": {
-   "hash": "725f7ce1cd8ed0e4a2a78b0d",
+   "hash": "8d3508b623100bc869bfa392",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/hamburg/": {
-   "hash": "8bc3edfaade033bc38721615",
+   "hash": "52deec5678af7959dd98a01a",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/harnosand/": {
-   "hash": "237eabcc312c47c1f574c08e",
+   "hash": "9b1aed0a041a0d68753b9004",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/helsingborg/": {
-   "hash": "c871569515fbcba34c27e659",
+   "hash": "11271739d5faf42e903f11ba",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/helsingfors/": {
-   "hash": "b21d387da786b87739f9f8e0",
+   "hash": "dbc6c6f84b859f7486c9be5f",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/helsinki/": {
-   "hash": "17fe27bb58d564c19f8dcbb6",
+   "hash": "351cb0262c06c2266f1a05eb",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/holmestrand/": {
-   "hash": "bc485091e4b76afca662df24",
+   "hash": "994dfecda9831e2e59dd842f",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/jonkoping/": {
-   "hash": "9bf271be18ca42ba630519be",
+   "hash": "52952f077cce4a77386709eb",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/karlshamn/": {
-   "hash": "47069f4a08e290800fe8cccd",
+   "hash": "ac9bceb7c058dcb16f9a8434",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/katoomba/": {
-   "hash": "e7e598ec755404d0df949622",
+   "hash": "8ce2e0439a4487eb2ca0b825",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/knarvik/": {
-   "hash": "8494f018618f478622c7856c",
+   "hash": "ffe1e1bc10ab92361a6985f3",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/kobenhavn/": {
-   "hash": "0741247cfd6ac33a8d3167d5",
+   "hash": "5c621830c490b9a8364a2c63",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/lausanne/": {
-   "hash": "65db6f4e6cd5794e6c419f15",
+   "hash": "46f050acff1cc4fe1b17b754",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/llanberis/": {
-   "hash": "cc55f3445d6bdb3a86d40cae",
+   "hash": "2c56db9fcdbd14195e34ffbf",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/london/": {
-   "hash": "fbe7429fececaa4b0a276be5",
+   "hash": "2bea4df83dd4164faf9e0cd7",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/luzern/": {
-   "hash": "4e77e4b23ff4811aa4939998",
+   "hash": "f32b88951e2ecb50ffc2ea32",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/madrid/": {
-   "hash": "a5a3dfeb7dae84ba94f7fcfd",
+   "hash": "dd515c86713993b2313242ab",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/malmo/": {
-   "hash": "aea5cec18a718e9a55c7b536",
+   "hash": "93c7567c9199e4c616de44de",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/manchester/": {
-   "hash": "1625b29d80f2435da6f0f70b",
+   "hash": "2d22cc4efa88c91db4ae505d",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/milano/": {
-   "hash": "dbd0b673332c5f105e5867d0",
+   "hash": "be53b7f924523f5061ec1f5a",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/milngavie/": {
-   "hash": "b57d6712ebbf2ec3532f314a",
+   "hash": "bb4ffb7bb4bd343a8b26f6a9",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/odense/": {
-   "hash": "c0899b5087b28f143e2febe2",
+   "hash": "921df409703204771e3c6269",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/olympic-valley/": {
-   "hash": "a27d6f3503dfe4f3314cfc46",
+   "hash": "3e7086860682e391beb27de0",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/oslo/": {
-   "hash": "1e69bfb815b0a52d7d445ded",
+   "hash": "6d9bc1f3a40e442d52027868",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/oulu/": {
-   "hash": "3c29c6f0db65ac53d525302d",
+   "hash": "0faf14c6b2a75fbe7846093f",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/oxberg/": {
-   "hash": "c8ede55fe6de2c84e7c2d8ee",
+   "hash": "1d53ddbeb8793213e3af7172",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/paris/": {
-   "hash": "c8ce722eb6a0baad044550b8",
+   "hash": "c23e4da7f946dbdaf71d8bd1",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/philadelphia/": {
-   "hash": "553d26d0c703fca3e57d50d0",
+   "hash": "63424e2ed813c4a5c3107db3",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/reykjavik/": {
-   "hash": "7adb1614518870cc82701adc",
+   "hash": "f5c81c7fe1bdba4b54509a56",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/roma/": {
-   "hash": "5bd5cb993d57c4d8a279e594",
+   "hash": "9a84909b4b1ea67bb27e9d29",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/salen/": {
-   "hash": "4f9ed01a6caf2c2d6d8766e7",
+   "hash": "9c9368816093a42e9a310fa4",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/stavanger/": {
-   "hash": "d707012f48d405b2bfca0884",
+   "hash": "d4bae97edb2066695fbd88a6",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/stockholm/": {
-   "hash": "7a33f47d14c9875ba83dfd1e",
+   "hash": "57d6b9d8a948a2abe6978205",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/tisleifjorden/": {
-   "hash": "9e765da04a2e5a497595a416",
+   "hash": "3dcd8f78b21466442d7b5e89",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/tromso/": {
-   "hash": "11ea603cd61a111092587079",
+   "hash": "5e0803d137337dbd99860787",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/turku/": {
-   "hash": "660fd146c18442b6dac40f18",
+   "hash": "3fba5d826d70ad70af9ffcbc",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/uppsala/": {
-   "hash": "0b703372cf194e419b58da11",
+   "hash": "cf727c64979b98c435265fac",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/valencia/": {
-   "hash": "9f1e3d3ff9db740ca1498bfd",
+   "hash": "7f49bb3a4b67c0a360215940",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/wernigerode/": {
-   "hash": "36fa19a30b5cf3c4872a9d43",
+   "hash": "b96d0570f338895081622b9d",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/wien/": {
-   "hash": "6fb6c2474ec61abfe823cbe9",
+   "hash": "71f3ac9d97de437dbf4fa65f",
    "lastmod": "2026-11-30"
   },
   "da/lob/by/zurich/": {
-   "hash": "446512a3fbce6b3573df41ba",
+   "hash": "804803a9b2c35fdc61c4ecfd",
    "lastmod": "2026-11-30"
   },
   "da/lob/byd-singapore-international-marathon-presented-by-adidas-byd-marathon-42k/": {
@@ -3426,27 +3439,27 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/distance/10-km/": {
-   "hash": "49a4d973bb8e9918cf8768c5",
+   "hash": "f731bd13855b1e01f022b6a3",
    "lastmod": "2026-11-30"
   },
   "da/lob/distance/5-km/": {
-   "hash": "cce81636e8739ff1b435f14e",
+   "hash": "ea953c87e937136d0c628952",
    "lastmod": "2026-11-30"
   },
   "da/lob/distance/halvmaraton/": {
-   "hash": "f36d12f79e738def5f6d2d75",
+   "hash": "5dfceff4360140fabc71fe08",
    "lastmod": "2026-11-30"
   },
   "da/lob/distance/maraton/": {
-   "hash": "de4702988f70de2228ae11ad",
+   "hash": "e0fb7cf52973eebe3ed16089",
    "lastmod": "2026-11-30"
   },
   "da/lob/distance/trail/": {
-   "hash": "3f7da96857861a91ef273a9c",
+   "hash": "e0e317ec8a3e424c300a36b9",
    "lastmod": "2026-11-30"
   },
   "da/lob/distance/ultra/": {
-   "hash": "c9ab52c348bcc3e176d39a5e",
+   "hash": "ea7c5dc1b6e7dc431abbd05d",
    "lastmod": "2026-11-30"
   },
   "da/lob/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -3562,7 +3575,7 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "d3b4bb04ef823ab17bddf7b2",
+   "hash": "021b5768e6ee71b229a4dfa8",
    "lastmod": "2026-11-30"
   },
   "da/lob/fuji-mountain-race-toppbanan-21k/": {
@@ -3910,139 +3923,139 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/land/australien/": {
-   "hash": "02a62a844b7f7c835c7efd71",
+   "hash": "77557dcc30d28cdbc97883e3",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/belgien/": {
-   "hash": "9d2b5405ca8a339d79e51ccf",
+   "hash": "001ba64070cde3c6c405af27",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/brasilien/": {
-   "hash": "6b5310d5302f79198fe00100",
+   "hash": "9096e1c1f1f55e1817667e23",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/canada/": {
-   "hash": "dcb1f47f8cee90152e48f160",
+   "hash": "feb5c53e83f6ce97ca38248d",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/danmark/": {
-   "hash": "0c6b350f8f1e36aeceaf5f1a",
+   "hash": "e9f879395d51ad7592b439ed",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/finland/": {
-   "hash": "87f4a27d301d7a257de6dc84",
+   "hash": "7e73b08cf5f8456cca58a0d5",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/frankrig/": {
-   "hash": "5ddc12c10c1fd15d5989167b",
+   "hash": "ee5396872db8bca522a99233",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/graekenland/": {
-   "hash": "fd9016f5d2741ac8fc7ef4d8",
+   "hash": "312a57f4c80afd4de1394d8f",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/hongkong/": {
-   "hash": "4d6a7e16ccb936c7f9827552",
+   "hash": "4118fc362d6b7f1d6e8930c1",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/indien/": {
-   "hash": "b4aa1cf6d0b2e845f4a6beac",
+   "hash": "935698f9e0b10b92dcf8d804",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/irland/": {
-   "hash": "fba43ff082e530e412c2a640",
+   "hash": "8bc43b8870104ab82bf41f4c",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/island/": {
-   "hash": "593b256574095aa67af7ee8c",
+   "hash": "69b90745e1eea67a0c24506e",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/israel/": {
-   "hash": "a2c0e1d2c473385f11eff9d7",
+   "hash": "61f1c7b5cbe2aa718987484a",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/italien/": {
-   "hash": "3f75c37e52f0a67f9ffaa413",
+   "hash": "73b01c9929e984927212642a",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/japan/": {
-   "hash": "41d9d3ad71f40e2f88c8e7f4",
+   "hash": "c3f96b72ff41e1a2f812070d",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/kina/": {
-   "hash": "88159cfa207241fba2ee7949",
+   "hash": "cfd39f64e15604dc25679e95",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/kroatien/": {
-   "hash": "2d2f653506d6e2e13ff09c23",
+   "hash": "bd65a10727608c4edf4f072a",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/luxembourg/": {
-   "hash": "e8bc984463ed7aece25c0583",
+   "hash": "1ca669d92052e1643350429d",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/marokko/": {
-   "hash": "81e24061b73a6bf92486aebc",
+   "hash": "a7cc87280909660c35ff1cc3",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/nederlandene/": {
-   "hash": "56c2bf2b8ead0fa7a508dbba",
+   "hash": "973f74a1236ed07a924268be",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/new-zealand/": {
-   "hash": "09ac0d1cb65259ef5a0076dc",
+   "hash": "600d26b360c93b2291f7bdbe",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/norge/": {
-   "hash": "0741a76fc56e82b945bae549",
+   "hash": "aaee06a01e22617605eb6419",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/ostrig/": {
-   "hash": "441d24d4f4079ff95c3981b2",
+   "hash": "3d1b9c65e436e0c6c8e46279",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/polen/": {
-   "hash": "2732bcff5f979b0bf004b13a",
+   "hash": "95b1f6b930e9b86d6d4283f1",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/portugal/": {
-   "hash": "8bb5a575758c6a0b49d746f4",
+   "hash": "fbc56f2e130e2c6fbda2646e",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/schweiz/": {
-   "hash": "b9f1d0b4888ea67fe06913bc",
+   "hash": "71b6a521a20007a5f2df5fba",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/spanien/": {
-   "hash": "36107fbf2e3277fbeaca3b1e",
+   "hash": "7b07e79cbf247d86456a3e45",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/storbritannien/": {
-   "hash": "d465dcb96884373fe7333941",
+   "hash": "96ae35fddb003e27d34a6f2c",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/sverige/": {
-   "hash": "6d263afce278bdde40bbd2ee",
+   "hash": "29fb5b199dbf5d1e3515de78",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/sydafrika/": {
-   "hash": "61fa65339019deeb1bc9b5cd",
+   "hash": "4635e231f28e7aa030d49af1",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/sydkorea/": {
-   "hash": "468303fdb5ae39f4ae6e5d77",
+   "hash": "e3b7823f8b2ab29ab0a6b917",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/tyskland/": {
-   "hash": "f5077c1057ffd42bc98ae5f4",
+   "hash": "57a7a778f5c161ed590d0373",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/ungarn/": {
-   "hash": "39eb62e4b8c525db2463bda9",
+   "hash": "73aff42b0a250a5c34f5175e",
    "lastmod": "2026-11-30"
   },
   "da/lob/land/usa/": {
-   "hash": "56d13baeb9e067a5bd5ef219",
+   "hash": "69baa134f40162519cab19f1",
    "lastmod": "2026-11-30"
   },
   "da/lob/laugavegur-ultra-marathon-52k/": {
@@ -4114,55 +4127,55 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/maaned/2026-10/": {
-   "hash": "05c01f14b8b479568776a79e",
+   "hash": "8777db0d81df9964a3e19a69",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2026-11/": {
-   "hash": "f9b416c5f159a6c093c74535",
+   "hash": "36f3983bdb340c7ef895b827",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2026-12/": {
-   "hash": "d371f4d7f10472eb878a8007",
+   "hash": "4b81c4400cd40420be3d3c24",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-01/": {
-   "hash": "ba422f07e19f35977f55cc23",
+   "hash": "9b23f4ae17cf1a320fe842ad",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-02/": {
-   "hash": "380872a5624768d78953e76e",
+   "hash": "1b3f0836983c44f2c4687234",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-03/": {
-   "hash": "f3f2cceacdc54c35c345ff1c",
+   "hash": "b426db0f74bade995ca41699",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-04/": {
-   "hash": "0a26c7c03d7ea2c6ef9f223f",
+   "hash": "b85a7ee471f0790e875d893b",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-05/": {
-   "hash": "a5b495571d64d48f669afb57",
+   "hash": "052a0c5dbc74f000d3cd2876",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-06/": {
-   "hash": "0a9f40be346024978d2889ef",
+   "hash": "55f8d5149c8db4676199e5c3",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-07/": {
-   "hash": "a28a3bc938e0bc453f13d761",
+   "hash": "b53023743ffa408e27a34802",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-08/": {
-   "hash": "2187d712216df46eeaaf6800",
+   "hash": "07db611041ef238aab14fe1d",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-09/": {
-   "hash": "e3a0dbd4c42516fc4f74a313",
+   "hash": "2769c91ef007d51eaa2c2ee1",
    "lastmod": "2026-11-30"
   },
   "da/lob/maaned/2027-10/": {
-   "hash": "9843c0149c462278ec67c296",
+   "hash": "46e39255b991f3f02fe008a3",
    "lastmod": "2026-11-30"
   },
   "da/lob/mainova-frankfurt-marathon-42k/": {
@@ -4174,7 +4187,7 @@
    "lastmod": "2026-11-28"
   },
   "da/lob/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "25d3a769a325d5fb00eb70ce",
+   "hash": "6d8caf8ccb9197875c8e3e6a",
    "lastmod": "2026-11-30"
   },
   "da/lob/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -4264,6 +4277,10 @@
   "da/lob/media-maraton-de-bogota-mmb-21k/": {
    "hash": "debf5009232ee0c477b4c33e",
    "lastmod": "2026-11-26"
+  },
+  "da/lob/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "a9d38c98fcd7c1ed78239156",
+   "lastmod": "2026-11-30"
   },
   "da/lob/medtronic-twin-cities-marathon-42k/": {
    "hash": "e5866e0073cdd582a9ec6459",
@@ -4358,7 +4375,7 @@
    "lastmod": "2026-11-30"
   },
   "da/lob/movistar-madrid-medio-maraton-21k/": {
-   "hash": "b02b79b12569d49f3e12eaa7",
+   "hash": "c3da56c3b2536b2ac2bf16b6",
    "lastmod": "2026-11-30"
   },
   "da/lob/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -4590,11 +4607,11 @@
    "lastmod": "2026-11-27"
   },
   "da/lob/side/2/": {
-   "hash": "edcff972a650b7af36f28244",
+   "hash": "32d28a033de39b1980436581",
    "lastmod": "2026-11-30"
   },
   "da/lob/side/3/": {
-   "hash": "645cbc3dad69d8b1acffe0bf",
+   "hash": "6a9469bc072235dbd7b663e8",
    "lastmod": "2026-11-30"
   },
   "da/lob/sinister-7-ultra-100-miler-161k/": {
@@ -4610,8 +4627,8 @@
    "lastmod": "2026-11-26"
   },
   "da/lob/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "d2f94a1c802c7488c52250a0",
-   "lastmod": "2026-11-27"
+   "hash": "7c2b138b7d6e5e84abb27e98",
+   "lastmod": "2026-11-30"
   },
   "da/lob/spar-budapest-marathon-42-2-km/": {
    "hash": "19257ff46e81db3be88bf51c",
@@ -4706,7 +4723,7 @@
    "lastmod": "2026-11-26"
   },
   "da/lob/tenerife-bluetrail-110k/": {
-   "hash": "4fcb304b9a37ec362cdfe51a",
+   "hash": "4c5603e76ca8a1d9e703ed1f",
    "lastmod": "2026-11-30"
   },
   "da/lob/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -4762,7 +4779,7 @@
    "lastmod": "2026-11-26"
   },
   "da/lob/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "f969a23d5c26c72e28fb9850",
+   "hash": "03e164a288dc65581aa12908",
    "lastmod": "2026-11-30"
   },
   "da/lob/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -4786,7 +4803,7 @@
    "lastmod": "2026-11-25"
   },
   "da/lob/transvulcania-ultramarathon-73k/": {
-   "hash": "368f0449a954f00458bb31db",
+   "hash": "2d006f7bf162a9b269f109fa",
    "lastmod": "2026-11-30"
   },
   "da/lob/trek-matterhorn-ultraks-sky-49-km/": {
@@ -4798,7 +4815,7 @@
    "lastmod": "2026-11-27"
   },
   "da/lob/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "0d6c42265e6e4073a3e63d30",
+   "hash": "5d35b1807f7803cfad053fd9",
    "lastmod": "2026-11-30"
   },
   "da/lob/uddloppet-10-km/": {
@@ -4850,7 +4867,7 @@
    "lastmod": "2026-11-26"
   },
   "da/lob/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "7545c57329ae026b2d425c13",
+   "hash": "70ad22e78d8a8bd0f535ee89",
    "lastmod": "2026-11-30"
   },
   "da/lob/varruset-goteborg-5-km/": {
@@ -4946,7 +4963,7 @@
    "lastmod": "2026-11-25"
   },
   "da/lob/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "99a5d175c185605f7ca02b61",
+   "hash": "071d280db8edfd3ddb099d54",
    "lastmod": "2026-11-30"
   },
   "da/lob/zevenheuvelenloop-15-km/": {
@@ -4969,8 +4986,12 @@
    "hash": "ec63a470110152c19757b144",
    "lastmod": "2026-11-26"
   },
+  "da/lob/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "e68383d4b79c637e23aac456",
+   "lastmod": "2026-11-30"
+  },
   "de/laeufe/": {
-   "hash": "127a024ba74a08e6dc70ffe9",
+   "hash": "5ef015c0b57cf62f225d5141",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -4978,8 +4999,8 @@
    "lastmod": "2026-11-28"
   },
   "de/laeufe/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "693e23fce79adf3436302dc9",
-   "lastmod": "2026-11-26"
+   "hash": "99f6e3fa88307a29c9bc6293",
+   "lastmod": "2026-11-30"
   },
   "de/laeufe/20-km-de-bruxelles/": {
    "hash": "be433b5c802895b3cacc5e35",
@@ -5126,7 +5147,7 @@
    "lastmod": "2026-11-30"
   },
   "de/laeufe/behobia-san-sebastian-20k/": {
-   "hash": "29091d148842d896840945df",
+   "hash": "521e6eb2ee1a4de6b200536d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/belfast-city-marathon-42k/": {
@@ -5170,7 +5191,7 @@
    "lastmod": "2026-11-27"
   },
   "de/laeufe/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "0fecba354590f4612b806805",
+   "hash": "77d6ca181d1c4d1a3d9dc3e9",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/birkebeinerlopet-21-km/": {
@@ -5330,27 +5351,27 @@
    "lastmod": "2026-11-28"
   },
   "de/laeufe/distanz/10-km/": {
-   "hash": "fc1f8e45b407507b4c087c80",
+   "hash": "5ff2a22b14b0b2254f77af31",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/distanz/5-km/": {
-   "hash": "59b131ce6f1ad54214c7b7fd",
+   "hash": "0a0778ef65d3cd2ac4740881",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/distanz/halbmarathon/": {
-   "hash": "c3004c056e41545ffcc0da90",
+   "hash": "62e165bceb039859c1630092",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/distanz/marathon/": {
-   "hash": "e2d98d523f40be3b980e1eeb",
+   "hash": "bbc2afd1102d9c6b5e03524c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/distanz/trail/": {
-   "hash": "4fe1e9627fb18daf23ac09ef",
+   "hash": "01e25c938aa87667beda7757",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/distanz/ultra/": {
-   "hash": "3f000ea9bba7643a4d6bfb58",
+   "hash": "5d3cee27ff5a844f35b251a1",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -5466,7 +5487,7 @@
    "lastmod": "2026-11-28"
   },
   "de/laeufe/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "870ce1f0d385db69a60237e6",
+   "hash": "c49b0055acd4d2772318d275",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/fuji-mountain-race-toppbanan-21k/": {
@@ -5814,139 +5835,139 @@
    "lastmod": "2026-11-28"
   },
   "de/laeufe/land/australien/": {
-   "hash": "0fbdd5b807294df2b2c696de",
+   "hash": "585b75b843eea2529530da8f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/belgien/": {
-   "hash": "95e5b0474abb3750c24d3a7d",
+   "hash": "719ef8baea2a0c08f925adf2",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/brasilien/": {
-   "hash": "871bc2ec409c5d43866e8b7c",
+   "hash": "9f42596e8fc220ce7e657ab7",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/china/": {
-   "hash": "fcfd8e99a51b76034a36747b",
+   "hash": "e728cc2a00c94331f152cb81",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/danemark/": {
-   "hash": "da54878c97416cd74b8fb8f6",
+   "hash": "b5616fcf2e92ac38b9998d4d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/deutschland/": {
-   "hash": "53444b66ef69989fd1e6e15f",
+   "hash": "08cc0ab9ed44b24f03490811",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/finnland/": {
-   "hash": "93e933af7e567aa45f2032d3",
+   "hash": "e9ad76f9565b4f8edaad62e5",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/frankreich/": {
-   "hash": "c17a0d86993b1173d0638fce",
+   "hash": "9342e2a892d4d9acfb90d905",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/griechenland/": {
-   "hash": "c69cd7047081d7f3eab18996",
+   "hash": "430e937d607192659bdb011c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/hongkong/": {
-   "hash": "45b257850af0c975a5543da1",
+   "hash": "51ed5fae1c4240ba36b7a8cc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/indien/": {
-   "hash": "e1ad0f8ec293c8effd38875b",
+   "hash": "d5eec3609c4109fdef29dc5c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/irland/": {
-   "hash": "dc245696a0f21116290a6e2c",
+   "hash": "506003453214aa1174c82fab",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/island/": {
-   "hash": "d3c4c594e2b7f2e49948d82a",
+   "hash": "1b003f67e44ad311d2e269d8",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/israel/": {
-   "hash": "6ef673a566302f989fc64a43",
+   "hash": "7ec84c8a869bda16541152b1",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/italien/": {
-   "hash": "4d38dcd2a3c4545ac8b1a978",
+   "hash": "814bf6935d2a8a460f785c70",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/japan/": {
-   "hash": "e314206403ebba3d64e732c7",
+   "hash": "d62476c86dba3ce6ad736145",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/kanada/": {
-   "hash": "f97a95ac2a50bb499ac8f25c",
+   "hash": "9b2e59da239e83b12d91f0d1",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/kroatien/": {
-   "hash": "063ad4792d473ed116b7fcf6",
+   "hash": "4536ef5f9adcf39db6a5edc9",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/luxemburg/": {
-   "hash": "da7e185c4d1c7092557c65f6",
+   "hash": "7c2ac8ae734621589b788a0e",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/marokko/": {
-   "hash": "769cca4da8cb2bbb230e8d03",
+   "hash": "e8cc5d9ef73f20b095d19898",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/neuseeland/": {
-   "hash": "d079589d67004cea2b286473",
+   "hash": "b525d0eead75374e1af095df",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/niederlande/": {
-   "hash": "fa84e58fe88f73608e2a87ef",
+   "hash": "5b4cdf5b8aebacc28dea62ff",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/norwegen/": {
-   "hash": "d185b9e6e8479db0eae6a1c0",
+   "hash": "6cee3d8be8dc99d75806bb17",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/osterreich/": {
-   "hash": "10d5f8530f885c22d2f9328e",
+   "hash": "c5b5bf238088c715f8e5dd14",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/polen/": {
-   "hash": "8f24e16f73f24b46907caa93",
+   "hash": "8944adcebdb9c1eda3e47f00",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/portugal/": {
-   "hash": "36cdf39d9bfbc36ff00527ea",
+   "hash": "f8252b067663383318892d45",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/schweden/": {
-   "hash": "19c25b0de53656195592c607",
+   "hash": "a64008b7865731bba4f92c8f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/schweiz/": {
-   "hash": "4f915513b2f9b1e0e288c30f",
+   "hash": "6431591ab7f339ecf56ec2a7",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/spanien/": {
-   "hash": "453c209623b99867863cda1a",
+   "hash": "9bf2d9800d83d87ca91de73f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/sudafrika/": {
-   "hash": "b470bf68fde3d0fb3d7a9ac5",
+   "hash": "01718d0b94344825f7ff196e",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/sudkorea/": {
-   "hash": "35b42268fd090ce523930509",
+   "hash": "8a158870f98c473485609f47",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/ungarn/": {
-   "hash": "5d7f154f1921a6c77bb38b0c",
+   "hash": "cd7fe2b7d934e4172d7707c0",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/vereinigte-staaten/": {
-   "hash": "5571ca692aec932069c3ecaa",
+   "hash": "0dad0f3db0ef16d98ce5f59d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/land/vereinigtes-konigreich/": {
-   "hash": "4daf2908b305f6d278218114",
+   "hash": "9715fe9ea31e72a3105536be",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/laugavegur-ultra-marathon-52k/": {
@@ -6026,7 +6047,7 @@
    "lastmod": "2026-11-28"
   },
   "de/laeufe/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "bfe323160c68849376da20d9",
+   "hash": "c5660c9d60c25247e84f6160",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -6117,6 +6138,10 @@
    "hash": "54521d46316d963926b70deb",
    "lastmod": "2026-11-26"
   },
+  "de/laeufe/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "3449ae6fd5e2a23bbef747ac",
+   "lastmod": "2026-11-30"
+  },
   "de/laeufe/medtronic-twin-cities-marathon-42k/": {
    "hash": "325650de380546fb029eaa2f",
    "lastmod": "2026-11-26"
@@ -6198,55 +6223,55 @@
    "lastmod": "2026-11-27"
   },
   "de/laeufe/monat/2026-10/": {
-   "hash": "2ae8cd131e6afe530bb3ddce",
+   "hash": "1273e13900e45e33ba3b15e4",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2026-11/": {
-   "hash": "dcdae2d3fe529cacbd9949f9",
+   "hash": "526b85a3fd88a587ff24f777",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2026-12/": {
-   "hash": "a5423f1356f6bc9646496cbe",
+   "hash": "034a505ffaa1b2f4c27243d6",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-01/": {
-   "hash": "41155d1308f2898b662bc3e7",
+   "hash": "a2322f42bbe6fe3cc53d6892",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-02/": {
-   "hash": "5b1283c4f9ec4464a26a3755",
+   "hash": "9cb152d53083608076f5000d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-03/": {
-   "hash": "90f3ae38c7872f08e0880c3c",
+   "hash": "868e3a36cd5402c6963875cd",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-04/": {
-   "hash": "c9f00f07362d0a061e07f453",
+   "hash": "56b9ae8f7b47d896dde6a4c4",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-05/": {
-   "hash": "087e814f432f2a66be9351de",
+   "hash": "89ccce87d27d3bf0c8d334cc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-06/": {
-   "hash": "f9df3201192d16f6ea262a54",
+   "hash": "df786b5ceb842bf9619cbdd9",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-07/": {
-   "hash": "e11148edda46e4dab9f9faa3",
+   "hash": "f87e9255e777f5b6babb0b75",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-08/": {
-   "hash": "cdd6c774ea1248471fec1552",
+   "hash": "de9df9f9ff1c888dfa8153dc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-09/": {
-   "hash": "feb18aee277a9b6ec562fa0b",
+   "hash": "ec5039a78aa0f28e5909bd10",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/monat/2027-10/": {
-   "hash": "adda8f5fad791be658b0d726",
+   "hash": "2b4b1af8da17e04b0d4c8366",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/montane-lakeland-100-164k/": {
@@ -6262,7 +6287,7 @@
    "lastmod": "2026-11-30"
   },
   "de/laeufe/movistar-madrid-medio-maraton-21k/": {
-   "hash": "f3365c36c5a23a693dec04e5",
+   "hash": "b51177d7c0a49df99b6bffe8",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -6478,11 +6503,11 @@
    "lastmod": "2026-11-25"
   },
   "de/laeufe/seite/2/": {
-   "hash": "9e9986341fcd7715c59eac61",
+   "hash": "6e711b60daa2ed0c6c2f3563",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/seite/3/": {
-   "hash": "1e35b7b2a643714d170c9cee",
+   "hash": "0bd94badd1137207e3cfd9ec",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/semi-de-paris-21k/": {
@@ -6514,8 +6539,8 @@
    "lastmod": "2026-11-26"
   },
   "de/laeufe/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "63173b308f6ff2d0b8abf881",
-   "lastmod": "2026-11-27"
+   "hash": "19bae8adf4003d8fbca9b5ec",
+   "lastmod": "2026-11-30"
   },
   "de/laeufe/spar-budapest-marathon-42-2-km/": {
    "hash": "77ee0557f9b9a802eb0e7dd4",
@@ -6538,207 +6563,207 @@
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/annecy/": {
-   "hash": "41ae1086546621eeecaaa4d2",
+   "hash": "f482f311abc9b7cb58232323",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/arefjallen/": {
-   "hash": "730acd8bc0534b21f3b99d77",
+   "hash": "cfeb3c7c11a14c5046bb38df",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/barcelona/": {
-   "hash": "5f5f5d1fd6945a37747b7857",
+   "hash": "841f6a123ff509985e777052",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/bastad/": {
-   "hash": "4ea2bae7ec4016e005310412",
+   "hash": "fc2e4f3a20ffdc96988ce29d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/bergen/": {
-   "hash": "1a776731e062b0b473fb7bc0",
+   "hash": "e07d6c5ded006d3030b6f048",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/berlin/": {
-   "hash": "44b113748a77458b4a8dd43f",
+   "hash": "0eff7601104aac8f4e9fd87b",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/budapest/": {
-   "hash": "4909ec3b56a49f05c820fd30",
+   "hash": "3114171c80c91827a4c74f6a",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/cape-town/": {
-   "hash": "a45dac154a5d40aa8c0d6506",
+   "hash": "b65b8d879101d0c16818794e",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/castellon-de-la-plana/": {
-   "hash": "4e32caf595a1e69588b0d41d",
+   "hash": "9298f3890adcd418178d4a49",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/courmayeur/": {
-   "hash": "924e4139a5709debc9c57aa1",
+   "hash": "c068d9ed7f3cd477598aed6c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/goteborg/": {
-   "hash": "f9fb661c2fd99359d425b1ad",
+   "hash": "4faed3ce0d434f6bc9a16d60",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/hamburg/": {
-   "hash": "afed4278d5dd084025b6648f",
+   "hash": "1b6a1ccf81323df0a3521c9a",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/harnosand/": {
-   "hash": "d2cd54d9f30c603984943f83",
+   "hash": "acecc0a7b7285cc7b0d9e146",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/helsingborg/": {
-   "hash": "067c2ea2760e54aad8476cfd",
+   "hash": "d204bbe631a35d773af3b902",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/helsingfors/": {
-   "hash": "36c1224852aefa5a9e396c40",
+   "hash": "433cd270fd650abda3f5b9e0",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/helsinki/": {
-   "hash": "8ec4fee8aa52789f3df21dcc",
+   "hash": "d7a396c164d7e1f71e72c4c6",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/holmestrand/": {
-   "hash": "42a60e2d76a51d5c78ebc52e",
+   "hash": "9eda376aeb0c14b9831d4de0",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/jonkoping/": {
-   "hash": "287c3bbad82043af7031f9db",
+   "hash": "86ab7fbea0f647e365c82b9c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/karlshamn/": {
-   "hash": "0b117b838ee154f83db3ebcd",
+   "hash": "30690c73c722e40139b39432",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/katoomba/": {
-   "hash": "bfa5c208c217e2f331fb38d8",
+   "hash": "aa09736063f04ebdcf0d510f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/knarvik/": {
-   "hash": "ffa0cb74cd9f9ce82c829590",
+   "hash": "ccea9bcbcd4994e80ab14b15",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/kobenhavn/": {
-   "hash": "058ab478282cf73fa078227f",
+   "hash": "6d6c0045cffb1022a37559cc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/lausanne/": {
-   "hash": "84e9a72909a994857664b716",
+   "hash": "20cec8105a217a6ea90bbd5d",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/llanberis/": {
-   "hash": "67ef30d692b88a1676997d9a",
+   "hash": "b21ac1d4322213bac5112795",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/london/": {
-   "hash": "9f86a8ff95a4221f6a633ed7",
+   "hash": "4e072213255a9a9eff68ba84",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/luzern/": {
-   "hash": "04f999207b42c6d446ebae0b",
+   "hash": "125e9a922f394ca5be65f6d0",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/madrid/": {
-   "hash": "5dd118ad475ae85fd6e53642",
+   "hash": "45bc0097abed0f5f17e06cf3",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/malmo/": {
-   "hash": "c34e12a82ba42f32cc097122",
+   "hash": "b7a546a70d6573bb1d93570e",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/manchester/": {
-   "hash": "9f693e4b86bbaaa0dbedc99f",
+   "hash": "b08c4062078bb6cdd7604a0c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/milano/": {
-   "hash": "cd9e4e41f6bd87eb5e5b5384",
+   "hash": "65ebccf44afc95b0f4e01428",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/milngavie/": {
-   "hash": "84a8064333926929f2ac0689",
+   "hash": "0a98af3e58236a470b1e868b",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/odense/": {
-   "hash": "7e3a0871cc219a88c71f0132",
+   "hash": "1d0bd6215eced983a8d23c9a",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/olympic-valley/": {
-   "hash": "375f38628f06871270b60b9a",
+   "hash": "33b43e0f665a5363ed3d74ed",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/oslo/": {
-   "hash": "cb414cd947929d95631e08b0",
+   "hash": "78e7fc219a03f6303c2b3758",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/oulu/": {
-   "hash": "6b51ec01621d0fd55ef9ee19",
+   "hash": "36a812cbe08fe40410ad8331",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/oxberg/": {
-   "hash": "e888853bc5671530114468eb",
+   "hash": "e55cebf0835f9689a129bb47",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/paris/": {
-   "hash": "a0f8b366b1cbcb4ff9011971",
+   "hash": "0c30fea2bb0265ca70110fd8",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/philadelphia/": {
-   "hash": "36e7471dd3e53b06ae41c43f",
+   "hash": "84decd90c14a6eecf644af89",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/reykjavik/": {
-   "hash": "48d78a9fd54d39453eae99d9",
+   "hash": "226844729061d146f5ed069c",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/roma/": {
-   "hash": "632defa73be25496f301f4dd",
+   "hash": "b5496fbab77884f33fbffe8b",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/salen/": {
-   "hash": "5c240eb6c68d1db76de439bb",
+   "hash": "f637e23e3897a587953e5b9f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/stavanger/": {
-   "hash": "28d3f50ab6d9c8619bc196c7",
+   "hash": "c8a7838e0107671a29f08791",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/stockholm/": {
-   "hash": "30e73be334796e43a7da535a",
+   "hash": "d5bc7f30769f96a1fa9d0b29",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/tisleifjorden/": {
-   "hash": "50a22dd3c408dcf02fedcae0",
+   "hash": "d2d273ab708beca210657dd5",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/tromso/": {
-   "hash": "ee49a0d67e95f2bbc272c358",
+   "hash": "a5248bd1b1c86ae378a98750",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/turku/": {
-   "hash": "9854f029d1e903ec0f68b491",
+   "hash": "6cc12fde5239a4293d77dcbc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/uppsala/": {
-   "hash": "e83b64dcb8136e12ec6f4424",
+   "hash": "17a4aa78b1aa576521641bb2",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/valencia/": {
-   "hash": "80c67551d1c38e318ac12f8f",
+   "hash": "c17d0e6db9dcefdec50933d7",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/wernigerode/": {
-   "hash": "7d141d5b5704d654bd6476ab",
+   "hash": "a912c1f39905b3a6eddf63fc",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/wien/": {
-   "hash": "0a9a224c909020c8d595530c",
+   "hash": "be5d21613d03c2d7aa27cf39",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/stadt/zurich/": {
-   "hash": "3a120058c84225dbded318ef",
+   "hash": "0f171918417ec632bb444b78",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/standard-chartered-hong-kong-marathon-marathon-42-195-km/": {
@@ -6814,7 +6839,7 @@
    "lastmod": "2026-11-26"
   },
   "de/laeufe/tenerife-bluetrail-110k/": {
-   "hash": "31436ef3180f9dcd4698452e",
+   "hash": "05e36b0db5d2751f16996b22",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -6870,7 +6895,7 @@
    "lastmod": "2026-11-26"
   },
   "de/laeufe/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "3424a8f02951da9cfef5cfb0",
+   "hash": "7cf1b760f51169df3f3c512f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -6894,7 +6919,7 @@
    "lastmod": "2026-11-25"
   },
   "de/laeufe/transvulcania-ultramarathon-73k/": {
-   "hash": "584777b5e4dc79cda720f6c3",
+   "hash": "cb110d0e763c824d8c377469",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/trek-matterhorn-ultraks-sky-49-km/": {
@@ -6906,7 +6931,7 @@
    "lastmod": "2026-11-27"
   },
   "de/laeufe/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "a721cca5afe4f1f08a3e5a02",
+   "hash": "c42d5fa72ad30691d286d72f",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/uddloppet-10-km/": {
@@ -6958,7 +6983,7 @@
    "lastmod": "2026-11-26"
   },
   "de/laeufe/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "ed6f856b1b0e1b437114aa29",
+   "hash": "e251a04485d5d26a7b2f8694",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/varruset-goteborg-5-km/": {
@@ -7054,7 +7079,7 @@
    "lastmod": "2026-11-25"
   },
   "de/laeufe/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "0fd65c8b457dce025d696bc3",
+   "hash": "263be15e66b6da8346676256",
    "lastmod": "2026-11-30"
   },
   "de/laeufe/zevenheuvelenloop-15-km/": {
@@ -7076,6 +7101,10 @@
   "de/laeufe/zurich-maraton-de-sevilla-42k/": {
    "hash": "0744272eb283080101c7fa84",
    "lastmod": "2026-11-26"
+  },
+  "de/laeufe/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "4b3ffab8fa293886600306b2",
+   "lastmod": "2026-11-30"
   },
   "de/ratgeber/dein-erster-wettkampf/": {
    "hash": "68257e8a107b7de050b4ad4e",
@@ -7126,7 +7155,7 @@
    "lastmod": "2026-11-24"
   },
   "en/races/": {
-   "hash": "1a239a7b2652243b67a61b62",
+   "hash": "23a06d92dff76343aa851d17",
    "lastmod": "2026-11-30"
   },
   "en/races/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -7134,8 +7163,8 @@
    "lastmod": "2026-11-28"
   },
   "en/races/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "34cfec743de9f822f7766ec3",
-   "lastmod": "2026-11-26"
+   "hash": "ebd72fbd08b5c6ca9c6fd694",
+   "lastmod": "2026-11-30"
   },
   "en/races/20-km-de-bruxelles/": {
    "hash": "195204f78fe5926a95bc3ecd",
@@ -7282,7 +7311,7 @@
    "lastmod": "2026-11-30"
   },
   "en/races/behobia-san-sebastian-20k/": {
-   "hash": "c83d314835d19f74016669d2",
+   "hash": "f2655cd9fbe5f7a5780bbaba",
    "lastmod": "2026-11-30"
   },
   "en/races/belfast-city-marathon-42k/": {
@@ -7326,7 +7355,7 @@
    "lastmod": "2026-11-27"
   },
   "en/races/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "d63db4df6aaf75c14d770004",
+   "hash": "6f555658e130a13b1014ff29",
    "lastmod": "2026-11-30"
   },
   "en/races/birkebeinerlopet-21-km/": {
@@ -7430,207 +7459,207 @@
    "lastmod": "2026-11-30"
   },
   "en/races/city/annecy/": {
-   "hash": "a6ee79390e92a02ffb5d4b15",
+   "hash": "4502b2d6df7e0ce704946166",
    "lastmod": "2026-11-30"
   },
   "en/races/city/arefjallen/": {
-   "hash": "0248d8b5d985a514305ffdd3",
+   "hash": "e4ea5e1b85f16367808a6d63",
    "lastmod": "2026-11-30"
   },
   "en/races/city/barcelona/": {
-   "hash": "6f48a96f7f548f1618db3ee6",
+   "hash": "1664cf31164e1e88e710eeb1",
    "lastmod": "2026-11-30"
   },
   "en/races/city/bastad/": {
-   "hash": "4b9b0af1abdb1b3fda40ee39",
+   "hash": "dbd403248e420ba7701d31a7",
    "lastmod": "2026-11-30"
   },
   "en/races/city/bergen/": {
-   "hash": "40320b9c31c912a7b57b9f9a",
+   "hash": "e8fedeed7c519bdf1a72950c",
    "lastmod": "2026-11-30"
   },
   "en/races/city/berlin/": {
-   "hash": "75713367b8333c37c859444f",
+   "hash": "505a68c1cd4fe61e57f2f61d",
    "lastmod": "2026-11-30"
   },
   "en/races/city/budapest/": {
-   "hash": "d3ee3c368f672ff9c27686e9",
+   "hash": "293318ad9dc13e621e70b7f0",
    "lastmod": "2026-11-30"
   },
   "en/races/city/cape-town/": {
-   "hash": "104d604aa1c926348d27f578",
+   "hash": "d18ea2d3d9843e899bf5507d",
    "lastmod": "2026-11-30"
   },
   "en/races/city/castellon-de-la-plana/": {
-   "hash": "793c58d5ad451cc6bedc4c02",
+   "hash": "1a1a203dcbc247bfb5ba1065",
    "lastmod": "2026-11-30"
   },
   "en/races/city/courmayeur/": {
-   "hash": "ed7adb05d921f2c499df6d86",
+   "hash": "bb08c03128bebbb22af49d95",
    "lastmod": "2026-11-30"
   },
   "en/races/city/goteborg/": {
-   "hash": "23ecd53e5a7d44480b6edd69",
+   "hash": "dea2119f81fea42d7abe6d20",
    "lastmod": "2026-11-30"
   },
   "en/races/city/hamburg/": {
-   "hash": "8cc9dff88fdaf27f527011f3",
+   "hash": "c53fbf899eedc820ffd6b5c3",
    "lastmod": "2026-11-30"
   },
   "en/races/city/harnosand/": {
-   "hash": "ef55a934ea88890ff1530f44",
+   "hash": "7f803ec495af706ab1cf398d",
    "lastmod": "2026-11-30"
   },
   "en/races/city/helsingborg/": {
-   "hash": "0268267920d10a80c12b0bfe",
+   "hash": "21aa2e3bd39814e674d9ac94",
    "lastmod": "2026-11-30"
   },
   "en/races/city/helsingfors/": {
-   "hash": "6c21cb46cf7a70282719457d",
+   "hash": "85be1e5e55b51da3a6404b59",
    "lastmod": "2026-11-30"
   },
   "en/races/city/helsinki/": {
-   "hash": "2e6ae2920599be267d8fb329",
+   "hash": "1ea184826d49fb3fda4d42a7",
    "lastmod": "2026-11-30"
   },
   "en/races/city/holmestrand/": {
-   "hash": "b120dee4aef5891d2d4620f2",
+   "hash": "e6d8a1f0041392530b80b2a5",
    "lastmod": "2026-11-30"
   },
   "en/races/city/jonkoping/": {
-   "hash": "cdf4320552d60dfbd9cc77d8",
+   "hash": "e2d0a5c6f2a495d9474a45c5",
    "lastmod": "2026-11-30"
   },
   "en/races/city/karlshamn/": {
-   "hash": "d934c4f967139098a9b4708b",
+   "hash": "41dd978686363d1ea599fc1b",
    "lastmod": "2026-11-30"
   },
   "en/races/city/katoomba/": {
-   "hash": "d9d2516062b9db64e39ecb66",
+   "hash": "010187a814465a30045ddd2a",
    "lastmod": "2026-11-30"
   },
   "en/races/city/knarvik/": {
-   "hash": "8879d51afd6d43b31b228326",
+   "hash": "d8d59bd6d520c284cb3437c3",
    "lastmod": "2026-11-30"
   },
   "en/races/city/kobenhavn/": {
-   "hash": "1c539d370a175b4999c1d316",
+   "hash": "edae32f65234a13f6582d07f",
    "lastmod": "2026-11-30"
   },
   "en/races/city/lausanne/": {
-   "hash": "e83fecf554056f012a92dec2",
+   "hash": "99065bc45d4e7d6085b00d2a",
    "lastmod": "2026-11-30"
   },
   "en/races/city/llanberis/": {
-   "hash": "fb511822b815ad06448b9700",
+   "hash": "4f4ee5008a6dbe06cd0e4a84",
    "lastmod": "2026-11-30"
   },
   "en/races/city/london/": {
-   "hash": "890019a71e913902ab576c23",
+   "hash": "9c80a738181a8d31bba0a59e",
    "lastmod": "2026-11-30"
   },
   "en/races/city/luzern/": {
-   "hash": "c8d186e32ca735e75d7ce4f0",
+   "hash": "59f1c4a577b1e54e7d3e5ec9",
    "lastmod": "2026-11-30"
   },
   "en/races/city/madrid/": {
-   "hash": "d71f4f242718669a54e2a9bc",
+   "hash": "301a60fda2922b0637ed0575",
    "lastmod": "2026-11-30"
   },
   "en/races/city/malmo/": {
-   "hash": "0c0510143156a5f44785703d",
+   "hash": "75fa9421d44cf24280b1c70d",
    "lastmod": "2026-11-30"
   },
   "en/races/city/manchester/": {
-   "hash": "e9e1cefc5def088f3a591ec5",
+   "hash": "289c989dc567e1aeed4189c3",
    "lastmod": "2026-11-30"
   },
   "en/races/city/milano/": {
-   "hash": "6be4bb166d02e6fdf19fe217",
+   "hash": "500eccb68485672f353ab238",
    "lastmod": "2026-11-30"
   },
   "en/races/city/milngavie/": {
-   "hash": "d857407581d53509c7b4bceb",
+   "hash": "8727bf02a086e2d8c6722b63",
    "lastmod": "2026-11-30"
   },
   "en/races/city/odense/": {
-   "hash": "28375fbd634458194fe09d11",
+   "hash": "8a8c545c860afaac5af8c137",
    "lastmod": "2026-11-30"
   },
   "en/races/city/olympic-valley/": {
-   "hash": "0ad9ada775f34f72e3667829",
+   "hash": "c9b4b718faf6181fb0bd7200",
    "lastmod": "2026-11-30"
   },
   "en/races/city/oslo/": {
-   "hash": "d6a48a1c0177e870e9b5139b",
+   "hash": "9cb4a508b662fbeec1d2e70f",
    "lastmod": "2026-11-30"
   },
   "en/races/city/oulu/": {
-   "hash": "37dc76eff26196cf4a6b9eb1",
+   "hash": "e473fb816d6650a0a7f5dd16",
    "lastmod": "2026-11-30"
   },
   "en/races/city/oxberg/": {
-   "hash": "0f1de06c8fb0a9866600e39c",
+   "hash": "c165c3afedf8422a45a81949",
    "lastmod": "2026-11-30"
   },
   "en/races/city/paris/": {
-   "hash": "7d91a8e6ea9f8d142ca01ab7",
+   "hash": "c4947126cfcfd6f6faf85d9c",
    "lastmod": "2026-11-30"
   },
   "en/races/city/philadelphia/": {
-   "hash": "277810531ae5e068eb0f4d9e",
+   "hash": "0276d3126f443ff79f39a730",
    "lastmod": "2026-11-30"
   },
   "en/races/city/reykjavik/": {
-   "hash": "1cd7b3a4bf7555a3f5365ddf",
+   "hash": "d9242c6bfbd978dd7cfe1e56",
    "lastmod": "2026-11-30"
   },
   "en/races/city/roma/": {
-   "hash": "b2537bcfba3dd4df4baf590d",
+   "hash": "a2c2c1b33227f95d1e9c3a28",
    "lastmod": "2026-11-30"
   },
   "en/races/city/salen/": {
-   "hash": "a6e386202dca7ba79324368c",
+   "hash": "d6589c555f690dc480fc8c3a",
    "lastmod": "2026-11-30"
   },
   "en/races/city/stavanger/": {
-   "hash": "d8a1a0a18dcbdac3674d9333",
+   "hash": "e460d3507bde99c1d89a4474",
    "lastmod": "2026-11-30"
   },
   "en/races/city/stockholm/": {
-   "hash": "4332f326247f0e0d06ec8ea6",
+   "hash": "431c751d273497eea4f82293",
    "lastmod": "2026-11-30"
   },
   "en/races/city/tisleifjorden/": {
-   "hash": "0d85e2dae264183cbf30e382",
+   "hash": "c5f5d24808eb95e4f91a39fc",
    "lastmod": "2026-11-30"
   },
   "en/races/city/tromso/": {
-   "hash": "3ec16ee496a4a0585e7e4c73",
+   "hash": "2dd0a63cd71abf8d4aa82d7e",
    "lastmod": "2026-11-30"
   },
   "en/races/city/turku/": {
-   "hash": "0e4f2fc771e37df5e1769722",
+   "hash": "911102b50bc5b33362f442ea",
    "lastmod": "2026-11-30"
   },
   "en/races/city/uppsala/": {
-   "hash": "3213769a351da5d2e5109b86",
+   "hash": "fce7cb00b18eae212a184200",
    "lastmod": "2026-11-30"
   },
   "en/races/city/valencia/": {
-   "hash": "06b04606173d437357961362",
+   "hash": "f8a036b1dd6813708b9f6cb9",
    "lastmod": "2026-11-30"
   },
   "en/races/city/wernigerode/": {
-   "hash": "6ed109ff83b56270243b819b",
+   "hash": "d2e4b4754a19e9a06d49ead8",
    "lastmod": "2026-11-30"
   },
   "en/races/city/wien/": {
-   "hash": "4013ad714e12d66c744dfec7",
+   "hash": "48426231b0e71a58e9ec3c3c",
    "lastmod": "2026-11-30"
   },
   "en/races/city/zurich/": {
-   "hash": "5377a3e43629a707d14e7eea",
+   "hash": "494b4e63d344db058dcadbc1",
    "lastmod": "2026-11-30"
   },
   "en/races/coelmo-napoli-city-half-marathon-21k/": {
@@ -7662,139 +7691,139 @@
    "lastmod": "2026-11-30"
   },
   "en/races/country/australia/": {
-   "hash": "d3b45df995b4e6661fb19794",
+   "hash": "b3ce1cfdb7d38f72b19f9166",
    "lastmod": "2026-11-30"
   },
   "en/races/country/austria/": {
-   "hash": "e8f658fad313edf7296d8b12",
+   "hash": "418b309390a9e73949687351",
    "lastmod": "2026-11-30"
   },
   "en/races/country/belgium/": {
-   "hash": "7cb742f43e2d9fb01c334075",
+   "hash": "04989ab595a1079153c7e2e5",
    "lastmod": "2026-11-30"
   },
   "en/races/country/brazil/": {
-   "hash": "a8b80d0ed771cd3369ad9849",
+   "hash": "c3a5056c1cbaa2f0131ebdb5",
    "lastmod": "2026-11-30"
   },
   "en/races/country/canada/": {
-   "hash": "b23fe9d17a65026a70a516ba",
+   "hash": "574f909b5e0730d1d1328177",
    "lastmod": "2026-11-30"
   },
   "en/races/country/china/": {
-   "hash": "3f4979a84e9007ab5f26589c",
+   "hash": "42802e45f8119f7caa24e829",
    "lastmod": "2026-11-30"
   },
   "en/races/country/croatia/": {
-   "hash": "305dd2959c224b827f2b433e",
+   "hash": "194a06677bf1d5cdc87f06e3",
    "lastmod": "2026-11-30"
   },
   "en/races/country/denmark/": {
-   "hash": "78c96b90b82b436c4d2a0b8d",
+   "hash": "9f4540eacecdc93b77ff103d",
    "lastmod": "2026-11-30"
   },
   "en/races/country/finland/": {
-   "hash": "d2326f202e0c14fed9ca95ab",
+   "hash": "c663340aa7421206267eeb53",
    "lastmod": "2026-11-30"
   },
   "en/races/country/france/": {
-   "hash": "a6e805309074e5ac7da9cf16",
+   "hash": "cb9e60a373935d0be0439082",
    "lastmod": "2026-11-30"
   },
   "en/races/country/germany/": {
-   "hash": "ecf956c644a533ba746cc808",
+   "hash": "31d100761f832e634626c74b",
    "lastmod": "2026-11-30"
   },
   "en/races/country/greece/": {
-   "hash": "87eb19f32dda069f9b2baf84",
+   "hash": "beee5e54ed6de25935500692",
    "lastmod": "2026-11-30"
   },
   "en/races/country/hong-kong/": {
-   "hash": "916ff6b5c4286b967261590e",
+   "hash": "3d25988253ff4fe312694c51",
    "lastmod": "2026-11-30"
   },
   "en/races/country/hungary/": {
-   "hash": "88c03cbe46b6b386c099ac5d",
+   "hash": "debca543e393834334a51834",
    "lastmod": "2026-11-30"
   },
   "en/races/country/iceland/": {
-   "hash": "c5e26036d5adfe1a317e6384",
+   "hash": "dd6d2cf70a71f60df8612c3f",
    "lastmod": "2026-11-30"
   },
   "en/races/country/india/": {
-   "hash": "5b96814abb13984fb92236f2",
+   "hash": "5bb5811f78de85a91b70fa06",
    "lastmod": "2026-11-30"
   },
   "en/races/country/ireland/": {
-   "hash": "0d67bf876f54d24b80b312e0",
+   "hash": "418086c224c525eeb7dba22b",
    "lastmod": "2026-11-30"
   },
   "en/races/country/israel/": {
-   "hash": "a2ab91e3db99948749f2a925",
+   "hash": "35c97fb882a3027c1491b0e2",
    "lastmod": "2026-11-30"
   },
   "en/races/country/italy/": {
-   "hash": "58b9997f0783633c15244b63",
+   "hash": "0c073139fa0c94b46f8351fb",
    "lastmod": "2026-11-30"
   },
   "en/races/country/japan/": {
-   "hash": "5671fcfd530047f864849c9a",
+   "hash": "c4f5668dde1167906ff1af5e",
    "lastmod": "2026-11-30"
   },
   "en/races/country/luxembourg/": {
-   "hash": "6bac9454b0157883f1cc4617",
+   "hash": "d8c211f600e1a2e383044a31",
    "lastmod": "2026-11-30"
   },
   "en/races/country/morocco/": {
-   "hash": "b7a9c5200b47c5bf64a69671",
+   "hash": "6d414fe7e7154eb33bcf1314",
    "lastmod": "2026-11-30"
   },
   "en/races/country/netherlands/": {
-   "hash": "e3263f9b41c4dd3d810fa2c4",
+   "hash": "a41afcefbf4c7fd941bc54c1",
    "lastmod": "2026-11-30"
   },
   "en/races/country/new-zealand/": {
-   "hash": "8c5d68830323828ecd4976f9",
+   "hash": "acf050d109c091ad530e1587",
    "lastmod": "2026-11-30"
   },
   "en/races/country/norway/": {
-   "hash": "aa839d99c214b9742534392b",
+   "hash": "c344318ac11422d5a0f112af",
    "lastmod": "2026-11-30"
   },
   "en/races/country/poland/": {
-   "hash": "b137119148d3c3441542a56d",
+   "hash": "7e03ec78484d685bb55b3908",
    "lastmod": "2026-11-30"
   },
   "en/races/country/portugal/": {
-   "hash": "3ad023fab8837db1fc159e21",
+   "hash": "58760ef952fe1522107fa8ee",
    "lastmod": "2026-11-30"
   },
   "en/races/country/south-africa/": {
-   "hash": "ba9b055ad722bd6010f753f9",
+   "hash": "376f1cd02ad1369168618fee",
    "lastmod": "2026-11-30"
   },
   "en/races/country/south-korea/": {
-   "hash": "7f324dda9b44871bee0273b8",
+   "hash": "0def43833b6a29525482ef24",
    "lastmod": "2026-11-30"
   },
   "en/races/country/spain/": {
-   "hash": "3ae2430ad93d6fd7815daca6",
+   "hash": "1c069ac190cc73adbf948f60",
    "lastmod": "2026-11-30"
   },
   "en/races/country/sweden/": {
-   "hash": "2d112eca590fccd44b7482ef",
+   "hash": "9ad4f349e94665e9593daa8e",
    "lastmod": "2026-11-30"
   },
   "en/races/country/switzerland/": {
-   "hash": "f55e37cddc85655e85a9a88f",
+   "hash": "813f526d7f28b3ce5d7cdffc",
    "lastmod": "2026-11-30"
   },
   "en/races/country/united-kingdom/": {
-   "hash": "ddf4582fee915dff8a7837d6",
+   "hash": "2d7a3c91d52fb417c9c74783",
    "lastmod": "2026-11-30"
   },
   "en/races/country/united-states/": {
-   "hash": "aae1ec7e320a4582a8868ad0",
+   "hash": "c689386b5428f2b5ee70c615",
    "lastmod": "2026-11-30"
   },
   "en/races/cracovia-maraton-42k/": {
@@ -7826,27 +7855,27 @@
    "lastmod": "2026-11-28"
   },
   "en/races/distance/10k/": {
-   "hash": "256ab8e87570b6d630548d65",
+   "hash": "6d56dd35f9f4f0af0cf0d8cd",
    "lastmod": "2026-11-30"
   },
   "en/races/distance/5k/": {
-   "hash": "646aec7f1e1923348972d8f1",
+   "hash": "0e75645644052634d6c2ee1d",
    "lastmod": "2026-11-30"
   },
   "en/races/distance/half-marathon/": {
-   "hash": "644b27d098f8d64423376030",
+   "hash": "be8ece19ba3f1f1d605f636c",
    "lastmod": "2026-11-30"
   },
   "en/races/distance/marathon/": {
-   "hash": "22d0c7f396f3325bfb47b4c1",
+   "hash": "5d789dd5f31a1b21e1e9e89b",
    "lastmod": "2026-11-30"
   },
   "en/races/distance/trail/": {
-   "hash": "f996d6e5f8a8eda4c7a9f2fa",
+   "hash": "36544afadcf31c1b9e7ced52",
    "lastmod": "2026-11-30"
   },
   "en/races/distance/ultra/": {
-   "hash": "fcad0bac6d024292f967cf67",
+   "hash": "c98d125b2fa7544cf404e053",
    "lastmod": "2026-11-30"
   },
   "en/races/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -7962,7 +7991,7 @@
    "lastmod": "2026-11-28"
   },
   "en/races/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "5a01ed599b5531170d383c94",
+   "hash": "b835c7647f50648af7509099",
    "lastmod": "2026-11-30"
   },
   "en/races/fuji-mountain-race-toppbanan-21k/": {
@@ -8386,7 +8415,7 @@
    "lastmod": "2026-11-28"
   },
   "en/races/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "30c59a743b8c67a4abc8f515",
+   "hash": "e6d0ab8ecb8a34edfba0fb25",
    "lastmod": "2026-11-30"
   },
   "en/races/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -8477,6 +8506,10 @@
    "hash": "55d58a6bee24eee40e7484ad",
    "lastmod": "2026-11-26"
   },
+  "en/races/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "e44a7dd77779caf23cd07e1c",
+   "lastmod": "2026-11-30"
+  },
   "en/races/medtronic-twin-cities-marathon-42k/": {
    "hash": "a0f5a8d188d503629d5e8566",
    "lastmod": "2026-11-26"
@@ -8562,55 +8595,55 @@
    "lastmod": "2026-11-27"
   },
   "en/races/month/2026-10/": {
-   "hash": "a8342214f334f60d96dbd8ce",
+   "hash": "4b5f4268e302c3d5f3f860d4",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2026-11/": {
-   "hash": "bc31cf714044a39f847a9b91",
+   "hash": "2c075af943a5aafede826558",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2026-12/": {
-   "hash": "3feb191849606f3f825237af",
+   "hash": "8915fa42ef72cd9fc55b842b",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-01/": {
-   "hash": "f78ff8f4cd6e96e41270a4f7",
+   "hash": "0af3c9f8183773a9de2ab3a4",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-02/": {
-   "hash": "a651f3f833c24be43abafb91",
+   "hash": "2a5598ff312bf520e9bd71a1",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-03/": {
-   "hash": "ecf777bd2760af812c9357d2",
+   "hash": "a6076742608848d978f486c8",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-04/": {
-   "hash": "6dcdd96dc37d9918883cadf0",
+   "hash": "e0e81cbb6e8691b3111f74f3",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-05/": {
-   "hash": "c164d30a6cd0a96416aa99ba",
+   "hash": "c0b70de64ba60e2d0bd1eeb4",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-06/": {
-   "hash": "55578a5c8c971eb757a1147a",
+   "hash": "23508c6ecb8a11fb360a1ffe",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-07/": {
-   "hash": "8cc94809113e38216f318504",
+   "hash": "aab9b9fb282ed758692b04c5",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-08/": {
-   "hash": "b8eb569a930aa3acf7aa768a",
+   "hash": "3fad5d82fb7380a46c370de9",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-09/": {
-   "hash": "e581beee1be4de3a342ed550",
+   "hash": "0b5ecdae1d520709cc2598d8",
    "lastmod": "2026-11-30"
   },
   "en/races/month/2027-10/": {
-   "hash": "ea52757df30879fb5fd7ce6a",
+   "hash": "b9bea98e433086df4af39526",
    "lastmod": "2026-11-30"
   },
   "en/races/montreux-trail-festival-mxtreme-100-102-km/": {
@@ -8622,7 +8655,7 @@
    "lastmod": "2026-11-30"
   },
   "en/races/movistar-madrid-medio-maraton-21k/": {
-   "hash": "ea596a6708f375588961255e",
+   "hash": "2dd82b53707cd87be35a6ac0",
    "lastmod": "2026-11-30"
   },
   "en/races/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -8726,11 +8759,11 @@
    "lastmod": "2026-11-24"
   },
   "en/races/page/2/": {
-   "hash": "8b80c7febc2cd7156d376d48",
+   "hash": "f731ac828107c85ea92da959",
    "lastmod": "2026-11-30"
   },
   "en/races/page/3/": {
-   "hash": "383a9234bdb427b8ca3d935f",
+   "hash": "50d21eadd3a0eec320b3d7aa",
    "lastmod": "2026-11-30"
   },
   "en/races/pikes-peak-marathon-42k/": {
@@ -8874,8 +8907,8 @@
    "lastmod": "2026-11-26"
   },
   "en/races/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "79b0aebb5f75c5588e5d119a",
-   "lastmod": "2026-11-27"
+   "hash": "dafae50afec4d457fb1cee3b",
+   "lastmod": "2026-11-30"
   },
   "en/races/spar-budapest-marathon-42-2-km/": {
    "hash": "6e052cda9721cfa520d42312",
@@ -8970,7 +9003,7 @@
    "lastmod": "2026-11-26"
   },
   "en/races/tenerife-bluetrail-110k/": {
-   "hash": "e054dda36828b6ef2ed68119",
+   "hash": "d32dccaf53983d2380630493",
    "lastmod": "2026-11-30"
   },
   "en/races/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -9026,7 +9059,7 @@
    "lastmod": "2026-11-26"
   },
   "en/races/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "967694bed8be84ec09334665",
+   "hash": "e936bf84af56cf26222215ba",
    "lastmod": "2026-11-30"
   },
   "en/races/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -9050,7 +9083,7 @@
    "lastmod": "2026-11-25"
   },
   "en/races/transvulcania-ultramarathon-73k/": {
-   "hash": "ccc02bf60e7b50e707f6881c",
+   "hash": "bb9dd29f87d8467d9ce7bcc8",
    "lastmod": "2026-11-30"
   },
   "en/races/trek-matterhorn-ultraks-sky-49-km/": {
@@ -9062,7 +9095,7 @@
    "lastmod": "2026-11-27"
   },
   "en/races/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "fed6aa36c6e0806f403b51da",
+   "hash": "30eb0b35d732f5776fd14e54",
    "lastmod": "2026-11-30"
   },
   "en/races/uddloppet-10-km/": {
@@ -9114,7 +9147,7 @@
    "lastmod": "2026-11-26"
   },
   "en/races/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "c26db77bb1832993be5f4ea5",
+   "hash": "66e8e02806cbc23307230ae7",
    "lastmod": "2026-11-30"
   },
   "en/races/varruset-goteborg-5-km/": {
@@ -9210,7 +9243,7 @@
    "lastmod": "2026-11-25"
   },
   "en/races/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "ef8607b9280f5444818c1a1c",
+   "hash": "fa4e01433b3caefaa90dc0f4",
    "lastmod": "2026-11-30"
   },
   "en/races/zevenheuvelenloop-15-km/": {
@@ -9233,8 +9266,12 @@
    "hash": "3c7226dcfdc7dfdff163d72c",
    "lastmod": "2026-11-26"
   },
+  "en/races/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "b8d20309931b1b84cb2a37ae",
+   "lastmod": "2026-11-30"
+  },
   "es/carreras/": {
-   "hash": "1c944177f4666d541551624a",
+   "hash": "5abfd3d550d8048ce22dd192",
    "lastmod": "2026-11-30"
   },
   "es/carreras/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -9242,8 +9279,8 @@
    "lastmod": "2026-11-28"
   },
   "es/carreras/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "22d74214230320da4adced00",
-   "lastmod": "2026-11-26"
+   "hash": "6fcbf303cea14940bcba8385",
+   "lastmod": "2026-11-30"
   },
   "es/carreras/20-km-de-bruxelles/": {
    "hash": "c7779c03451fbcf2900ddde2",
@@ -9390,7 +9427,7 @@
    "lastmod": "2026-11-30"
   },
   "es/carreras/behobia-san-sebastian-20k/": {
-   "hash": "fe06827591d9014034679a9a",
+   "hash": "df54db9372023ab2a23a95a9",
    "lastmod": "2026-11-30"
   },
   "es/carreras/belfast-city-marathon-42k/": {
@@ -9434,7 +9471,7 @@
    "lastmod": "2026-11-27"
   },
   "es/carreras/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "4d8874f9cff852f24692400d",
+   "hash": "94f76d1ce1616a9817892ccf",
    "lastmod": "2026-11-30"
   },
   "es/carreras/birkebeinerlopet-21-km/": {
@@ -9538,207 +9575,207 @@
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/annecy/": {
-   "hash": "3818ab6f2f6a6108c85157fe",
+   "hash": "e5e7009c5593abeda10c321e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/arefjallen/": {
-   "hash": "24156b09bcaf9e94e0c71818",
+   "hash": "e4862a11196115c0dcd28735",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/barcelona/": {
-   "hash": "c9ae3b11fa548a54c6c5bceb",
+   "hash": "78e6a1b2ae6919b086dc837c",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/bastad/": {
-   "hash": "9a78eef187d9731ac3fc0e36",
+   "hash": "c5ef86bc9d7696b488afb6da",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/bergen/": {
-   "hash": "fcf1fd56a2d829874e52191c",
+   "hash": "2de81911226fa8e41c388a2b",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/berlin/": {
-   "hash": "7c0e34e049a2f7a822bfd71d",
+   "hash": "731ddf3bb07f1f1e90d6ced4",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/budapest/": {
-   "hash": "b23302a70fba08fbf00e62de",
+   "hash": "8140234d663722077f16917f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/cape-town/": {
-   "hash": "ecf92a3e3e248c7652d3ea73",
+   "hash": "7ae72610c3f08d9fd18357a2",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/castellon-de-la-plana/": {
-   "hash": "2944565a511a128e24184c5c",
+   "hash": "49278953fe69ac231c541377",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/courmayeur/": {
-   "hash": "266e327f3e71051f95c0ef7f",
+   "hash": "be85f560d7e259301f8c8faf",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/goteborg/": {
-   "hash": "94b8a1de8dfc62e3bf42de3c",
+   "hash": "f523b337f9e24c797eecd3c5",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/hamburg/": {
-   "hash": "7aab07159157bfdbeb9eec07",
+   "hash": "a3fe608fa11ff416cbaac1ac",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/harnosand/": {
-   "hash": "34b9eaf4c0d8171cb1ab58a5",
+   "hash": "347500f53f0d278f8977af60",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/helsingborg/": {
-   "hash": "8d34d98b486eb9edb140f525",
+   "hash": "aafbadaf2cc7609bf3cf57da",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/helsingfors/": {
-   "hash": "ee4dded65b5075567c574a3d",
+   "hash": "56d997277a4c6464867d4344",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/helsinki/": {
-   "hash": "0fa250cd2523b252a5c09ecd",
+   "hash": "0b951dc41041f01d87a27275",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/holmestrand/": {
-   "hash": "78b3ebf82ad146b7929d997e",
+   "hash": "0260729ad556fc2a0f42c6df",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/jonkoping/": {
-   "hash": "cffdb2381b4b5a82e94f3938",
+   "hash": "cc39487717ec12f1aef2242f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/karlshamn/": {
-   "hash": "2d4f6657fc54be1631be2fba",
+   "hash": "3318d00b00f085174af99a9a",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/katoomba/": {
-   "hash": "789fed4d50180e5f59f5abfb",
+   "hash": "335d42d2b4afa45a60b2a201",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/knarvik/": {
-   "hash": "258efa84abf7c3d7e65f47a5",
+   "hash": "5f20ec6ac724a771e45e75c1",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/kobenhavn/": {
-   "hash": "5b5fafb3d3eaa9475ed4de3e",
+   "hash": "7655e71730482c222f2757c2",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/lausanne/": {
-   "hash": "f674f25906b7c2ad6b819d90",
+   "hash": "ce7c6e23d6ba8de99fc05f5a",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/llanberis/": {
-   "hash": "c1fff001e99e62bf342052fe",
+   "hash": "c61c78a6eb6e8734a4bdd6f1",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/london/": {
-   "hash": "f9b53ec051e95697a235f78b",
+   "hash": "839e5e5895cd3ee22495faf1",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/luzern/": {
-   "hash": "1470a01896a1d6f4ffbc45ce",
+   "hash": "df5cb4bdbd62898f94b8cb31",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/madrid/": {
-   "hash": "b1d4664d9f57cbc422ab6a12",
+   "hash": "3069bb6a41a3f072b3bfa2c7",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/malmo/": {
-   "hash": "4c4c593b27484573ac1e9b30",
+   "hash": "47fd859a2d07f3aea98a5314",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/manchester/": {
-   "hash": "f41db9b2000bb341119d0afd",
+   "hash": "c0aa80ae48c7d545c1a81e53",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/milano/": {
-   "hash": "d0ea857443c3afe2388774ad",
+   "hash": "2114b57abb32bac75f89f223",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/milngavie/": {
-   "hash": "e18bec149194454e7d7b1114",
+   "hash": "dca6c495bf5756f5727e423a",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/odense/": {
-   "hash": "cc936023d6ad807c6d30d0b9",
+   "hash": "7c4e1afa7092ee4f987b1cee",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/olympic-valley/": {
-   "hash": "c541e5c18b31a742aa9b7bfa",
+   "hash": "16728e732ade6005c2479980",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/oslo/": {
-   "hash": "56e0dff91426e17191d9bd0a",
+   "hash": "c9798c04fd088744042344ff",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/oulu/": {
-   "hash": "6afd7e3315395ebdc4d08d50",
+   "hash": "1e55148ef66ef07609c06f34",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/oxberg/": {
-   "hash": "c007a20ffcef8e280d4df73f",
+   "hash": "682df996b70d5736335c24b3",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/paris/": {
-   "hash": "9805ff26b001ef89de465244",
+   "hash": "563a5563ef0efec1a85575f9",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/philadelphia/": {
-   "hash": "1262b75b06307fd08ced93f4",
+   "hash": "6a658a329211864765b9ec50",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/reykjavik/": {
-   "hash": "61f7e2aee6d9abd82f536180",
+   "hash": "32de7febf777a9d787f08afb",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/roma/": {
-   "hash": "68b25e0ed1ac569c6672e71d",
+   "hash": "9e2b74d357595c557825d9dd",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/salen/": {
-   "hash": "765d25b88c9cc3e49ac50de7",
+   "hash": "be4c601c31a2e7525a7ca7f9",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/stavanger/": {
-   "hash": "bd80d2795ef5eec7d2c6442d",
+   "hash": "8f08d68be7a3017ebbb9b79d",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/stockholm/": {
-   "hash": "98a46e6e8d2995c7d4771e51",
+   "hash": "acc8b936379f286ea9bac6c1",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/tisleifjorden/": {
-   "hash": "94d54002921db0edad86a244",
+   "hash": "725093647374552547a34ee4",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/tromso/": {
-   "hash": "2026dca940a0a1ec36a8d6af",
+   "hash": "fd96d75fe007e7ec8cd136d8",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/turku/": {
-   "hash": "0f9615a726f63748371f3466",
+   "hash": "34020581cec55feb483ee8f9",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/uppsala/": {
-   "hash": "3e49be3869378c74559095cb",
+   "hash": "6364314ed05873bba80dd643",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/valencia/": {
-   "hash": "f9e593f422567371ba055b39",
+   "hash": "ffbf1747ad7bdd684c6f636d",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/wernigerode/": {
-   "hash": "a89f3b622bf9285dd4ae4b1a",
+   "hash": "cfe3bfe6315607e4cb96d5ce",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/wien/": {
-   "hash": "fd2ab0e40896692d437b4d4f",
+   "hash": "3197fa982720d110e8d8aa0d",
    "lastmod": "2026-11-30"
   },
   "es/carreras/ciudad/zurich/": {
-   "hash": "a4aa4b3251549a82da8b17f1",
+   "hash": "f85806b7e4c8c2a7da3c1fcf",
    "lastmod": "2026-11-30"
   },
   "es/carreras/coelmo-napoli-city-half-marathon-21k/": {
@@ -9798,27 +9835,27 @@
    "lastmod": "2026-11-28"
   },
   "es/carreras/distancia/10-km/": {
-   "hash": "d47b133f0eb5a332dc66e0eb",
+   "hash": "4fafd8def8d37ee194c88d06",
    "lastmod": "2026-11-30"
   },
   "es/carreras/distancia/5-km/": {
-   "hash": "069e7e0dac993c272d9c44f8",
+   "hash": "7285f1a74d9e3d35836ea8fc",
    "lastmod": "2026-11-30"
   },
   "es/carreras/distancia/maraton/": {
-   "hash": "3b3788fa626de562d8d3a23e",
+   "hash": "c7ebbc5057833edec9a079b8",
    "lastmod": "2026-11-30"
   },
   "es/carreras/distancia/media-maraton/": {
-   "hash": "f46520f702547affdd604e03",
+   "hash": "708ac7e6f197555cd91c4bfb",
    "lastmod": "2026-11-30"
   },
   "es/carreras/distancia/trail/": {
-   "hash": "91049c62c0a928ef09d7e1a7",
+   "hash": "efd25e0702e706356c725be2",
    "lastmod": "2026-11-30"
   },
   "es/carreras/distancia/ultra/": {
-   "hash": "75adc8e0161ee31f4b77f904",
+   "hash": "359b362f3667374f3ce84b82",
    "lastmod": "2026-11-30"
   },
   "es/carreras/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -9934,7 +9971,7 @@
    "lastmod": "2026-11-28"
   },
   "es/carreras/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "96a7191bb98ced047ef1e6eb",
+   "hash": "f12b21cdeecba8d63e06820f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/fuji-mountain-race-toppbanan-21k/": {
@@ -10358,7 +10395,7 @@
    "lastmod": "2026-11-28"
   },
   "es/carreras/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "a375a7907ba8c966023cf9e6",
+   "hash": "5b3545193121d7068dfd7e54",
    "lastmod": "2026-11-30"
   },
   "es/carreras/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -10449,6 +10486,10 @@
    "hash": "323327ca50ba23486aabb828",
    "lastmod": "2026-11-26"
   },
+  "es/carreras/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "b81cf927531ee812f8312714",
+   "lastmod": "2026-11-30"
+  },
   "es/carreras/medtronic-twin-cities-marathon-42k/": {
    "hash": "9345578082e108a162795ac5",
    "lastmod": "2026-11-26"
@@ -10466,55 +10507,55 @@
    "lastmod": "2026-11-24"
   },
   "es/carreras/mes/2026-10/": {
-   "hash": "7634f45172f0659b31a99670",
+   "hash": "5c364f6d73fb546ebbffb287",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2026-11/": {
-   "hash": "acc691f85bee409c0ecd34b3",
+   "hash": "8a2daa171326d74c0f4a8180",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2026-12/": {
-   "hash": "fccf5698e675c666c063d50a",
+   "hash": "9318454f4e4de9faee2f3638",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-01/": {
-   "hash": "ac69e102ee9b67367166294c",
+   "hash": "f13e287778657eab9c9a4417",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-02/": {
-   "hash": "5fa6b8fd47d390f64818517d",
+   "hash": "9363716ca16cfd058cd9928f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-03/": {
-   "hash": "891cea851c6e1947dd021be3",
+   "hash": "c18d89ddb6e6b3b6e62ee793",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-04/": {
-   "hash": "71acd6db5a298654b1a52df1",
+   "hash": "01a4224ef428a84e5663bd52",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-05/": {
-   "hash": "a95afbc0ade876709d1f18c8",
+   "hash": "1cd319b1c80ccf13d2f55ebd",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-06/": {
-   "hash": "7b9f008fcb389e0263b1ac0d",
+   "hash": "bb78e0497c01583bc0d4947c",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-07/": {
-   "hash": "d03dfa87f9cc4e0b1bd0fc63",
+   "hash": "1fc3d84fc502cb79277a8893",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-08/": {
-   "hash": "dc00b4d0c5c0212dd708be93",
+   "hash": "becb865b67ef6a1f020e505e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-09/": {
-   "hash": "a9ff6bc0f0f34f1784c2c38b",
+   "hash": "e44d365595330b448cd9c7d7",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mes/2027-10/": {
-   "hash": "0e8e5d628145fc82eabfe692",
+   "hash": "0c4d1ed67b1f72f231d2d196",
    "lastmod": "2026-11-30"
   },
   "es/carreras/midnattsloppet-goteborg-10-km/": {
@@ -10594,7 +10635,7 @@
    "lastmod": "2026-11-30"
   },
   "es/carreras/movistar-madrid-medio-maraton-21k/": {
-   "hash": "f6aec5fd7dd3a521a3583907",
+   "hash": "65e74e79af5eef0d331e1d46",
    "lastmod": "2026-11-30"
   },
   "es/carreras/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -10698,147 +10739,147 @@
    "lastmod": "2026-11-24"
   },
   "es/carreras/pagina/2/": {
-   "hash": "e1f25e8bf6cf8eaa08826507",
+   "hash": "6913ab61cc8cd30d2280177f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pagina/3/": {
-   "hash": "4b37c9c5876cb8bcc897737c",
+   "hash": "71670ab976e905d94d9d7df0",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/alemania/": {
-   "hash": "0753d6a35a687bae1d6e2797",
+   "hash": "ae4921635cb7721a0d02508e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/australia/": {
-   "hash": "255508d25d14117573addff6",
+   "hash": "bf96327c6d385341f5b306ec",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/austria/": {
-   "hash": "46def6d2a6d55a9facf266b1",
+   "hash": "919c3910c025ef756a3a0fe6",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/belgica/": {
-   "hash": "6f00506c91ccb13dc7c47936",
+   "hash": "3b7456870318b5dc599161ec",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/brasil/": {
-   "hash": "face674c69d5886bc1d3250d",
+   "hash": "e7be751c658dfb3c1da75863",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/canada/": {
-   "hash": "e93e8739f515c5ce9ae89898",
+   "hash": "78f8514bab793e98c816ba0b",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/china/": {
-   "hash": "85f1b2fab1e4b16a9bd47625",
+   "hash": "d9ecc91ef25b55c3f8ae8e2e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/corea-del-sur/": {
-   "hash": "77e2ca088f1cb6f5872638be",
+   "hash": "9943c8c6b6ace55310d5dcd6",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/croacia/": {
-   "hash": "0b3e7c136229d6f4e6ca4af6",
+   "hash": "c8101c163833efc9b7203a20",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/dinamarca/": {
-   "hash": "6ac68bf3efd8f96199dfcf06",
+   "hash": "db9d4155fb7a43aabd6bfa5e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/espana/": {
-   "hash": "63e3cbdb446ae4d3c79595c4",
+   "hash": "1eb39a0333eaacdfce6dc904",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/estados-unidos/": {
-   "hash": "ad3b3153f644c6b8ce2d0d48",
+   "hash": "d134402c1f94ce88b451063f",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/finlandia/": {
-   "hash": "a53aa970fc9ac0415861a40a",
+   "hash": "1c5a41ca861efaab5d1edae3",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/francia/": {
-   "hash": "6c16e30d458052602ea00925",
+   "hash": "8c7cc64621f589de0fb371c0",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/grecia/": {
-   "hash": "96e0be51e6df0d2daf0e3fe4",
+   "hash": "b4e4b458854dbf50ca1e431e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/hong-kong/": {
-   "hash": "4cadb4ea6f95b06bfdc1ef49",
+   "hash": "a0f51250402ce2892f1a25ff",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/hungria/": {
-   "hash": "cd5674f4737cb1dd9d5f0082",
+   "hash": "1ae5fc279fb95fdcbbbbf14b",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/india/": {
-   "hash": "4e99a967b910f340dcefe4c7",
+   "hash": "aea52bef9decefd33146502d",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/irlanda/": {
-   "hash": "14740ac4c978961e029dd1c8",
+   "hash": "7af85bc65211048bb61bfcfc",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/islandia/": {
-   "hash": "3aa6cbcec244cc6db5538829",
+   "hash": "94ab1c315698034f6f869101",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/israel/": {
-   "hash": "574afa294000bc02e8a11d7d",
+   "hash": "4909d2ef4fdb6dd5bbe10acb",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/italia/": {
-   "hash": "80ca0b41da867ff9d2e98d3b",
+   "hash": "a036431b759840e61874a151",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/japon/": {
-   "hash": "bbfc8d7aa7c7aa2ec83e3766",
+   "hash": "8ce8c18a6d2bd45dccc8beec",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/luxemburgo/": {
-   "hash": "7605593d09f0085670e0d761",
+   "hash": "9ed3b68ab7be6341de5992c3",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/marruecos/": {
-   "hash": "1e764737bb0fa0d0da454107",
+   "hash": "79fb98bf05c7c6c62e75b9d4",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/noruega/": {
-   "hash": "9e99646b7d3445546418b662",
+   "hash": "1c71b3bf4ab40a75b85e8e5b",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/nueva-zelanda/": {
-   "hash": "d47f10cd3ea76e6925cdbee6",
+   "hash": "66e94d5a821b20208e31185e",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/paises-bajos/": {
-   "hash": "b48c1d78cde6d7cebd30c546",
+   "hash": "5bb827551c70ee175bb89007",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/polonia/": {
-   "hash": "ad1f2e2d45d152540b4b44e1",
+   "hash": "f42bcd0b975f63343be03d07",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/portugal/": {
-   "hash": "2539608f7807bf42d6631df6",
+   "hash": "7f3016fc78612bb708fae369",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/reino-unido/": {
-   "hash": "1e7562186f70610c5749f6f6",
+   "hash": "b4761d4a0d2af66cc8a5ec00",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/sudafrica/": {
-   "hash": "99e63347cca366dbff011967",
+   "hash": "3ca1a7cdc6e65f46c0d3a8fd",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/suecia/": {
-   "hash": "19199ed72e3d8c308a87261a",
+   "hash": "aa10205d2df94abdca031991",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pais/suiza/": {
-   "hash": "f0cfe903ae465ad116bf18fb",
+   "hash": "a5365b02fca7b6d5e71d2bfd",
    "lastmod": "2026-11-30"
   },
   "es/carreras/pikes-peak-marathon-42k/": {
@@ -10982,8 +11023,8 @@
    "lastmod": "2026-11-26"
   },
   "es/carreras/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "a9fccf3aeea58bbff483247e",
-   "lastmod": "2026-11-27"
+   "hash": "4c71eed293a309d47bb3eae0",
+   "lastmod": "2026-11-30"
   },
   "es/carreras/spar-budapest-marathon-42-2-km/": {
    "hash": "d7e0c6ce656b22c7f6ad10d3",
@@ -11078,7 +11119,7 @@
    "lastmod": "2026-11-26"
   },
   "es/carreras/tenerife-bluetrail-110k/": {
-   "hash": "2b21eb228b9652f211ca7d83",
+   "hash": "abebbbf637d1c34caf4995b4",
    "lastmod": "2026-11-30"
   },
   "es/carreras/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -11134,7 +11175,7 @@
    "lastmod": "2026-11-26"
   },
   "es/carreras/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "38177fa5575944c05e782fd1",
+   "hash": "b12543dbac993b5b530835a3",
    "lastmod": "2026-11-30"
   },
   "es/carreras/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -11158,7 +11199,7 @@
    "lastmod": "2026-11-25"
   },
   "es/carreras/transvulcania-ultramarathon-73k/": {
-   "hash": "c462e90ad71a86d5893769e3",
+   "hash": "36aa8e9e1d0a91a40f5f7af5",
    "lastmod": "2026-11-30"
   },
   "es/carreras/trek-matterhorn-ultraks-sky-49-km/": {
@@ -11170,7 +11211,7 @@
    "lastmod": "2026-11-27"
   },
   "es/carreras/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "daa0a0363efd515c026628ab",
+   "hash": "c9d6889994b0464739703307",
    "lastmod": "2026-11-30"
   },
   "es/carreras/uddloppet-10-km/": {
@@ -11222,7 +11263,7 @@
    "lastmod": "2026-11-26"
   },
   "es/carreras/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "baba6956bfa5f6d16031d873",
+   "hash": "31fe782908d06fd03fed3e8b",
    "lastmod": "2026-11-30"
   },
   "es/carreras/varruset-goteborg-5-km/": {
@@ -11318,7 +11359,7 @@
    "lastmod": "2026-11-25"
   },
   "es/carreras/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "de36f2fc36e58d1dddaa276a",
+   "hash": "98fc18e60b11a1bfab18bf49",
    "lastmod": "2026-11-30"
   },
   "es/carreras/zevenheuvelenloop-15-km/": {
@@ -11341,8 +11382,12 @@
    "hash": "d30d800372d73e81a5c1e31c",
    "lastmod": "2026-11-26"
   },
+  "es/carreras/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "2ddaebd22d67d1fc1d41bb81",
+   "lastmod": "2026-11-30"
+  },
   "fi/kisat/": {
-   "hash": "66cfe861e37ffb9a452f2330",
+   "hash": "e9a1dcbd7132857b1898abd6",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -11350,8 +11395,8 @@
    "lastmod": "2026-11-28"
   },
   "fi/kisat/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "684343283ae76f727eb64fe8",
-   "lastmod": "2026-11-26"
+   "hash": "3fde7932aafe522bec19136f",
+   "lastmod": "2026-11-30"
   },
   "fi/kisat/20-km-de-bruxelles/": {
    "hash": "259c39a9e990dbc341d547b4",
@@ -11498,7 +11543,7 @@
    "lastmod": "2026-11-30"
   },
   "fi/kisat/behobia-san-sebastian-20k/": {
-   "hash": "82864df9f9f0eba771560be7",
+   "hash": "481ff23bd4566bed70f49284",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/belfast-city-marathon-42k/": {
@@ -11542,7 +11587,7 @@
    "lastmod": "2026-11-27"
   },
   "fi/kisat/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "d2cbc37f8c851069b1ab2b06",
+   "hash": "c326c6409ea712923a4e94fe",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/birkebeinerlopet-21-km/": {
@@ -11814,7 +11859,7 @@
    "lastmod": "2026-11-28"
   },
   "fi/kisat/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "2e4969e9a0dbb242d31ed30b",
+   "hash": "3613e4e381bd8239ab994ea3",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/fuji-mountain-race-toppbanan-21k/": {
@@ -12090,207 +12135,207 @@
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/annecy/": {
-   "hash": "e96374f7b44e06651dffd67d",
+   "hash": "b1036bc6541bda7a7f9a5f64",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/arefjallen/": {
-   "hash": "6ce639cbfd99a1bd2ecdff1a",
+   "hash": "b90b24d2e41346f5188bcc36",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/barcelona/": {
-   "hash": "37bb30c8b834dae529e948e4",
+   "hash": "69cc95e34a4ab9a9867b0464",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/bastad/": {
-   "hash": "c72d29c1d078a42b0612138b",
+   "hash": "1a3c7a3dc2319b6c734c533d",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/bergen/": {
-   "hash": "c920498a17fd80c99546ed83",
+   "hash": "49504bfd9f70e53968daa785",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/berlin/": {
-   "hash": "90a45215e9ca777710e26010",
+   "hash": "f060d8b39b700a4857299bdb",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/budapest/": {
-   "hash": "6943f70e4c5697246e41e0d8",
+   "hash": "59aa079c41cfda2764b203a0",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/cape-town/": {
-   "hash": "580d8bdef899d732de0b5302",
+   "hash": "253cc744ec04f3380749a7a7",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/castellon-de-la-plana/": {
-   "hash": "fbeb00efc2202239fa02c235",
+   "hash": "35a6a74439b628d89f410391",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/courmayeur/": {
-   "hash": "e9c446e2a81d9ff64bd458ed",
+   "hash": "250dcbd60273b7b32f58f65d",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/goteborg/": {
-   "hash": "c41fab6dec6291a30b1a7142",
+   "hash": "e9cb9689241dc3d09705b739",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/hamburg/": {
-   "hash": "247f2e2a0965c32a7cc9b9c0",
+   "hash": "12d6d0e36ef419afd4ffb2cb",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/harnosand/": {
-   "hash": "56da6b15a5a8c3c608df1399",
+   "hash": "a4989d8f73b1cc7d273f72de",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/helsingborg/": {
-   "hash": "10b8e1f1ceffd33faaca37cc",
+   "hash": "e7a50c7b390fc33d2de7c060",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/helsingfors/": {
-   "hash": "8e6c1ed4c27ded66c365a72d",
+   "hash": "dcf427cc573184bd33dff685",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/helsinki/": {
-   "hash": "971aecc88cf07777c2762ff4",
+   "hash": "f9fdd35bb26299c22516bb1e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/holmestrand/": {
-   "hash": "374fcac44fa41c49a9af3ab2",
+   "hash": "99b19423f8b1fff164e57554",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/jonkoping/": {
-   "hash": "070fb9737b882caa46339ae2",
+   "hash": "77b14d0a6d0e9f4b6cb0286f",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/karlshamn/": {
-   "hash": "41a25993b2b3e0338920a0f7",
+   "hash": "3bce94c89ae1ff7f4a7d43aa",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/katoomba/": {
-   "hash": "4d34a8b023e364fc167a8827",
+   "hash": "87569a42eb4c22c26b39036e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/knarvik/": {
-   "hash": "a1f1232e8c96b9f1c55e0a61",
+   "hash": "2445980e8e2cc9c969752f6f",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/kobenhavn/": {
-   "hash": "a1ac07883091164ef86c3050",
+   "hash": "e958c3e0d6e2e222b2fd404b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/lausanne/": {
-   "hash": "0bfd3a8c036829a428444664",
+   "hash": "7fc6043d7e5adbea872a2d1e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/llanberis/": {
-   "hash": "bf4406bfd51c811d48c2cf9f",
+   "hash": "4419ffe86f500998522de2f2",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/london/": {
-   "hash": "e3967df0de116059adcd76cc",
+   "hash": "10e385ccf171bbf47fc0bf2b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/luzern/": {
-   "hash": "b3d78aef5fecdd0b877854cd",
+   "hash": "8d1ea2e21f573b3427579f5c",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/madrid/": {
-   "hash": "5be93787c4a2cf3b6957b3e4",
+   "hash": "2d5414902a4f78a2d04ddc0b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/malmo/": {
-   "hash": "ed42aba5b952a802025d91a5",
+   "hash": "3db74bf6b131973ddc617cea",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/manchester/": {
-   "hash": "e11477027339f752c72e11c6",
+   "hash": "b2c3a98fef23f0fea5f3af45",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/milano/": {
-   "hash": "3b3623710085a7c3b6099ca0",
+   "hash": "c392d37f8f7b990550364505",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/milngavie/": {
-   "hash": "5ad690f3191bedf11d8485d1",
+   "hash": "29cb81f4e816c497789b0c50",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/odense/": {
-   "hash": "ae541c464664c3c09c8090f9",
+   "hash": "89be4c9f0c4427af52b24231",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/olympic-valley/": {
-   "hash": "f9880d9957edfe209321add0",
+   "hash": "207f156fcee14f9bc65851fc",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/oslo/": {
-   "hash": "e16cd32f630fddf3635b5601",
+   "hash": "bf189d5a68a80e1d9bc3ce58",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/oulu/": {
-   "hash": "6323077229eccd0fce2c819a",
+   "hash": "e30cc66117628a7a722e8b90",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/oxberg/": {
-   "hash": "b376b30d963fc9e59622ec93",
+   "hash": "254941662588e8774e730f7d",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/paris/": {
-   "hash": "bff79cd11338751c4e05939a",
+   "hash": "4950f94426247089090b11d5",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/philadelphia/": {
-   "hash": "e9c6b5ab848dc17550fc4d7f",
+   "hash": "bccfab18934f8afefa2cfa73",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/reykjavik/": {
-   "hash": "b9a101d730dc7a8bae9ddb81",
+   "hash": "cc0a3112b5c4b84896fece4c",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/roma/": {
-   "hash": "3bbd2a3071326af64fa8bb7c",
+   "hash": "ad249f4c1787268a384b80a8",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/salen/": {
-   "hash": "3216b30e8e568b7ce1a14627",
+   "hash": "2348ce1f5f48f41ecd117855",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/stavanger/": {
-   "hash": "3aa6aeb6cd608078bf385af8",
+   "hash": "ea67535fdf4c335a4122a9ce",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/stockholm/": {
-   "hash": "045511863b9a48d3fc95ec41",
+   "hash": "1e19826edcf4a357fcc0fde6",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/tisleifjorden/": {
-   "hash": "e8fe92c7d170c73579c19ebc",
+   "hash": "00b432fcb217c6676c66454d",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/tromso/": {
-   "hash": "4bb9fac886d870ed4de25238",
+   "hash": "83d62418c84eb172290a44af",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/turku/": {
-   "hash": "11dbd9adf375eb63d48b35d3",
+   "hash": "ae2a13b85380c43c4895b54b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/uppsala/": {
-   "hash": "15003d71bbc72951d49a249e",
+   "hash": "da98ef382d4259d8c1ac3dbe",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/valencia/": {
-   "hash": "7cd4c359ebac7bf2606ce004",
+   "hash": "dec208a9e770d8aa8fb21bc2",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/wernigerode/": {
-   "hash": "a742c83071ef810c5dd1c31b",
+   "hash": "d36a4327230fbedd395a1825",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/wien/": {
-   "hash": "5701679c6b8495184637db6e",
+   "hash": "bc864c2ef0dbf2162a0459ba",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kaupunki/zurich/": {
-   "hash": "35aea511c25dc0a5fe691b6c",
+   "hash": "bee6fd500b4a286754e7f401",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kepler-challenge-60k/": {
@@ -12346,55 +12391,55 @@
    "lastmod": "2026-11-27"
   },
   "fi/kisat/kuukausi/2026-10/": {
-   "hash": "5be19cbb4098f113ba625c20",
+   "hash": "c8ded61b26842f7cb4ab490b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2026-11/": {
-   "hash": "babf63bafa2357a02cc9af8a",
+   "hash": "e2aef767869e3cb2fcc18a9b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2026-12/": {
-   "hash": "8696de8acde8ce0ce0722193",
+   "hash": "a0a903636833c061d0cb2cb0",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-01/": {
-   "hash": "761ccfe042c77327c1f4d60c",
+   "hash": "e50fb94f8b2093749a4d8f15",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-02/": {
-   "hash": "69a2a6de5ead5de671035bad",
+   "hash": "d2922969b4fb55a001503bae",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-03/": {
-   "hash": "9f41671e353c85911097480d",
+   "hash": "b00f82a2e14d6f3217fab9ce",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-04/": {
-   "hash": "6951d6e0eaa8977b491547c2",
+   "hash": "f6ab0a971a4a0de853be4d6e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-05/": {
-   "hash": "136eede8e615c838a7ec7a62",
+   "hash": "29d35f808c6282fde8fe9755",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-06/": {
-   "hash": "8ae3d090ccd2513d08c1d0f3",
+   "hash": "e00668df54994e890c38845f",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-07/": {
-   "hash": "6055036dc3746c141dad3d71",
+   "hash": "408409147404ce9e7a6ef613",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-08/": {
-   "hash": "843b3bc276da50095d003f44",
+   "hash": "c831e7928dbb47bc759bf3ac",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-09/": {
-   "hash": "3a411892228eb799f52ae0e7",
+   "hash": "1afdc90ae1404b18e1326591",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kuukausi/2027-10/": {
-   "hash": "4644a43f199570abc081e6a8",
+   "hash": "4d11d7921edd453824a586b4",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/kyoto-marathon-2027-42k/": {
@@ -12486,139 +12531,139 @@
    "lastmod": "2026-11-28"
   },
   "fi/kisat/maa/alankomaat/": {
-   "hash": "304e59fa7520311cc85db2ce",
+   "hash": "ad4980fdfc4b909395aca823",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/australia/": {
-   "hash": "87936ac72aa2ebfb4c3d1d82",
+   "hash": "8764614fc2ccaaa816f4c0fd",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/belgia/": {
-   "hash": "8b5c0df01e80478b6504334d",
+   "hash": "fa45da72d1fa54ddc32db236",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/brasilia/": {
-   "hash": "27555da0ebda4f740cdc9158",
+   "hash": "001556b0103d884a37590551",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/espanja/": {
-   "hash": "6033a6013ff702772a51bf32",
+   "hash": "38f81d1e7a05fac752783936",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/etela-afrikka/": {
-   "hash": "722bac19e0fea730047bd399",
+   "hash": "d1031779f9d166863b7305ed",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/etela-korea/": {
-   "hash": "97fec80a51eedf2fefa3f5fc",
+   "hash": "00f2f2992fb8fc3e837b1864",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/hongkong/": {
-   "hash": "a9510bd02e11f72e6f48d496",
+   "hash": "e382c200e1fcf21a069a56b8",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/intia/": {
-   "hash": "39f41714e6dc41903599b829",
+   "hash": "0b1a5acf6086b862abf65c97",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/irlanti/": {
-   "hash": "8071b9b28d092869a10f60b6",
+   "hash": "83271005d1b58a1500e48ec2",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/islanti/": {
-   "hash": "31cfa1e4e4e1633e5df36076",
+   "hash": "4177b6dd74d271565c06111b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/iso-britannia/": {
-   "hash": "34bd3146b57d9ccc5a396742",
+   "hash": "5c9942ee4d20b0d9fed9d712",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/israel/": {
-   "hash": "eb82117f1d6df0a063b4d7cd",
+   "hash": "080854a25f89fae3935b40c5",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/italia/": {
-   "hash": "e69a707e1ba326267ef39461",
+   "hash": "76e6970faa3c97d8e8d46e06",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/itavalta/": {
-   "hash": "dbd83ea00f332d10d71b4672",
+   "hash": "48b2bcee631715bce46d72a1",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/japani/": {
-   "hash": "5feca26472bd16f2e7b5749f",
+   "hash": "0006376b9d10ad5b9f948b50",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/kanada/": {
-   "hash": "09acaae0d00ec1cf8e51a70f",
+   "hash": "6026bb699651d520622abca6",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/kiina/": {
-   "hash": "1f45d0184e9c3557ccae49c0",
+   "hash": "5b99fe687b2de5fb2c242bba",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/kreikka/": {
-   "hash": "85f9e90404ef27bbee933fdc",
+   "hash": "744b4a4ca134e273ff8c87a4",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/kroatia/": {
-   "hash": "256d69df5ab50e2e200ea302",
+   "hash": "0c9e734bb4a63672bb4a36a7",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/luxemburg/": {
-   "hash": "59fca22de182aa3f36ddb3b6",
+   "hash": "5db92e5cc91167af62d5f514",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/marokko/": {
-   "hash": "ad8763311aa0f4404bd57d03",
+   "hash": "d8d27c11a468d674681ce39f",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/norja/": {
-   "hash": "cfcd12402781376e63eabd4c",
+   "hash": "790b52c74fb9bdd3bd30b3b9",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/portugali/": {
-   "hash": "75913bcd2a4cc979b6bc30fa",
+   "hash": "a674012d9972aa15e41a29ea",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/puola/": {
-   "hash": "a385dc9dbd0a048ef4c04cbb",
+   "hash": "c300565f714e860ac2b002aa",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/ranska/": {
-   "hash": "adc88b0e1376051bb87ed6c6",
+   "hash": "4ee09fbe14d69dd0cdccb1dc",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/ruotsi/": {
-   "hash": "0ccee92cefa6fec4a5b05a6d",
+   "hash": "d3217b25e65fa4d2308bbcbd",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/saksa/": {
-   "hash": "3f9ebc5ba7973d895b209068",
+   "hash": "bb7e10c6b6d9c7f2f8279310",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/suomi/": {
-   "hash": "296346811fb00a5168c2523a",
+   "hash": "7bd6bfd723abd9143e0560a8",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/sveitsi/": {
-   "hash": "949689595c6057a48b011b9d",
+   "hash": "850f252ce21afc500da82e01",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/tanska/": {
-   "hash": "3cb04cba74b0bda59e190f40",
+   "hash": "9368268a39b591b8fc42d194",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/unkari/": {
-   "hash": "8685ecdb6d18008ac3f4b69e",
+   "hash": "43fb6c87c36494bcda27852a",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/uusi-seelanti/": {
-   "hash": "e2e999f05d8e6bf540e47d21",
+   "hash": "e19630d79d2b21575dc52bd1",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maa/yhdysvallat/": {
-   "hash": "fabda7d8f2d9c2308a97c2ba",
+   "hash": "5100080abc3ed145ac0aa233",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/mainova-frankfurt-marathon-42k/": {
@@ -12630,7 +12675,7 @@
    "lastmod": "2026-11-28"
   },
   "fi/kisat/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "92a47c1e929bbb175da8c97d",
+   "hash": "8709e9095d7278ed92c01f3b",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -12706,27 +12751,27 @@
    "lastmod": "2026-11-26"
   },
   "fi/kisat/matka/10-km/": {
-   "hash": "66fc9b11184763de92730371",
+   "hash": "752374b685f313d24e65e381",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/matka/5-km/": {
-   "hash": "4c0fb649ca86018b52e33605",
+   "hash": "f9ea77c7dca59348376ddd9e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/matka/maraton/": {
-   "hash": "7fb083389f20cfdf7b01b9f3",
+   "hash": "1c592e684c63089457dd7164",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/matka/polkujuoksu/": {
-   "hash": "07861865e2d81300fd88cc97",
+   "hash": "dcb1de42403f5fd12f916369",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/matka/puolimaraton/": {
-   "hash": "5f5a3d8654ae15651dcb643f",
+   "hash": "d194bf982b9f9e585156ce3e",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/matka/ultra/": {
-   "hash": "c02f07376ea41dedc1a6618c",
+   "hash": "b0c60e7be4525e088cd9a2e4",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/maxi-race-tour-du-lac-en-solo-1-jour-100k/": {
@@ -12744,6 +12789,10 @@
   "fi/kisat/media-maraton-de-bogota-mmb-21k/": {
    "hash": "88a43dbab60b40deb85f62f9",
    "lastmod": "2026-11-26"
+  },
+  "fi/kisat/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "56844728636701ab1d6db4df",
+   "lastmod": "2026-11-30"
   },
   "fi/kisat/medtronic-twin-cities-marathon-42k/": {
    "hash": "fcca4271eaf67cfe2e9c440b",
@@ -12838,7 +12887,7 @@
    "lastmod": "2026-11-30"
   },
   "fi/kisat/movistar-madrid-medio-maraton-21k/": {
-   "hash": "27f973d015de6b35d5d65282",
+   "hash": "db4793abc2bd8e2d247bcfc4",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -13074,11 +13123,11 @@
    "lastmod": "2026-11-30"
   },
   "fi/kisat/sivu/2/": {
-   "hash": "ae1df8db67b3e4038aaea097",
+   "hash": "f30a090c706b1206b974020c",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/sivu/3/": {
-   "hash": "ae38e622c51ad5d98d85faec",
+   "hash": "40e0038cb395c6d979b613ed",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/six-foot-track-marathon-45k/": {
@@ -13090,8 +13139,8 @@
    "lastmod": "2026-11-26"
   },
   "fi/kisat/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "adf930a0dbd643d4b400bbf1",
-   "lastmod": "2026-11-27"
+   "hash": "aab33a3712b06b894adf3584",
+   "lastmod": "2026-11-30"
   },
   "fi/kisat/spar-budapest-marathon-42-2-km/": {
    "hash": "6f4036855b162b4137339d46",
@@ -13186,7 +13235,7 @@
    "lastmod": "2026-11-26"
   },
   "fi/kisat/tenerife-bluetrail-110k/": {
-   "hash": "a6a23125124835f2c40a55f4",
+   "hash": "e7b6290073b01ebb50e4caff",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -13242,7 +13291,7 @@
    "lastmod": "2026-11-26"
   },
   "fi/kisat/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "6b8f7f6fa3341b06652d7e34",
+   "hash": "6cc5d1e50a5448496855fbda",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -13266,7 +13315,7 @@
    "lastmod": "2026-11-25"
   },
   "fi/kisat/transvulcania-ultramarathon-73k/": {
-   "hash": "60f28a9f4467732b7fced529",
+   "hash": "e9940b9d7e55319b27daf91a",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/trek-matterhorn-ultraks-sky-49-km/": {
@@ -13278,7 +13327,7 @@
    "lastmod": "2026-11-27"
   },
   "fi/kisat/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "28779d7608bdbae741ccfee7",
+   "hash": "1c21f99918f310d1f5744852",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/uddloppet-10-km/": {
@@ -13330,7 +13379,7 @@
    "lastmod": "2026-11-26"
   },
   "fi/kisat/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "c3a84a4f2df6da4aa2e97d22",
+   "hash": "5f6bcc2f4ef4c52d6b11f735",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/varruset-goteborg-5-km/": {
@@ -13426,7 +13475,7 @@
    "lastmod": "2026-11-25"
   },
   "fi/kisat/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "032c590039dcc566248526e0",
+   "hash": "859000b001bc0f6027eb4fe0",
    "lastmod": "2026-11-30"
   },
   "fi/kisat/zevenheuvelenloop-15-km/": {
@@ -13449,8 +13498,12 @@
    "hash": "77e08792fad1b73f202cfb82",
    "lastmod": "2026-11-26"
   },
+  "fi/kisat/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "b6212519da959a1503466ecd",
+   "lastmod": "2026-11-30"
+  },
   "fr/courses/": {
-   "hash": "d2bd8ba384a71be6fbd7732a",
+   "hash": "fbcb0bef2082056a300a8426",
    "lastmod": "2026-11-30"
   },
   "fr/courses/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -13458,8 +13511,8 @@
    "lastmod": "2026-11-28"
   },
   "fr/courses/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "d6651c3f6f958e23ba20be0c",
-   "lastmod": "2026-11-26"
+   "hash": "acd8f62c4fa336ddee1bae40",
+   "lastmod": "2026-11-30"
   },
   "fr/courses/20-km-de-bruxelles/": {
    "hash": "9f898866cca21dc0edcd94fe",
@@ -13606,7 +13659,7 @@
    "lastmod": "2026-11-30"
   },
   "fr/courses/behobia-san-sebastian-20k/": {
-   "hash": "185023a3b7fd4a9ad1235bc7",
+   "hash": "f373ecdd463a1d23d9e059a5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/belfast-city-marathon-42k/": {
@@ -13650,7 +13703,7 @@
    "lastmod": "2026-11-27"
   },
   "fr/courses/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "d798ebfe6a392fa1d9ffc133",
+   "hash": "a6f293969929c1953d6a365c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/birkebeinerlopet-21-km/": {
@@ -13810,27 +13863,27 @@
    "lastmod": "2026-11-28"
   },
   "fr/courses/distance/10-km/": {
-   "hash": "198d3b240597b5b929467a4f",
+   "hash": "f427c53eca39f322734c71fa",
    "lastmod": "2026-11-30"
   },
   "fr/courses/distance/5-km/": {
-   "hash": "60aeb3b3a54a79012fb471ba",
+   "hash": "48932a8be140224eb58226ae",
    "lastmod": "2026-11-30"
   },
   "fr/courses/distance/marathon/": {
-   "hash": "082789f2300f5e83807ad605",
+   "hash": "8e1c1eb57dae8bd725d10310",
    "lastmod": "2026-11-30"
   },
   "fr/courses/distance/semi-marathon/": {
-   "hash": "fcbc1bcf5da0c5c2752bd6be",
+   "hash": "3d37b4788bd8e9a7b503d69d",
    "lastmod": "2026-11-30"
   },
   "fr/courses/distance/trail/": {
-   "hash": "a7c55466cabfc795a5edc9c1",
+   "hash": "ea153e299d11e52a3d1da1e6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/distance/ultra/": {
-   "hash": "4eff741f804d47378fcb9317",
+   "hash": "8d33097135fcf7c24e1c7d94",
    "lastmod": "2026-11-30"
   },
   "fr/courses/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -13946,7 +13999,7 @@
    "lastmod": "2026-11-28"
   },
   "fr/courses/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "8f9951ddbae214c9f8cf3a3a",
+   "hash": "33ef5b05d3e3ad03eddf9dac",
    "lastmod": "2026-11-30"
   },
   "fr/courses/fuji-mountain-race-toppbanan-21k/": {
@@ -14370,7 +14423,7 @@
    "lastmod": "2026-11-28"
   },
   "fr/courses/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "b3b1f069590580056b3a52a6",
+   "hash": "949cf05ac904c9c17c9c328b",
    "lastmod": "2026-11-30"
   },
   "fr/courses/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -14461,6 +14514,10 @@
    "hash": "f0e8affe7198cd5a9cfe043a",
    "lastmod": "2026-11-26"
   },
+  "fr/courses/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "aa10487dbd707ac595336655",
+   "lastmod": "2026-11-30"
+  },
   "fr/courses/medtronic-twin-cities-marathon-42k/": {
    "hash": "c35b5257cfc79b5f6f4955ea",
    "lastmod": "2026-11-26"
@@ -14538,55 +14595,55 @@
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2026-10/": {
-   "hash": "636e5fde3783b54ce77009fe",
+   "hash": "5a95d64c296a64507bc2ebdf",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2026-11/": {
-   "hash": "330139c4053488c012ba7df9",
+   "hash": "6877d1286221c3a055dd9f77",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2026-12/": {
-   "hash": "3d7c16da4b8d4ff764ba7a9e",
+   "hash": "8a4c254beca45e5412c2283c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-01/": {
-   "hash": "f390963f8bfe6f1c3e2cd1a6",
+   "hash": "6ba70e273075e78c43d2b45f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-02/": {
-   "hash": "e0836c73fa2f4328fea68536",
+   "hash": "1b362e7d3ffcb2b8f00d1140",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-03/": {
-   "hash": "9230518fe88ab40f9b86b5c6",
+   "hash": "29f55419f8a991d93262ebf6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-04/": {
-   "hash": "cd49c1cef6c0c89b03cb543c",
+   "hash": "d3de038c1cd18b82fe5e556f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-05/": {
-   "hash": "5cf080e22824b5450a4fa26f",
+   "hash": "9c1ec9649a9a113a70f25640",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-06/": {
-   "hash": "dd2630204f8d1b7d7b4945e3",
+   "hash": "648596b09de106f4ca8cc429",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-07/": {
-   "hash": "c7ad3b8cebd5e2a08fd6b1a6",
+   "hash": "84ccf8c0dc76384981165d25",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-08/": {
-   "hash": "21c0248f959b668d48385ca2",
+   "hash": "f295fe06dd3e824a950865c7",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-09/": {
-   "hash": "940a11a0676d9089decb1a7f",
+   "hash": "f35ad80656d12152433e0bdd",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mois/2027-10/": {
-   "hash": "b045b73ddb050c55dbec84e0",
+   "hash": "c349182c46af1b2d0d44655a",
    "lastmod": "2026-11-30"
   },
   "fr/courses/monaco-run-gramaglia-10km/": {
@@ -14606,7 +14663,7 @@
    "lastmod": "2026-11-30"
   },
   "fr/courses/movistar-madrid-medio-maraton-21k/": {
-   "hash": "d43cad57d0f96807206b559a",
+   "hash": "99f731ec72e643d5896787f4",
    "lastmod": "2026-11-30"
   },
   "fr/courses/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -14710,147 +14767,147 @@
    "lastmod": "2026-11-24"
   },
   "fr/courses/page/2/": {
-   "hash": "100b37d83885c89f868b6c4a",
+   "hash": "2b339d03b0426fb4784b8a45",
    "lastmod": "2026-11-30"
   },
   "fr/courses/page/3/": {
-   "hash": "5552d0850143fdbb3c2c8a8c",
+   "hash": "1db4ffeba421f0af83fca05c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/afrique-du-sud/": {
-   "hash": "50db7da84d73822abcf9025f",
+   "hash": "9bacc9513f7b0385175bf665",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/allemagne/": {
-   "hash": "8012ad0888b755aaf4a9d699",
+   "hash": "75c2bb5bed0433b16c04a4fa",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/australie/": {
-   "hash": "4a6220b41e136b7767dadc5b",
+   "hash": "72829b5c62cb1ce62c3a4893",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/autriche/": {
-   "hash": "b8f35f030bde7041cbe11279",
+   "hash": "38af6f654d4a80ad1a3402dd",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/belgique/": {
-   "hash": "8d8c41ee4e0ed91d4dfc5c09",
+   "hash": "c1b342210da8e88f8ed39f37",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/bresil/": {
-   "hash": "a2a9aac2a91fa1931bbb7847",
+   "hash": "f350f291babeab278e04bac5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/canada/": {
-   "hash": "505d2d480d1569dc8a8f132b",
+   "hash": "9791a5cc038889dd71d4995f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/chine/": {
-   "hash": "02ae924b69e59ebc4a850d9f",
+   "hash": "36a5c99c5b4811d4bad7ac19",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/coree-du-sud/": {
-   "hash": "89c0a4a2f46ae24f0235a613",
+   "hash": "1dc758907ca57bc684f8e87d",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/croatie/": {
-   "hash": "ef27fef83c521adacb9b3bd2",
+   "hash": "8d1b74742cdb50c591a0c1c0",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/danemark/": {
-   "hash": "04d0ac31e9808a27fe4b2030",
+   "hash": "4d7093e2ebda519170edeba1",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/espagne/": {
-   "hash": "f2a444151851503796014c8c",
+   "hash": "15c16b7317f32e9a6969c4e3",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/etats-unis/": {
-   "hash": "ff73b978e7b45071ad84b27c",
+   "hash": "adf5dc89896fae22923e31f1",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/finlande/": {
-   "hash": "e1d72685ac367a6dacfe3db8",
+   "hash": "9d5d6a45514150abc6bca193",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/france/": {
-   "hash": "a08c8da02d2185384787b8b0",
+   "hash": "a9ae34acd53dc2ee89b3f488",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/grece/": {
-   "hash": "867fdb60e9b0cb94e86dcf34",
+   "hash": "e4f7ecb2b5a373f661a2cd86",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/hong-kong/": {
-   "hash": "c16b034eab51130737f11f99",
+   "hash": "9b6c800f997fcb1564d2a545",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/hongrie/": {
-   "hash": "c8d320360a77719a7690a300",
+   "hash": "2193201a7636866797954e5d",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/inde/": {
-   "hash": "ce523262a81eba0f6886b6bb",
+   "hash": "6a42f1050a29a173c1874e09",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/irlande/": {
-   "hash": "0db6716dec0fccd0fec51a3c",
+   "hash": "6fd113f06b8d260efe376a08",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/islande/": {
-   "hash": "7005d298ad026590307d2cfb",
+   "hash": "04a95b80eb9d5f9e13928966",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/israel/": {
-   "hash": "358677a85956dfdd3beda2f4",
+   "hash": "eae7e5e0ecb0954909733220",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/italie/": {
-   "hash": "2dd324150b8a2db465e160a9",
+   "hash": "0eb72799f18843512026c3f0",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/japon/": {
-   "hash": "aedb61c8492667c57d2069a1",
+   "hash": "fe679cd7a65b646a29769a81",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/luxembourg/": {
-   "hash": "dae535e528553b3b44c0f0cc",
+   "hash": "2e2b1ef6716993560c647ef5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/maroc/": {
-   "hash": "30658119e5e18a7fcfdd741e",
+   "hash": "36d31f30212dcbd77fa893ac",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/norvege/": {
-   "hash": "49273c846b47f877afb653e5",
+   "hash": "8ec76fad1fe2d0b5d3eb6316",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/nouvelle-zelande/": {
-   "hash": "45a58cb8ebe2d6295c0be8da",
+   "hash": "4f3b6d3ef7e7f72ecfa499fa",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/pays-bas/": {
-   "hash": "01c37045a6487e27aaba322f",
+   "hash": "40017b8282ba9f7e43a221f5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/pologne/": {
-   "hash": "f7acf718378132dec2fb4bb5",
+   "hash": "72cb21f8a0af0818d99a7999",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/portugal/": {
-   "hash": "d60bef2a106a6e8477321f18",
+   "hash": "ebd64616f08577e69116c491",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/royaume-uni/": {
-   "hash": "de44e840032378fa8e21c92e",
+   "hash": "bfe30a637cf35cdc7da6f4ea",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/suede/": {
-   "hash": "4870c3f89243116be74a39bd",
+   "hash": "363a91222b4bb4da8be2154c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pays/suisse/": {
-   "hash": "8f77064e0940f864d3ae1576",
+   "hash": "2cea0849b5b34a84636df59e",
    "lastmod": "2026-11-30"
   },
   "fr/courses/pikes-peak-marathon-42k/": {
@@ -14994,8 +15051,8 @@
    "lastmod": "2026-11-26"
   },
   "fr/courses/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "521cf6c4d3201a11f919ec30",
-   "lastmod": "2026-11-27"
+   "hash": "9d31cc9606a947a013a08257",
+   "lastmod": "2026-11-30"
   },
   "fr/courses/spar-budapest-marathon-42-2-km/": {
    "hash": "e516854defb176ffa7d7e68d",
@@ -15090,7 +15147,7 @@
    "lastmod": "2026-11-26"
   },
   "fr/courses/tenerife-bluetrail-110k/": {
-   "hash": "a94ba88f4560719eddf4963e",
+   "hash": "d0829baaad1637996e1f2353",
    "lastmod": "2026-11-30"
   },
   "fr/courses/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -15146,7 +15203,7 @@
    "lastmod": "2026-11-26"
   },
   "fr/courses/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "af46c02cfdf336d3c500f421",
+   "hash": "c7e819bd2d26b54f2786349f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -15170,7 +15227,7 @@
    "lastmod": "2026-11-25"
   },
   "fr/courses/transvulcania-ultramarathon-73k/": {
-   "hash": "f0152812c9c44c4f8b505b34",
+   "hash": "22ce6172439816b7dbe9cb62",
    "lastmod": "2026-11-30"
   },
   "fr/courses/trek-matterhorn-ultraks-sky-49-km/": {
@@ -15182,7 +15239,7 @@
    "lastmod": "2026-11-27"
   },
   "fr/courses/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "97eda7e947e9da210ec61826",
+   "hash": "edac174c5ef3937d2dea9766",
    "lastmod": "2026-11-30"
   },
   "fr/courses/uddloppet-10-km/": {
@@ -15234,7 +15291,7 @@
    "lastmod": "2026-11-26"
   },
   "fr/courses/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "fa11ce7b82fa2a2e72b94227",
+   "hash": "9a789bba9d6ed47c687ad73c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/varruset-goteborg-5-km/": {
@@ -15270,207 +15327,207 @@
    "lastmod": "2026-11-27"
   },
   "fr/courses/ville/annecy/": {
-   "hash": "948c9928a26003c89852333a",
+   "hash": "36dbb2b075b34b8827fee204",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/arefjallen/": {
-   "hash": "5e26cddccd6745e18d7eaa0f",
+   "hash": "91a09b65ccc7ff3270671915",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/barcelona/": {
-   "hash": "75b33467f43a9f6690f53e3e",
+   "hash": "fe4ebfa513f8d9bd09b028ab",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/bastad/": {
-   "hash": "350a89060f16ba649ea745e5",
+   "hash": "5d5524f9d932fab611cc5725",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/bergen/": {
-   "hash": "83bdb155e60ed4cbf917fc25",
+   "hash": "1898ef72e0192587b458fb5f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/berlin/": {
-   "hash": "c03155fcbbd10bdee2917392",
+   "hash": "0ceebdbc029ea9643b31c00d",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/budapest/": {
-   "hash": "908dbba558662e7f6081485c",
+   "hash": "7534926dca18cc14a396e9c3",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/cape-town/": {
-   "hash": "1e7e03430645a6b25d727c56",
+   "hash": "6f9eaa706aa2f0be241fa5c3",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/castellon-de-la-plana/": {
-   "hash": "fb63a06ec8774afc6a7331cb",
+   "hash": "c4d299933bc1188595654e80",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/courmayeur/": {
-   "hash": "00ab11713b0c10f8b8e0416b",
+   "hash": "3bf79be70029d028953b42a6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/goteborg/": {
-   "hash": "94cdf909d1ed5410f666fb1f",
+   "hash": "ec684e93e2138ddeba6a7043",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/hamburg/": {
-   "hash": "4058029f96d3fb56172f26e4",
+   "hash": "c6466d99b50d25c310a467d2",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/harnosand/": {
-   "hash": "0561a089a01e8fa6a422eae0",
+   "hash": "7d7c63c8a0febcb096aa351f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/helsingborg/": {
-   "hash": "e0dd2e8311e74c3f5a91d8ee",
+   "hash": "e598f11e900ee13f801b34cd",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/helsingfors/": {
-   "hash": "2239f4b3338c698ef0e8c8f7",
+   "hash": "d2ccc448618759ebddc3071b",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/helsinki/": {
-   "hash": "90b193224d2f1d36980b04e6",
+   "hash": "e64c72b1d8a9c9913c3dbd37",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/holmestrand/": {
-   "hash": "5683e39130f82f9e73be3adc",
+   "hash": "f767ff3562007544ff712860",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/jonkoping/": {
-   "hash": "e7fffe62f3e4cb212d132438",
+   "hash": "df8a1e8116ff3de8eabba2c6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/karlshamn/": {
-   "hash": "3d3bd105098f80d5dc8b6d1c",
+   "hash": "7edbe3fe010e41ab0174b9c6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/katoomba/": {
-   "hash": "d57d45c7a5306e5b616d867d",
+   "hash": "a9b056c5d8c07c8c91e67e6c",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/knarvik/": {
-   "hash": "5db6e9fc12c5a30747e3088c",
+   "hash": "33a71227b0b3b077216c60cb",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/kobenhavn/": {
-   "hash": "6d7634f9722a367d780d90b1",
+   "hash": "99b669330b00e273f2fe6c56",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/lausanne/": {
-   "hash": "b74bf2b4818decbe6db94ea0",
+   "hash": "9b67cda876428d2b2005b5af",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/llanberis/": {
-   "hash": "a50194f229e27a2326af080a",
+   "hash": "2f57472fff3716f66577fdbd",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/london/": {
-   "hash": "07af8ba7c24cff43e8895ea0",
+   "hash": "fda8d513ebece06e1196d57f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/luzern/": {
-   "hash": "c170dbc3d5888670b9075003",
+   "hash": "dc974247bd982d74d9a7475b",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/madrid/": {
-   "hash": "819a8fb650d4f98c43625fbb",
+   "hash": "21029b26c9721a5543553be6",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/malmo/": {
-   "hash": "f7786be89f9645db3d30156d",
+   "hash": "ab0e1759138cce0bfc8c460d",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/manchester/": {
-   "hash": "c1c85b84432c4aae30634d17",
+   "hash": "8633bed8518f97c614ec52bc",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/milano/": {
-   "hash": "79b45093858f8d48c78502b9",
+   "hash": "9af1be936b893c016a77dbb5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/milngavie/": {
-   "hash": "9be268da187a3734f4aa2e11",
+   "hash": "c434afe56ea5b8e5f5f6788f",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/odense/": {
-   "hash": "81337a3c360b3473d7c72fd8",
+   "hash": "468a9e1536d26f2cda278c49",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/olympic-valley/": {
-   "hash": "c361ef1bd655e8f4d988d546",
+   "hash": "865b21cc27164fbc75d30bb8",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/oslo/": {
-   "hash": "c40b9e879d911e24c9d8d22a",
+   "hash": "acdb141f399511b4d5303ffc",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/oulu/": {
-   "hash": "60af23bf6fe35365a5737df6",
+   "hash": "c9ed0d41d9fe2917c77e277e",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/oxberg/": {
-   "hash": "0c1024032a13ad4c70386b3f",
+   "hash": "6becc1b74a5126efe7bfa9de",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/paris/": {
-   "hash": "c06c326cc4139557966b4456",
+   "hash": "c28412b5ef8f8931fec914b4",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/philadelphia/": {
-   "hash": "edf0dae6b8b3bae533c3a5e2",
+   "hash": "9551ba85e819fe78859646ef",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/reykjavik/": {
-   "hash": "124ac3eb5418569ab9ef0f45",
+   "hash": "255025ae157ce2c67bf7feb1",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/roma/": {
-   "hash": "ba725fd71d0de11dc1920313",
+   "hash": "81ae912396790e8926d94113",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/salen/": {
-   "hash": "befc8f41b302107c605acf29",
+   "hash": "ea543cd6da0e08fa53b83686",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/stavanger/": {
-   "hash": "ae021763fa269e30fa350196",
+   "hash": "18b91d9a8963b152350c4678",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/stockholm/": {
-   "hash": "332920c99e641191d3ed8081",
+   "hash": "e0ed3240ed39c3021e56b828",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/tisleifjorden/": {
-   "hash": "467b895f779ce6f1908c9ba2",
+   "hash": "2cf36e7a3d54378bffc79754",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/tromso/": {
-   "hash": "42d6bc355e7292fd2679e67f",
+   "hash": "7e442cc5fd689c7aca304391",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/turku/": {
-   "hash": "3552ad01d847d7538bae428c",
+   "hash": "3e5d6d36490b8f2805f3e014",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/uppsala/": {
-   "hash": "d2b4b28f08bbdeaf8574b3bc",
+   "hash": "514adf6ee60434c0bfe9d515",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/valencia/": {
-   "hash": "e5c6e67495a436fe6dfc14eb",
+   "hash": "477b03e98b530ffd0a0fc641",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/wernigerode/": {
-   "hash": "c211cd88a61a7092d2f18d14",
+   "hash": "61cb181a49e47693f78b35f5",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/wien/": {
-   "hash": "fe279f4e0ab8db2a17f644c0",
+   "hash": "a3e9c4e18536cb54109bca1e",
    "lastmod": "2026-11-30"
   },
   "fr/courses/ville/zurich/": {
-   "hash": "815dced283714bdead6d58d2",
+   "hash": "d4574957ad5c0ae526f1bf8b",
    "lastmod": "2026-11-30"
   },
   "fr/courses/vivobarefoot-7k/": {
@@ -15534,7 +15591,7 @@
    "lastmod": "2026-11-25"
   },
   "fr/courses/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "e96f47d779acc3b11030ae98",
+   "hash": "b61af8afdb3eb9724045a1c4",
    "lastmod": "2026-11-30"
   },
   "fr/courses/zevenheuvelenloop-15-km/": {
@@ -15556,6 +15613,10 @@
   "fr/courses/zurich-maraton-de-sevilla-42k/": {
    "hash": "c725dc4a0a6879915eca78d2",
    "lastmod": "2026-11-26"
+  },
+  "fr/courses/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "a00efbc2a8d3b83425f1c7a5",
+   "lastmod": "2026-11-30"
   },
   "guider/byta-loparskor/": {
    "hash": "e8810bc939be7fa22b283890",
@@ -15582,7 +15643,7 @@
    "lastmod": "2026-11-24"
   },
   "lopp/": {
-   "hash": "c439d2ad97bd4f74a50dd4d7",
+   "hash": "d5a9611692f33b422cc3acca",
    "lastmod": "2026-11-30"
   },
   "lopp/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -15590,8 +15651,8 @@
    "lastmod": "2026-11-28"
   },
   "lopp/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "f01fbd0478c10a5d15f66ded",
-   "lastmod": "2026-11-26"
+   "hash": "85e73eb97da3fa00d9775e83",
+   "lastmod": "2026-11-30"
   },
   "lopp/20-km-de-bruxelles/": {
    "hash": "d0073ee79f77a451d91b3e81",
@@ -15738,7 +15799,7 @@
    "lastmod": "2026-11-30"
   },
   "lopp/behobia-san-sebastian-20k/": {
-   "hash": "8ab2d49d411e4faa0e44d506",
+   "hash": "e187d2b79f9a855ac8b718cd",
    "lastmod": "2026-11-30"
   },
   "lopp/belfast-city-marathon-42k/": {
@@ -15782,7 +15843,7 @@
    "lastmod": "2026-11-27"
   },
   "lopp/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "0e3aa8881a4bde5f9bd2e5cb",
+   "hash": "cadeffe356f0ba96782f5f7b",
    "lastmod": "2026-11-30"
   },
   "lopp/birkebeinerlopet-21-km/": {
@@ -15942,27 +16003,27 @@
    "lastmod": "2026-11-28"
   },
   "lopp/distans/10-km/": {
-   "hash": "d90391c10bcef3c0b62c3141",
+   "hash": "1be1ca9bb11faf00bb14583e",
    "lastmod": "2026-11-30"
   },
   "lopp/distans/5-km/": {
-   "hash": "8aa1aecae11b4bf36724991f",
+   "hash": "bd266b4e0ae9820184f4460f",
    "lastmod": "2026-11-30"
   },
   "lopp/distans/halvmaraton/": {
-   "hash": "bbbf68518fe974cb6f374a3b",
+   "hash": "e74926513902ae32523658f4",
    "lastmod": "2026-11-30"
   },
   "lopp/distans/maraton/": {
-   "hash": "a6d588377a840aa65501a931",
+   "hash": "4d1e8ad38b2b272c613d33db",
    "lastmod": "2026-11-30"
   },
   "lopp/distans/trail/": {
-   "hash": "ba19a846f72c86d65ca2af01",
+   "hash": "95a2533d7ce58c4d060536c5",
    "lastmod": "2026-11-30"
   },
   "lopp/distans/ultra/": {
-   "hash": "a8ac3886e2cd1c7fb9da4ff0",
+   "hash": "8579e41f045660fad3f2de54",
    "lastmod": "2026-11-30"
   },
   "lopp/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -16078,7 +16139,7 @@
    "lastmod": "2026-11-28"
   },
   "lopp/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "c7831a5bfd040a564cfb3742",
+   "hash": "84e52d8d29fa6d30053d495e",
    "lastmod": "2026-11-30"
   },
   "lopp/fuji-mountain-race-toppbanan-21k/": {
@@ -16426,139 +16487,139 @@
    "lastmod": "2026-11-28"
   },
   "lopp/land/australien/": {
-   "hash": "897b3040b5b557d5d7671080",
+   "hash": "9c66fc5b2179e935d10868e5",
    "lastmod": "2026-11-30"
   },
   "lopp/land/belgien/": {
-   "hash": "5b07a16246e4f7eb0bd596e4",
+   "hash": "a4fb5f1f837188ece1dbc3a9",
    "lastmod": "2026-11-30"
   },
   "lopp/land/brasilien/": {
-   "hash": "1b9c824763b3c79b927be0b8",
+   "hash": "a3247ed9f9f7b4faacec78b3",
    "lastmod": "2026-11-30"
   },
   "lopp/land/danmark/": {
-   "hash": "10ece94194803f60f0599460",
+   "hash": "4a71889d205610b3050832c0",
    "lastmod": "2026-11-30"
   },
   "lopp/land/finland/": {
-   "hash": "938731dee2a26bf5cdd3a509",
+   "hash": "5115b9e8bbc423e813964e85",
    "lastmod": "2026-11-30"
   },
   "lopp/land/frankrike/": {
-   "hash": "e9f77fd86c6314531e1591aa",
+   "hash": "e5aecb5c7a4756887003580e",
    "lastmod": "2026-11-30"
   },
   "lopp/land/grekland/": {
-   "hash": "5f20f42b7f1373aaf54e05ef",
+   "hash": "32ee56963ac6e44e52acb9e0",
    "lastmod": "2026-11-30"
   },
   "lopp/land/hongkong/": {
-   "hash": "5eed180426e70b77591b2f42",
+   "hash": "d0a2e70e6f3d9e3ce8bccef2",
    "lastmod": "2026-11-30"
   },
   "lopp/land/indien/": {
-   "hash": "757796067be7d7211b151723",
+   "hash": "14ede34ab154bba665f57c9c",
    "lastmod": "2026-11-30"
   },
   "lopp/land/irland/": {
-   "hash": "a58f4a91fbce121e5a5adb93",
+   "hash": "11b0c3e3929bb26b6ba733c8",
    "lastmod": "2026-11-30"
   },
   "lopp/land/island/": {
-   "hash": "afa82206190caf38c8819ef1",
+   "hash": "bf4d470de821ed1ab11cbcac",
    "lastmod": "2026-11-30"
   },
   "lopp/land/israel/": {
-   "hash": "627e28f9ff0ccc85f020f509",
+   "hash": "5c36ffbaee2d3caa231da7c4",
    "lastmod": "2026-11-30"
   },
   "lopp/land/italien/": {
-   "hash": "f588b95e4b40276fb5511fdf",
+   "hash": "f3398d758ececa1ec38d782c",
    "lastmod": "2026-11-30"
   },
   "lopp/land/japan/": {
-   "hash": "83ee50da62e8477da886087f",
+   "hash": "6ccdc0b264434458a7a45b15",
    "lastmod": "2026-11-30"
   },
   "lopp/land/kanada/": {
-   "hash": "efbbefc58f554c7c36d36578",
+   "hash": "5be335d8c0151d5ca41b24bf",
    "lastmod": "2026-11-30"
   },
   "lopp/land/kina/": {
-   "hash": "afa28d712c03abce48ed928d",
+   "hash": "c63ff38a429b0033466029ec",
    "lastmod": "2026-11-30"
   },
   "lopp/land/kroatien/": {
-   "hash": "4ba784173a84b03eed58224a",
+   "hash": "bc9029111ab985a0f5baeade",
    "lastmod": "2026-11-30"
   },
   "lopp/land/luxemburg/": {
-   "hash": "7a65def5fa5f3602438ffd7b",
+   "hash": "f01af6a1ef1ffa70f65df67c",
    "lastmod": "2026-11-30"
   },
   "lopp/land/marocko/": {
-   "hash": "fe9a9333f68731e0c33a188a",
+   "hash": "99ee5a8a57402c9304bf0537",
    "lastmod": "2026-11-30"
   },
   "lopp/land/nederlanderna/": {
-   "hash": "0ab2be4113794ab859bd704d",
+   "hash": "5e82d7b7a1bd8fbd9a3b6947",
    "lastmod": "2026-11-30"
   },
   "lopp/land/norge/": {
-   "hash": "1cf7f7395a22904de2f9bbdd",
+   "hash": "aef67531cbf416d32ffba6f1",
    "lastmod": "2026-11-30"
   },
   "lopp/land/nya-zeeland/": {
-   "hash": "e9ab83bae76b6e8ce7075e88",
+   "hash": "8a0aa4b6c50e76cce54a8020",
    "lastmod": "2026-11-30"
   },
   "lopp/land/osterrike/": {
-   "hash": "85effba39b5abe2295b12e96",
+   "hash": "e6f543e59efb0faffa06bacd",
    "lastmod": "2026-11-30"
   },
   "lopp/land/polen/": {
-   "hash": "8892b910eff89fea7cbfbd5a",
+   "hash": "52a7095e7a47f1ac7ad1cf09",
    "lastmod": "2026-11-30"
   },
   "lopp/land/portugal/": {
-   "hash": "d9ccaabab1ca9578a94103c6",
+   "hash": "b1edf6664e3c01783580a233",
    "lastmod": "2026-11-30"
   },
   "lopp/land/schweiz/": {
-   "hash": "5d42c8fc6277ef2a058b088c",
+   "hash": "6a1b9c7bf06321ee36c51cf6",
    "lastmod": "2026-11-30"
   },
   "lopp/land/spanien/": {
-   "hash": "157c4646b9cc5863f9c5c464",
+   "hash": "1f873640a497348092d3a8c9",
    "lastmod": "2026-11-30"
   },
   "lopp/land/storbritannien/": {
-   "hash": "e23545ef55e2124b9443d271",
+   "hash": "596e3fe8c7fc4ab5a8f37af0",
    "lastmod": "2026-11-30"
   },
   "lopp/land/sverige/": {
-   "hash": "f338132832dfb844963b409b",
+   "hash": "365797133298625688a2f07a",
    "lastmod": "2026-11-30"
   },
   "lopp/land/sydafrika/": {
-   "hash": "a18b455cf5d6fa83127e7406",
+   "hash": "aafa7e8769d07c77e3b42285",
    "lastmod": "2026-11-30"
   },
   "lopp/land/sydkorea/": {
-   "hash": "247f674db08b01a179ae6f20",
+   "hash": "4c4a2ada0b39487d12f370c8",
    "lastmod": "2026-11-30"
   },
   "lopp/land/tyskland/": {
-   "hash": "55785a8969e8132571b4d363",
+   "hash": "32f931f5acf2c45c6f846773",
    "lastmod": "2026-11-30"
   },
   "lopp/land/ungern/": {
-   "hash": "b95143a8c4da639b5c12e2b0",
+   "hash": "2c3c0c9fea14b594fdbad11e",
    "lastmod": "2026-11-30"
   },
   "lopp/land/usa/": {
-   "hash": "17e5675556c75f3da647c666",
+   "hash": "1f50a100d584f91b27d8636e",
    "lastmod": "2026-11-30"
   },
   "lopp/laugavegur-ultra-marathon-52k/": {
@@ -16634,55 +16695,55 @@
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2026-10/": {
-   "hash": "06cbbf00f530c37513404a8c",
+   "hash": "592daef81ce7734bd4cef32b",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2026-11/": {
-   "hash": "ab29aba00e707357cd4e1d1d",
+   "hash": "edfc225d94351b7f8b046a80",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2026-12/": {
-   "hash": "bb7b3a34e8074aeaccc72a67",
+   "hash": "24c2b3a1fed90254635bd65f",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-01/": {
-   "hash": "3217abe06a4cc766ad9c4d33",
+   "hash": "67516a3c9930c099ee4461f1",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-02/": {
-   "hash": "c7c08488d876826c5eb1258d",
+   "hash": "894918f676561badee48f9e1",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-03/": {
-   "hash": "668a3b6f607e8bd6da0dfe0e",
+   "hash": "23045162881f1555fbe5f3fe",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-04/": {
-   "hash": "9d71b5872daf9ff082e0e545",
+   "hash": "77c9d3aab78a91f7c097c20d",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-05/": {
-   "hash": "135c9144245ebcc1a8028320",
+   "hash": "d4149b7fe316940693e4331c",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-06/": {
-   "hash": "c2e5caaee8dc40d224903f34",
+   "hash": "af6db5fdaf0a8a2661187436",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-07/": {
-   "hash": "ce723cb306e74f4e3d560b28",
+   "hash": "dca44f86026c19c0d4358ac8",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-08/": {
-   "hash": "976f86919a3097bdd384805d",
+   "hash": "1e93a4d0b75691c0cb565ccb",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-09/": {
-   "hash": "87e28235885f93379a944c54",
+   "hash": "0618e68524622565298caef7",
    "lastmod": "2026-11-30"
   },
   "lopp/manad/2027-10/": {
-   "hash": "2bcd18d47da4f047e0354fa1",
+   "hash": "4f168546c2bacb478ea96e37",
    "lastmod": "2026-11-30"
   },
   "lopp/manchester-marathon-42k/": {
@@ -16690,7 +16751,7 @@
    "lastmod": "2026-11-28"
   },
   "lopp/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "29fd4d6429df980a971656ed",
+   "hash": "9e6757a49977c2ef84b40fa1",
    "lastmod": "2026-11-30"
   },
   "lopp/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -16780,6 +16841,10 @@
   "lopp/media-maraton-de-bogota-mmb-21k/": {
    "hash": "9cd298fd662ece17e7625685",
    "lastmod": "2026-11-26"
+  },
+  "lopp/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "f1acabf8d97f9f162575b340",
+   "lastmod": "2026-11-30"
   },
   "lopp/medtronic-twin-cities-marathon-42k/": {
    "hash": "657b165e1bf33f5f86c1ec56",
@@ -16874,7 +16939,7 @@
    "lastmod": "2026-11-30"
   },
   "lopp/movistar-madrid-medio-maraton-21k/": {
-   "hash": "233c689dde00b5c24d04aa29",
+   "hash": "62da07839679ff0f603097e4",
    "lastmod": "2026-11-30"
   },
   "lopp/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -17106,11 +17171,11 @@
    "lastmod": "2026-11-27"
   },
   "lopp/sida/2/": {
-   "hash": "b9cc7853c4391de5b113865e",
+   "hash": "298ede4ac007fd671b2914eb",
    "lastmod": "2026-11-30"
   },
   "lopp/sida/3/": {
-   "hash": "33c4f2b5c631121c3c72e6d4",
+   "hash": "122bee35799ca0dc61c2ae8b",
    "lastmod": "2026-11-30"
   },
   "lopp/sinister-7-ultra-100-miler-161k/": {
@@ -17126,8 +17191,8 @@
    "lastmod": "2026-11-26"
   },
   "lopp/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "d01f7b09be10ce4b8a33d86a",
-   "lastmod": "2026-11-27"
+   "hash": "ac4850380aea8d6ab4bb36ca",
+   "lastmod": "2026-11-30"
   },
   "lopp/spar-budapest-marathon-42-2-km/": {
    "hash": "af4e42184c91dba0778e5d95",
@@ -17150,207 +17215,207 @@
    "lastmod": "2026-11-30"
   },
   "lopp/stad/annecy/": {
-   "hash": "61e299000fe4c507306e2c69",
+   "hash": "b8b5ca5274bccaa9ee65228d",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/arefjallen/": {
-   "hash": "cde20c754296d14c372b8994",
+   "hash": "700fe730745c1eab786b002e",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/barcelona/": {
-   "hash": "6a48f989ce3cb2b944c5e552",
+   "hash": "74ac55c673d0ed549f824798",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/bastad/": {
-   "hash": "c2d7700bb15f01a05c89f0b1",
+   "hash": "8df2b7479e2fa2c30630220f",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/bergen/": {
-   "hash": "9fc4580a032ebe06dc112224",
+   "hash": "4e27c81c24b08bc08bc3e83c",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/berlin/": {
-   "hash": "f835ce068047d5169f8505c3",
+   "hash": "1aa1e395cbb3fe9a886bb2d0",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/budapest/": {
-   "hash": "6b5935644a0dac3e427c1722",
+   "hash": "8def5556e79c23b93f418bd2",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/cape-town/": {
-   "hash": "37a5816d3e4e4e9e8df50d48",
+   "hash": "ba2647971aac0b1793b4fd94",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/castellon-de-la-plana/": {
-   "hash": "d65302cd713bb1e408d0ab7a",
+   "hash": "0002bfca79906780440f606f",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/courmayeur/": {
-   "hash": "74155932d7244c78132467c4",
+   "hash": "7805f793e72386f86031d1c4",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/goteborg/": {
-   "hash": "b72c2e0fc482708d0ca73624",
+   "hash": "ba9cff6a9a07d73b707d762d",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/hamburg/": {
-   "hash": "ada58ee95f91fc0e861ee028",
+   "hash": "9919993ef99280fc34e6a004",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/harnosand/": {
-   "hash": "668794b44c748bbd7cb2a5e1",
+   "hash": "2be79cbbdd190cd47420fdad",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/helsingborg/": {
-   "hash": "909995a0ffae9af57d52eb9e",
+   "hash": "022211a92077d5eff762e296",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/helsingfors/": {
-   "hash": "4e2c500e43da98af6d207a20",
+   "hash": "0be27e39a17e638cf1ecaf80",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/helsinki/": {
-   "hash": "1ac8ac6c288f65ff0963901b",
+   "hash": "f2406757d75ed1bfcb1c0f4c",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/holmestrand/": {
-   "hash": "4fd48d0bd305c499c403d019",
+   "hash": "2ef1f3688aa475252e353c4a",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/jonkoping/": {
-   "hash": "aa73ed772d87b6666eb943d4",
+   "hash": "6fe2518b6580033be5ddd9dd",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/karlshamn/": {
-   "hash": "a4a0f355a3c0d78b5e38ab5c",
+   "hash": "2dc0baec74caccf1cc3535cf",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/katoomba/": {
-   "hash": "7f9a2aac6a7b67a0dca48833",
+   "hash": "232c5aac418634b79792991e",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/knarvik/": {
-   "hash": "11873523180d5391d54c7321",
+   "hash": "722fa7eae239f7178b75b642",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/kobenhavn/": {
-   "hash": "dd2392633730be88e148fd13",
+   "hash": "29cca9667d40198f9e618946",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/lausanne/": {
-   "hash": "bab075aa33bb21e29321c4f9",
+   "hash": "0ce75d2463a8eefbd99e5711",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/llanberis/": {
-   "hash": "e76822c828a9023a384f0936",
+   "hash": "af87186a1e4692bfa325ba24",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/london/": {
-   "hash": "d7a9640d314847362361b14b",
+   "hash": "6922b2f144f3931647f6eb25",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/luzern/": {
-   "hash": "f28c59525f02df0b77af564f",
+   "hash": "c8af59091741690b83ccbf6f",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/madrid/": {
-   "hash": "4682c7565777bb13a1f4311a",
+   "hash": "d6007f45e1563d66dbc99265",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/malmo/": {
-   "hash": "860fa9783345eeb0b1762558",
+   "hash": "22b3b055e4b77e4e2d5e5569",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/manchester/": {
-   "hash": "2444594726341b744baa478c",
+   "hash": "7a152d84843de32b14531667",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/milano/": {
-   "hash": "c154e2fb2c3e8978ecef9356",
+   "hash": "b516d832d7be0cb82874163e",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/milngavie/": {
-   "hash": "1d4af67bb60652d1db77c876",
+   "hash": "3676b5f80aa35289ef7cbbf1",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/odense/": {
-   "hash": "c83e016dad7d61bf0890ad1d",
+   "hash": "6dbd2f619c73e66e969ddaad",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/olympic-valley/": {
-   "hash": "23ced8f961d26fcecfcc7147",
+   "hash": "2ce6662f2e5d0cb9c0b5bfb9",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/oslo/": {
-   "hash": "7b77824ef8c26ad5f5611333",
+   "hash": "bd00613d7f3461c4e9b4813f",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/oulu/": {
-   "hash": "92faa2647103fa3f279bf014",
+   "hash": "93cbb4a100b02f163529d7de",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/oxberg/": {
-   "hash": "95c79e42d743495239eedda1",
+   "hash": "dbbc49a4ab5dc0c1b8da7049",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/paris/": {
-   "hash": "58a9ac4ec4894511f52c70b4",
+   "hash": "087c853ecd1963e1e5725eb6",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/philadelphia/": {
-   "hash": "2c1cfe112cefe3ae9784c128",
+   "hash": "8f234789dc1c37d025c6c995",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/reykjavik/": {
-   "hash": "7760eba4026f6b07ffd63f54",
+   "hash": "26b29b698c392fa1d955b91f",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/roma/": {
-   "hash": "02322c79ab1f86abb314d29a",
+   "hash": "d9c8e3492510fe65de74c720",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/salen/": {
-   "hash": "ec62acf777f9a454427983af",
+   "hash": "073c2ffd022f35129ea662f0",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/stavanger/": {
-   "hash": "154abf8fa26d9507167ce583",
+   "hash": "9222ebbd502cc253858e7fd4",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/stockholm/": {
-   "hash": "bc7bf1fdc91fc94d0efb1a18",
+   "hash": "cfcb8524b381b10ebbdfece0",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/tisleifjorden/": {
-   "hash": "fbb5fac37fccea6f7a0f88ed",
+   "hash": "b7a60ec6d3e9c04a96c93c79",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/tromso/": {
-   "hash": "14a3d1b72b330702411115c7",
+   "hash": "47a33c66f9ca8c4d3416e4cb",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/turku/": {
-   "hash": "7680433bc6bf7338717398c8",
+   "hash": "0a17b076669292a90f68f790",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/uppsala/": {
-   "hash": "f048d05647f30a3771815cce",
+   "hash": "46120ebdac1a6b3b50aa87f6",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/valencia/": {
-   "hash": "ae634f62d577d1a3ee3ddfab",
+   "hash": "3ad346a917a83e85fe0ec61b",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/wernigerode/": {
-   "hash": "b45b12acd6737c568d196f7c",
+   "hash": "58e498369d943838505e9168",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/wien/": {
-   "hash": "74afc411033d4e434cec28f2",
+   "hash": "22849efa0af25bdf598571b7",
    "lastmod": "2026-11-30"
   },
   "lopp/stad/zurich/": {
-   "hash": "484a3e33b2a579e782da323c",
+   "hash": "6e287aead0276a3bb9368759",
    "lastmod": "2026-11-30"
   },
   "lopp/standard-chartered-hong-kong-marathon-marathon-42-195-km/": {
@@ -17426,7 +17491,7 @@
    "lastmod": "2026-11-26"
   },
   "lopp/tenerife-bluetrail-110k/": {
-   "hash": "0918b230a0d88c6add542578",
+   "hash": "0ceea1d3707a04b21237d082",
    "lastmod": "2026-11-30"
   },
   "lopp/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -17482,7 +17547,7 @@
    "lastmod": "2026-11-26"
   },
   "lopp/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "fb7ea4cbe0495fb632bac194",
+   "hash": "ab3b487faba94a9476d844aa",
    "lastmod": "2026-11-30"
   },
   "lopp/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -17506,7 +17571,7 @@
    "lastmod": "2026-11-25"
   },
   "lopp/transvulcania-ultramarathon-73k/": {
-   "hash": "ff06c823cd001a793bfdacab",
+   "hash": "91a1c0c5383c81435172628d",
    "lastmod": "2026-11-30"
   },
   "lopp/trek-matterhorn-ultraks-sky-49-km/": {
@@ -17518,7 +17583,7 @@
    "lastmod": "2026-11-27"
   },
   "lopp/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "76484c40edf4e73473acd194",
+   "hash": "a752f2dc1838e94413e40a8a",
    "lastmod": "2026-11-30"
   },
   "lopp/uddloppet-10-km/": {
@@ -17570,7 +17635,7 @@
    "lastmod": "2026-11-26"
   },
   "lopp/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "1c34acf64a54dec2790ab182",
+   "hash": "5b672bda3af98d3c64a32ebc",
    "lastmod": "2026-11-30"
   },
   "lopp/varruset-goteborg-5-km/": {
@@ -17666,7 +17731,7 @@
    "lastmod": "2026-11-25"
   },
   "lopp/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "08c7f54cc4e61c1326ec4e51",
+   "hash": "d411827ea53fc0f68e5ae0f6",
    "lastmod": "2026-11-30"
   },
   "lopp/zevenheuvelenloop-15-km/": {
@@ -17689,8 +17754,12 @@
    "hash": "b53a8884aac78bba12a44aa8",
    "lastmod": "2026-11-26"
   },
+  "lopp/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "fd5230f89c23b455352ecdad",
+   "lastmod": "2026-11-30"
+  },
   "nb/lop/": {
-   "hash": "3e5fbfcaefc725f221f49dc8",
+   "hash": "a910a98579a71631da646e80",
    "lastmod": "2026-11-30"
   },
   "nb/lop/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -17698,8 +17767,8 @@
    "lastmod": "2026-11-28"
   },
   "nb/lop/10k-valencia-ibercaja-by-kiprun/": {
-   "hash": "0446d0b038e77e41fe1f6414",
-   "lastmod": "2026-11-26"
+   "hash": "5c8744c4dc1594ab1ac814fa",
+   "lastmod": "2026-11-30"
   },
   "nb/lop/20-km-de-bruxelles/": {
    "hash": "43f5e5f7cfcc733bd4d3dc02",
@@ -17846,7 +17915,7 @@
    "lastmod": "2026-11-30"
   },
   "nb/lop/behobia-san-sebastian-20k/": {
-   "hash": "27500d0b6bf6aa7ca641cb61",
+   "hash": "ddb6557fd3d84c699342f471",
    "lastmod": "2026-11-30"
   },
   "nb/lop/belfast-city-marathon-42k/": {
@@ -17890,7 +17959,7 @@
    "lastmod": "2026-11-27"
   },
   "nb/lop/bilbao-night-running-fest-media-maraton-21k/": {
-   "hash": "98fabb7d48a2c827f758f600",
+   "hash": "5dc8ae318ab03b6528858e06",
    "lastmod": "2026-11-30"
   },
   "nb/lop/birkebeinerlopet-21-km/": {
@@ -17954,207 +18023,207 @@
    "lastmod": "2026-11-27"
   },
   "nb/lop/by/annecy/": {
-   "hash": "915fedb4f8126d20389810cf",
+   "hash": "96d66af38d6d8fb86899c6df",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/arefjallen/": {
-   "hash": "00e61118b7dfca9032b3a443",
+   "hash": "f6a8201241a9ac3952f45e27",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/barcelona/": {
-   "hash": "87eafbbb3a907e1eea0bdc8d",
+   "hash": "fb9f4ffa4d78df104d8f96dc",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/bastad/": {
-   "hash": "1ac4c3943399dece8d6688d0",
+   "hash": "725d2d6b6ece04ce83107bf1",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/bergen/": {
-   "hash": "d2a02e2bc6b698b12a27030a",
+   "hash": "9764f5b484a8cd8febb8bc8f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/berlin/": {
-   "hash": "d3480067c3de0663f2c89256",
+   "hash": "9dfef4f8879583effdbb2256",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/budapest/": {
-   "hash": "c37c09e21abad81528db2113",
+   "hash": "7f1ff16fe265d9625677be7d",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/cape-town/": {
-   "hash": "2b9234e37e5e4daa1ad7ea78",
+   "hash": "928508c6b7349a38cb5127c1",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/castellon-de-la-plana/": {
-   "hash": "5776afc387f0460cb687728f",
+   "hash": "911b3b81d3aa880980ad1d65",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/courmayeur/": {
-   "hash": "b9a0a2e63c7e9c565594f841",
+   "hash": "c76679c60feef1c3e2db92b3",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/goteborg/": {
-   "hash": "88ddf8c659134946657c4dec",
+   "hash": "ed32a96348f055a9be34db78",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/hamburg/": {
-   "hash": "c23c0f4d97803b3627ce6fe2",
+   "hash": "d16d53aa112da982a8df9ca7",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/harnosand/": {
-   "hash": "76aecd4d1496f5f6c3de7503",
+   "hash": "b58ffce332f740e6fea8d0a3",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/helsingborg/": {
-   "hash": "fef1265da011f061d811af14",
+   "hash": "d1fb912cec2ded7d8eb2203c",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/helsingfors/": {
-   "hash": "12bf99a348fffb64c7276435",
+   "hash": "b09fe2ed345ff9d8ca0ec0de",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/helsinki/": {
-   "hash": "c32c71f0b580fe457a7f1eaa",
+   "hash": "f981731832fe5371cdddfffa",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/holmestrand/": {
-   "hash": "848dd26d4a83e39a7b54901c",
+   "hash": "984915d41bf91ea1b645bafb",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/jonkoping/": {
-   "hash": "0a5c74e38455b7c04a56df29",
+   "hash": "ee4eca5a06b069cec6677537",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/karlshamn/": {
-   "hash": "1a090e5ec0960ac7000880c5",
+   "hash": "037aba2af5dfeb244f7a9c42",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/katoomba/": {
-   "hash": "ac593ac7a9009d7602754962",
+   "hash": "cc62d825dbfa3202438c0281",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/knarvik/": {
-   "hash": "1bff47a9c777febbf1913f2a",
+   "hash": "b4b8ede0d03afd87e56a6bcb",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/kobenhavn/": {
-   "hash": "f1e39effbeb949dc6cb44b67",
+   "hash": "a9906c88b2e21304eb8f6f21",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/lausanne/": {
-   "hash": "0eb2a3ee5d1b4f0ec30b6152",
+   "hash": "4090898ff4aa763371a9a8b8",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/llanberis/": {
-   "hash": "5f15ce5b3a6b4f7df7fc62a0",
+   "hash": "a68eefe8952943782cbda5b5",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/london/": {
-   "hash": "32393002cd87ef106b998616",
+   "hash": "ef13bf67214fdc1f4d172a8a",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/luzern/": {
-   "hash": "3f8d6f308ecf1cbf20bd9085",
+   "hash": "6640a79c3f3d1434abebbcbc",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/madrid/": {
-   "hash": "0cd0e8aa661f641dfcfd9805",
+   "hash": "be96690aef807a67be469190",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/malmo/": {
-   "hash": "0bcde8ad0dd96beaa5e6d759",
+   "hash": "043d4d4f789a13d30eb38f77",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/manchester/": {
-   "hash": "e58bee8b3c2fce5d4304a16e",
+   "hash": "09ecae0081b51fe1c3047485",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/milano/": {
-   "hash": "485ed188a579b8a7018dc4e2",
+   "hash": "79cde6da213f098119eed284",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/milngavie/": {
-   "hash": "050a5c4ab0ed19ca598487f0",
+   "hash": "3707dd858e9bbc9748a0269b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/odense/": {
-   "hash": "215b4d0b1f01a2be87528b9c",
+   "hash": "6f6a2b68665bae79072c8e1f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/olympic-valley/": {
-   "hash": "1bc33186d27674bb28f4aa32",
+   "hash": "8ac815f5ff09683498db932b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/oslo/": {
-   "hash": "29fc08de6c948e24a9ef39b6",
+   "hash": "dc554f4fdd5defd6e998a330",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/oulu/": {
-   "hash": "1428646f124aac2844738724",
+   "hash": "3d29fc17f69708990ac440a8",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/oxberg/": {
-   "hash": "d1ceea05c66892a5e88a3a24",
+   "hash": "dc2ccb4eaa8049fb21711588",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/paris/": {
-   "hash": "b5a55e5f956c719e23e323f2",
+   "hash": "88c483af8b18c71d215cff1c",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/philadelphia/": {
-   "hash": "3efb94c8804afe1688be18c3",
+   "hash": "09c389a2be8819fecf9d838b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/reykjavik/": {
-   "hash": "ff6ef76e69fc68a08c7acd19",
+   "hash": "4f308c84da1bc689d842fd64",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/roma/": {
-   "hash": "2b9df1e74b604f4e7e00f6b3",
+   "hash": "8fbfebcdf7985234b5547b1b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/salen/": {
-   "hash": "2a3405dc87a65eff662ef782",
+   "hash": "0297bc6757b4a7395aa2f0b8",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/stavanger/": {
-   "hash": "13be0e00b0591916e9d977b8",
+   "hash": "38552aec0dbfd20a00c72956",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/stockholm/": {
-   "hash": "48ad872831aba9a468fc029f",
+   "hash": "a45489534d4b8afe1a739d00",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/tisleifjorden/": {
-   "hash": "af66fd93ceff6599fb9e4255",
+   "hash": "254f174f6e6a7ad3ef3cfdc5",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/tromso/": {
-   "hash": "b9f5b054d5e0004c4eb86a82",
+   "hash": "6722f4e63ea48c3d052dc007",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/turku/": {
-   "hash": "8c6d2beef5f8174f905dc934",
+   "hash": "72131cc2a0bf27618489448e",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/uppsala/": {
-   "hash": "32171a57c70ebf0ec8b57f0b",
+   "hash": "75a3f6f81a8e79898b94b737",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/valencia/": {
-   "hash": "ddbbeaf44e20fcf33f584cad",
+   "hash": "991d90ad0bdc88d417abd659",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/wernigerode/": {
-   "hash": "6bf63ac4b4e99a9ae04600cb",
+   "hash": "67c0ed0e8b238a5ef481564f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/wien/": {
-   "hash": "942622b24c172cb94fd4f3bb",
+   "hash": "e9087086cb5a4222a861b8f8",
    "lastmod": "2026-11-30"
   },
   "nb/lop/by/zurich/": {
-   "hash": "4dd81eae66ded62e2d789be4",
+   "hash": "0f1e87b5ae2114c479bcf54b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/byd-singapore-international-marathon-presented-by-adidas-byd-marathon-42k/": {
@@ -18254,27 +18323,27 @@
    "lastmod": "2026-11-28"
   },
   "nb/lop/distanse/10-km/": {
-   "hash": "d08b83389ec70de8d776f9ae",
+   "hash": "c32e7719193595a474a14cf0",
    "lastmod": "2026-11-30"
   },
   "nb/lop/distanse/5-km/": {
-   "hash": "c157c92e2a08006f76984380",
+   "hash": "233885556c78aa60f579ac34",
    "lastmod": "2026-11-30"
   },
   "nb/lop/distanse/halvmaraton/": {
-   "hash": "486dbbdb771c959b3864f77e",
+   "hash": "af39dbab82aab3a11485c184",
    "lastmod": "2026-11-30"
   },
   "nb/lop/distanse/maraton/": {
-   "hash": "97ed9c144f763bd6b0ee94b4",
+   "hash": "df65ce6857d4880d6634a505",
    "lastmod": "2026-11-30"
   },
   "nb/lop/distanse/terrenglop/": {
-   "hash": "7786dff5612bd9534cac213a",
+   "hash": "445d70a8cdfd319160da9e83",
    "lastmod": "2026-11-30"
   },
   "nb/lop/distanse/ultra/": {
-   "hash": "8e0c173aa9578aa21ee4c565",
+   "hash": "62d84501848a8bc887ab8dd0",
    "lastmod": "2026-11-30"
   },
   "nb/lop/dnb-oslo-maraton-halvmaraton-21k/": {
@@ -18390,7 +18459,7 @@
    "lastmod": "2026-11-28"
   },
   "nb/lop/fuga-penyagolosa-trails-csp-106-km/": {
-   "hash": "6f258a63defe6d09c4bdbbfd",
+   "hash": "049bd3579e33e7ccfdfe0a4b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/fuji-mountain-race-toppbanan-21k/": {
@@ -18738,139 +18807,139 @@
    "lastmod": "2026-11-28"
   },
   "nb/lop/land/australia/": {
-   "hash": "d2b33328c48433468f7b4afd",
+   "hash": "2ea0aec46132582ac834d72f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/belgia/": {
-   "hash": "ddca3951f9ab0fa67808e5b8",
+   "hash": "8bbd2ef74d506b76bfb87484",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/brasil/": {
-   "hash": "f215c4a6fb3ff361aea8e81d",
+   "hash": "eb870dd97920d34527603dff",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/canada/": {
-   "hash": "7a7b40cc8b955cd9a87cd16a",
+   "hash": "3824652efb055c85371b262b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/danmark/": {
-   "hash": "2fd147dc8c26d98988a6f460",
+   "hash": "f13006ab1e6dec0a89c48828",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/finland/": {
-   "hash": "fe6e53702d98e7e74b287c66",
+   "hash": "4c21a1f876bb171f536c4f79",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/frankrike/": {
-   "hash": "4d9d4593066a9c8b3592fbc2",
+   "hash": "cce39fca0e9c9290a743ae49",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/hellas/": {
-   "hash": "748225b5e65ca4c32c4d651f",
+   "hash": "b642359bd4a4ec89a505908e",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/hongkong/": {
-   "hash": "cef6c25229cc344cb3ef5c53",
+   "hash": "baae3b6a063f3b9eec3a10aa",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/india/": {
-   "hash": "2c6ad4f05ec5fb4a6694e0b8",
+   "hash": "6b699db9d2e32ebb68625de4",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/irland/": {
-   "hash": "9fa179b9351de2b7226a7e2f",
+   "hash": "d55a4faab1e23628ef8918d9",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/island/": {
-   "hash": "b42b0032e8b39efe01236ea3",
+   "hash": "2afd9e93d025712d961c43ff",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/israel/": {
-   "hash": "de5c2d503da135e60ce47c4f",
+   "hash": "8edc955712dcb1042d571053",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/italia/": {
-   "hash": "fbb385c3d244c4bf4f1ad5af",
+   "hash": "6cbabd0623217d055a4e5949",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/japan/": {
-   "hash": "1bace31c71abf8507f0294b0",
+   "hash": "cc67dfc0b446a4d3ca804343",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/kina/": {
-   "hash": "d8666a3435e8607d13132b7e",
+   "hash": "1e762040f5430405b1f2a4ff",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/kroatia/": {
-   "hash": "9fde28d6cef4bd36b22caaa5",
+   "hash": "f62e32938c3cd2363b280ec6",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/luxemburg/": {
-   "hash": "07520230ff1c78f47ca5d834",
+   "hash": "96aa349163daea74c199b4ba",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/marokko/": {
-   "hash": "42412e93ec8716b84c8b5157",
+   "hash": "57024905df474244b2b03fde",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/nederland/": {
-   "hash": "167e94fcfe20642eee7cee3f",
+   "hash": "91d01c6129041acd98d6defa",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/new-zealand/": {
-   "hash": "0c8bbb05c4c30c652413a0f3",
+   "hash": "4f10996b9141dccc5eeb73aa",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/norge/": {
-   "hash": "4f5591265ac20a53c112c15c",
+   "hash": "1c304fac0593a8de0ead9a28",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/osterrike/": {
-   "hash": "baaa4838e91ff04c3d0c1d61",
+   "hash": "b19daef80810fed935c1182f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/polen/": {
-   "hash": "ec19387294f065bc51ea8988",
+   "hash": "ad241c84df93aed071b24071",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/portugal/": {
-   "hash": "f6117293bf70d61108df7cdc",
+   "hash": "c14872c191c549b703f0f9e6",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/sor-afrika/": {
-   "hash": "f37f13ebedc373f1e66c4b74",
+   "hash": "fe29dc7da3469d692c02266b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/sor-korea/": {
-   "hash": "a622101f05a9c4464c07e694",
+   "hash": "047c1f5608ec8b9686d9299b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/spania/": {
-   "hash": "668f616f95f4f88e4b31fb46",
+   "hash": "b14c3de960d24993a08823f2",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/storbritannia/": {
-   "hash": "06eca0c6b8de7a9ff886908c",
+   "hash": "0f924117cb2291358adc6878",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/sveits/": {
-   "hash": "c900e773647eec2fd4c35eab",
+   "hash": "6ef0493f527f976c47941b76",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/sverige/": {
-   "hash": "12273e552631fa7cf615c8e1",
+   "hash": "ea3bf8d845ea6dd15ddf4219",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/tyskland/": {
-   "hash": "58cf79f7e62f0f5882076031",
+   "hash": "98ee2536429b2a8516eb2f4a",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/ungarn/": {
-   "hash": "d36c5d65801214119344a676",
+   "hash": "04db21d68a9b2f74aa3a576a",
    "lastmod": "2026-11-30"
   },
   "nb/lop/land/usa/": {
-   "hash": "dea212da60b617b841bb46f1",
+   "hash": "43485bc3dd69d24302212091",
    "lastmod": "2026-11-30"
   },
   "nb/lop/laugavegur-ultra-marathon-52k/": {
@@ -18950,59 +19019,59 @@
    "lastmod": "2026-11-28"
   },
   "nb/lop/maned/2026-10/": {
-   "hash": "52e02ce5d3c05fc7d8c63c09",
+   "hash": "a150dede9322e180b69e1382",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2026-11/": {
-   "hash": "07b47c68803d8945fb27d31d",
+   "hash": "d97ece8e3a85373c837c3b79",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2026-12/": {
-   "hash": "b8e87d9827fbe66412aba7ba",
+   "hash": "17451167e880738d0d77bca4",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-01/": {
-   "hash": "155c1b3f0279c305517a8067",
+   "hash": "13ea96c83aed73d9425d671d",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-02/": {
-   "hash": "b291e7c480a1f1ecef6ef00c",
+   "hash": "64234a0fb4ecbc2592298428",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-03/": {
-   "hash": "e1c395ef7f85d8b201dbfc2a",
+   "hash": "0d9dd21bf11f1135253a8bb9",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-04/": {
-   "hash": "e4ebbf3289ebe58c7174bb97",
+   "hash": "f1cf3ac8cb42c0651bec5b72",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-05/": {
-   "hash": "2680b221abbaf1769f6c6fa5",
+   "hash": "545ba0ee8a9929706b15b0d4",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-06/": {
-   "hash": "8095d6039e6513eb198b7e54",
+   "hash": "7071cc26d13b0e39c23b969e",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-07/": {
-   "hash": "bd7b2ed7242ad7b1fa5712f7",
+   "hash": "0abc372fa65e87acd8c8f9b6",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-08/": {
-   "hash": "81d442ce12b7f146b8587c61",
+   "hash": "25ee9a5175ec9cd5bf3a641b",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-09/": {
-   "hash": "76c3e0c44265e1d183824157",
+   "hash": "2610ab1472c9ff7e0b0693da",
    "lastmod": "2026-11-30"
   },
   "nb/lop/maned/2027-10/": {
-   "hash": "1ae2db2d6479e226dd5acd95",
+   "hash": "dda0f5019cacfae611b3bd52",
    "lastmod": "2026-11-30"
   },
   "nb/lop/mann-filter-maraton-de-zaragoza-42k/": {
-   "hash": "f3d0eea6bae0b1495eff08f7",
+   "hash": "679a3237692447a1ef74d084",
    "lastmod": "2026-11-30"
   },
   "nb/lop/marathon-beneva-de-montreal-marathon-42-2-km/": {
@@ -19092,6 +19161,10 @@
   "nb/lop/media-maraton-de-bogota-mmb-21k/": {
    "hash": "3cc006870016a532ae1572b5",
    "lastmod": "2026-11-26"
+  },
+  "nb/lop/medio-maraton-valencia-trinidad-alfonso-zurich-21k/": {
+   "hash": "da0dcf3cd1e0afd69101020e",
+   "lastmod": "2026-11-30"
   },
   "nb/lop/medtronic-twin-cities-marathon-42k/": {
    "hash": "6dfc5fedd4f4e45c91d04f6a",
@@ -19186,7 +19259,7 @@
    "lastmod": "2026-11-30"
   },
   "nb/lop/movistar-madrid-medio-maraton-21k/": {
-   "hash": "66ce870a58bdb39571b9935f",
+   "hash": "613d2baaa966fab0ecfcb001",
    "lastmod": "2026-11-30"
   },
   "nb/lop/mozart-100-by-utmb-mozart-ultra-84-km/": {
@@ -19418,11 +19491,11 @@
    "lastmod": "2026-11-27"
   },
   "nb/lop/side/2/": {
-   "hash": "aa3a61885f833fdc32f0f8ed",
+   "hash": "e05b2d77aa2b094be66660c2",
    "lastmod": "2026-11-30"
   },
   "nb/lop/side/3/": {
-   "hash": "072574415a0733d53c9e8b84",
+   "hash": "7beef0cbf00b33d8321f7e99",
    "lastmod": "2026-11-30"
   },
   "nb/lop/sinister-7-ultra-100-miler-161k/": {
@@ -19438,8 +19511,8 @@
    "lastmod": "2026-11-26"
   },
   "nb/lop/solastranden-halvmaraton-halvmaraton-21-km/": {
-   "hash": "058d61cb7210e3199bf81015",
-   "lastmod": "2026-11-27"
+   "hash": "449cad75dd053543e3b790d8",
+   "lastmod": "2026-11-30"
   },
   "nb/lop/spar-budapest-marathon-42-2-km/": {
    "hash": "08a40352531c76b1fb5d2c05",
@@ -19534,7 +19607,7 @@
    "lastmod": "2026-11-26"
   },
   "nb/lop/tenerife-bluetrail-110k/": {
-   "hash": "e9c277c3f70acd904f5dd6e4",
+   "hash": "8b6100057bf5d9e745789c5f",
    "lastmod": "2026-11-30"
   },
   "nb/lop/tenzing-hillary-everest-marathon-full-marathon-42km/": {
@@ -19590,7 +19663,7 @@
    "lastmod": "2026-11-26"
   },
   "nb/lop/trail-menorca-cami-de-cavalls-tmcdc-185-km/": {
-   "hash": "013320cd65e38871971ca66e",
+   "hash": "205597a252f2a977d0cfb73e",
    "lastmod": "2026-11-30"
   },
   "nb/lop/trail-verbier-st-bernard-by-utmb-x-alpine-140-km/": {
@@ -19614,7 +19687,7 @@
    "lastmod": "2026-11-25"
   },
   "nb/lop/transvulcania-ultramarathon-73k/": {
-   "hash": "b31c3b184ad2771a943b14c5",
+   "hash": "7e11ef75214424f1b9dc8518",
    "lastmod": "2026-11-30"
   },
   "nb/lop/trek-matterhorn-ultraks-sky-49-km/": {
@@ -19626,7 +19699,7 @@
    "lastmod": "2026-11-27"
   },
   "nb/lop/tui-palma-marathon-mallorca-marathon-42k/": {
-   "hash": "998035a75affb2734a64f7c6",
+   "hash": "a9698e87afa9c82b4f9ef628",
    "lastmod": "2026-11-30"
   },
   "nb/lop/uddloppet-10-km/": {
@@ -19678,7 +19751,7 @@
    "lastmod": "2026-11-26"
   },
   "nb/lop/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "c9a7ad92f3dc08aab9ec1511",
+   "hash": "4eaf43698e27b1b766302956",
    "lastmod": "2026-11-30"
   },
   "nb/lop/varruset-goteborg-5-km/": {
@@ -19774,7 +19847,7 @@
    "lastmod": "2026-11-25"
   },
   "nb/lop/zegama-aizkorri-mendi-maratoia-42k/": {
-   "hash": "2d4b49964683b9555a62124c",
+   "hash": "2ddef720b9171a4da38c31d1",
    "lastmod": "2026-11-30"
   },
   "nb/lop/zevenheuvelenloop-15-km/": {
@@ -19796,6 +19869,10 @@
   "nb/lop/zurich-maraton-de-sevilla-42k/": {
    "hash": "b79c74303bcb9cf9b50b1da6",
    "lastmod": "2026-11-26"
+  },
+  "nb/lop/zurich-rock-n-roll-running-series-madrid-maraton-42k/": {
+   "hash": "d3365c695481bb7713e21d44",
+   "lastmod": "2026-11-30"
   }
  },
  "og": {

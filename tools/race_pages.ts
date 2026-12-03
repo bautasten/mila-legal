@@ -141,7 +141,8 @@ export type State = {
     map?: string;
     /** "<course+style hash>@<day>" when that map could not be drawn that day: tried again the next day, or when the hash changes. */
     mapFailed?: string }>;
-  pages: Record<string, { hash: string; lastmod: string }>;
+  /** hash: of stableV1 (what generators before #234 compare); h2 (#234): of `stable`, what lastmod follows when it is there. */
+  pages: Record<string, { hash: string; h2?: string; lastmod: string }>;
   og: Record<string, string>;
   /** A hash of every slug a race that left had (slugHash): never given to another race, never a name in the map. */
   retired?: string[];
@@ -1228,7 +1229,9 @@ function metaDescription(r: Race, lang: Lang, today: string): string {
 export function pageTitle(r: Race, lang: Lang, withPlace: boolean, today: string): string {
   // b40-seo-fixar: the title says what the page has. The course ("bana") only with a course file, the date and its year only while the
   // date is ahead on `today` (required, so no caller can forget it); a passed race with no next date says neither
-  const coming = comingDate(r, today), y = coming?.slice(0, 4), name = raceTitle(r, lang), where = withPlace && r.place && !name.includes(r.place) ? r.place : "";
+  // #234: for HELD_DAYS after a race day the title keeps that edition's year (the searches right after a race name it: "<race> 2026"),
+  // also when the next edition is already dated; the page says both dates (the hero's "Senast: …" line)
+  const coming = comingDate(r, today), held = heldDate(r, today), y = (held ?? coming)?.slice(0, 4), name = raceTitle(r, lang), where = withPlace && r.place && !name.includes(r.place) ? r.place : "";
   const year = y && !name.includes(y) ? ` ${y}` : "", place = where ? `, ${where}` : "", kind = !courseless(r) ? 0 : coming ? 1 : 2;
   const full = `${name}${place}${year} – ${kind === 0 ? T[lang].titleTail : kind === 1 ? T[lang].titleTailNoCourse : TAIL_BARE[lang].title} | Mila`;
   // seo round 2, 2026-11-02: at most TITLE_MAX characters (what a search result shows): first shorter tails in the page's language
@@ -1272,6 +1275,18 @@ const SHORT_TAIL: Record<Lang, [string[], string[]]> = {
 /** b40-seo-fixar (2026-11-21): the race's date while it is ahead (race day itself counts as ahead), else null. The one rule for
  *  "coming" on the site: titles, descriptions, the event markup, the hubs and the nearby list all ask it. */
 export const comingDate = (r: Pick<Race, "next_date">, today: string) => r.next_date && r.next_date >= today ? r.next_date : null;
+/** #234 (seo-race-pages, 2026-12-03): how long after a race day its page still leads with that edition (the title's year, the hero's
+ *  "Senast: …"): the weeks people search for "<race> <year>" after the race. */
+export const HELD_DAYS = 45;
+/** #234: the edition just run (a date before `today`, at most HELD_DAYS back: the feed's passed next_date or its newest past date), unless
+ *  the next edition is already closer than it; else null. A fact from the register, never a guess. */
+export function heldDate(r: Pick<Race, "next_date" | "past_dates" | "prelim">, today: string): string | null {
+  // a passed next_date only when it was confirmed (not preliminary): a preliminary day may never have been run
+  const held = [r.prelim ? null : r.next_date, ...r.past_dates].filter((d): d is string => !!d && d < today && daysBetween(d, today) <= HELD_DAYS).sort().pop();
+  if (!held) return null;
+  const coming = comingDate(r, today);
+  return coming && daysBetween(today, coming) < daysBetween(held, today) ? null : held;
+}
 /** b40-seo-fixar: the title and description tails of a race with no course file and no coming date (a passed one, or none yet): the
  *  distance and the organiser's facts, never a date or a course the page does not have. */
 const TAIL_BARE: Record<Lang, { title: string; short: string[]; meta: string }> = {
@@ -1469,7 +1484,9 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const c = r.course, today = ctx.today, country = countryName(r, lang), info = r.info;
   // the date line: a coming date with the countdown, a passed one, or none yet
   let when: string;
-  if (r.next_date && r.next_date >= today) when = `<time datetime="${r.next_date}">${esc(cap(dateLong(r.next_date, lang)))}</time>${r.prelim ? `<span class="badge">${esc(t.prelim)}</span>` : ""}${where ? ` · ${esc(where)}` : ""} · <span class="cd" data-day="${r.next_date}">${esc(countdown(r.next_date, today, lang))}</span>`;
+  // #234: a coming date says the edition just run as well while it is held (heldDate), so a page found for that edition's year has it
+  const held = heldDate(r, today);
+  if (r.next_date && r.next_date >= today) when = `<time datetime="${r.next_date}">${esc(cap(dateLong(r.next_date, lang)))}</time>${r.prelim ? `<span class="badge">${esc(t.prelim)}</span>` : ""}${where ? ` · ${esc(where)}` : ""} · <span class="cd" data-day="${r.next_date}">${esc(countdown(r.next_date, today, lang))}</span>${held ? ` · ${esc(t.last(dateShort(held, lang)))}` : ""}`;
   else if (r.next_date) when = `${esc(t.passed(dateLong(r.next_date, lang)))}${where ? ` · ${esc(where)}` : ""}`;
   else when = `${esc(t.noDate)}${r.past_dates.length ? ` ${esc(t.last(dateShort(r.past_dates[r.past_dates.length - 1], lang)))}` : ""}${where ? ` · ${esc(where)}` : ""}`;
   const orgLink = r.url ? `<a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.organizer ? t.organiserPage : cap(t.organiserPage))}</a>` : "";
@@ -2208,7 +2225,16 @@ async function sha(text: string): Promise<string> {
 /** A page's content for its lastmod: without the countdown and the footer's year, so a page counts as changed only when its facts did.
  *  seo round, 2026-11-02: only its title, description, structured data (prices, the event's facts) and <main>, so a change to the
  *  site's frame (the stylesheet, the header's logo, the footer) moves no lastmod; a page without <main> counts whole. */
-export const stable = (html: string) => {
+export const stable = (html: string) => stripNav(stableV1(html));
+/** #234 (seo-race-pages, 2026-12-03): what a page's lastmod ignores besides stableV1's: the lists that only lead elsewhere (a race page's
+ *  "more races nearby" and "more races like this", a hub's "other ways to your race" with its counts) and the hero's scene spec (data-scene,
+ *  a drawing's input). They moved every page's lastmod whenever a race came, went or passed (1 336 addresses on 2026-12-03 alone), so the
+ *  sitemap's lastmod said little; now a page's lastmod moves only when its own facts or texts do. */
+const NAV_SECTIONS = ["h-nearby", "h-hubs", "h-browse"];
+const stripNav = (s: string) => NAV_SECTIONS.reduce((x, id) => x.replace(new RegExp(`<section aria-labelledby="${id}"[^>]*>[\\s\\S]*?</section>`, "g"), ""), s)
+  .replace(/ data-scene="[^"]*"/g, "");
+/** The page hash before #234: still stored as State.pages' `hash` (older generators read it), and compared for a page without `h2`. */
+export const stableV1 = (html: string) => {
   const main = /<main[ >][\s\S]*<\/main>/.exec(html)?.[0];
   const own = main ? [/<title>[\s\S]*?<\/title>/.exec(html)?.[0] ?? "", /<meta name="description" content="[^"]*">/.exec(html)?.[0] ?? "",
     ...(html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []), main].join("\n") : html;
@@ -2354,9 +2380,12 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   // 4. the race pages, and the pages of races that left; every indexed page's lastmod moves only when its content does
   const pages: State["pages"] = {};
   const track = async (path: string, html: string) => {
-    const h = await sha(stable(html)), was = state.pages[path];
-    pages[path] = { hash: h, lastmod: was && was.hash === h ? was.lastmod : today };
-    if (!was || was.hash !== h) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
+    // #234: lastmod follows `stable` (h2); a page with no h2 yet is compared the old way once, so the change of rule moves no lastmod by itself.
+    // `hash` stays stableV1's, so a generator from before #234 (a rollback, a publish from an older tree) still reads this map as before
+    const h1 = await sha(stableV1(html)), h2 = await sha(stable(html)), was = state.pages[path];
+    const same = !!was && (was.h2 ? was.h2 === h2 : was.hash === h1);
+    pages[path] = { hash: h1, h2, lastmod: same ? was!.lastmod : today };
+    if (!same) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
     return pages[path].lastmod;
   };
   const raceEntries: SitemapEntry[] = [];

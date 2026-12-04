@@ -2181,6 +2181,7 @@ export async function indexNowPing(urls: string[], key: string, fetchFn: typeof 
 export const STATIC_GROUPS: Record<Lang, string>[] = [
   { sv: "sv.html", en: "index.html", de: "index-de.html", nb: "index-nb.html", da: "index-da.html", fi: "index-fi.html", fr: "index-fr.html", es: "index-es.html" },
   { sv: "support-sv.html", en: "support.html", de: "support-de.html", nb: "support-nb.html", da: "support-da.html", fi: "support-fi.html", fr: "support-fr.html", es: "support-es.html" },
+  { sv: "partner-sv.html", en: "partner.html", de: "partner-de.html", nb: "partner-nb.html", da: "partner-da.html", fi: "partner-fi.html", fr: "partner-fr.html", es: "partner-es.html" },
   { sv: "privacy.html", en: "privacy-en.html", de: "privacy-de.html", nb: "privacy-nb.html", da: "privacy-da.html", fi: "privacy-fi.html", fr: "privacy-fr.html", es: "privacy-es.html" },
   { sv: "terms.html", en: "terms-en.html", de: "terms-de.html", nb: "terms-nb.html", da: "terms-da.html", fi: "terms-fi.html", fr: "terms-fr.html", es: "terms-es.html" },
 ];

@@ -206,3 +206,6 @@ header{padding:14px 0 6px}
 }
 /* printing shows everything, whatever the motion was doing */
 @media print{main *:not(.aml){opacity:1!important}}
+/* partnersida (#32, 2026-12-04): the partner list on partner*.html: one card per confirmed partner, stacked */
+.partners{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0 8px}
+.partners .card p+p{margin-top:8px}

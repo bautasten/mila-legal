@@ -36,6 +36,7 @@
 - [Download on the App Store](https://apps.apple.com/app/id6821681201)
 - [Races](https://milacoach.app/en/races/): courses, elevation profiles, pace tables and FAQs for the races in Mila's race register (Swedish: https://milacoach.app/lopp/, German: https://milacoach.app/de/laeufe/, Norwegian: https://milacoach.app/nb/lop/, Danish: https://milacoach.app/da/lob/, Finnish: https://milacoach.app/fi/kisat/, French: https://milacoach.app/fr/courses/, Spanish: https://milacoach.app/es/carreras/)
 - [Support and contact](https://milacoach.app/support.html) (also in Swedish, German, Norwegian, Danish, Finnish, French and Spanish: support-sv.html, support-de.html, support-nb.html, support-da.html, support-fi.html, support-fr.html, support-es.html)
+- [Partners](https://milacoach.app/partner.html): the races, clubs and others Mila works with, and how to become a partner (also in Swedish, German, Norwegian, Danish, Finnish, French and Spanish: partner-sv.html, partner-de.html, partner-nb.html, partner-da.html, partner-fi.html, partner-fr.html, partner-es.html)
 - [Privacy policy](https://milacoach.app/privacy-en.html)
 - [Terms of use](https://milacoach.app/terms-en.html)
 - [Sitemap](https://milacoach.app/sitemap.xml)

@@ -31,7 +31,8 @@
 //
 // The course description (b40-lopptext, 2026-11-21): every page shows the coach's own text in its language (races.page_texts, written in
 // batch on the server from the register's facts: _shared/race_pagetext.ts; the feed gives a language only while its text was written from
-// the race's current facts). A Swedish page without one shows the shared description from the app (races.comment); a page with neither, a
+// the race's current facts, and none for a race it knows only the name, place, distance and surface of: thinFacts, b44-loppdata).
+// A Swedish page without one shows the shared description from the app (races.comment); a page with neither, a
 // short summary built here from the course's numbers, until the coach has written it (no AI at build time: no key in CI, no cost here).
 //
 // Run here (a local preview in marketing-site/, git-ignored; serve it with `deno run -A jsr:@std/http/file-server marketing-site`):
@@ -128,6 +129,8 @@ export type Race = {
   page_text?: Partial<Record<Lang, string>>;
   /** False: an official race whose organiser publishes no course file (no course; ascent is the organiser's stated climb, 0 unknown). */
   has_course: boolean;
+  /** b44-loppdata (#138): the register's course has heights that cannot be real, so the feed gives the race without it. */
+  course_withheld?: boolean;
   start: [number, number] | null; course: { pts: Point[] } | null;
   /** seo round, 2026-11-02: true when the feed named the country without its code and the code comes from the name (countryCodeOf). */
   country_guessed?: boolean;
@@ -141,7 +144,8 @@ export type State = {
     map?: string;
     /** "<course+style hash>@<day>" when that map could not be drawn that day: tried again the next day, or when the hash changes. */
     mapFailed?: string }>;
-  pages: Record<string, { hash: string; lastmod: string }>;
+  /** hash: of stableV1 (what generators before #234 compare); h2 (#234): of `stable`, what lastmod follows when it is there. */
+  pages: Record<string, { hash: string; h2?: string; lastmod: string }>;
   og: Record<string, string>;
   /** A hash of every slug a race that left had (slugHash): never given to another race, never a name in the map. */
   retired?: string[];
@@ -215,6 +219,7 @@ export function cleanRace(x: any): Race | null {
     course_page: x.course_source === "official_gpx" ? safeUrl(x.course_page, true) : null,
     ele_runners: x.ele_source === "runners" ? (isNum(x.ele_runners) && x.ele_runners >= 1 ? Math.min(999, Math.round(x.ele_runners)) : 1) : null,
     has_course: x.has_course !== false,
+    course_withheld: x.course_withheld === true,
     start: Array.isArray(x.start) && x.start.length === 2 && x.start.every(isNum) ? [x.start[0], x.start[1]] : pts.length ? [pts[0][0], pts[0][1]] : null,
     course: pts.length >= 2 ? { pts } : null,
   };
@@ -351,6 +356,7 @@ const T = {
     disclaimer: "Uppgifterna kommer ur banfilen och arrangörens information. Kontrollera datum, starttider och regler hos arrangören.",
     disclaimerNoCourse: "Uppgifterna kommer från arrangörens information. Kontrollera datum, starttider och regler hos arrangören.",
     noCourse: "Banan publiceras inte som fil av arrangören, så här finns ingen karta eller höjdprofil. Banans sträckning finns hos arrangören.",
+    courseWithheld: "Banfilens höjduppgifter kan inte stämma, så här visas ingen karta eller höjdprofil förrän de är rättade. Banans sträckning finns hos arrangören.",
     aboutRaceH: "Om loppet", titleTailNoCourse: "datum, distans och tempoplan", metaTailNoCourse: "Se datum och distans och få din tempoplan i Mila.", ogAltNoCourse: (n: string) => `${n} – lopp i Milas loppregister`,
     prelim: "preliminärt datum", noDate: "Datum för nästa upplaga är inte klart än.", last: (d: string) => `Senast: ${d}.`,
     passed: (d: string) => `Loppet gick ${d}. Datum för nästa upplaga är inte klart än.`,
@@ -400,6 +406,7 @@ const T = {
     disclaimer: "Details come from the course file and the organizer's information. Check the date, start times and rules with the organizer.",
     disclaimerNoCourse: "Details come from the organizer's information. Check the date, start times and rules with the organizer.",
     noCourse: "The organizer does not publish the course as a file, so there is no map or elevation profile here. The organizer has the route.",
+    courseWithheld: "The course file’s elevations cannot be right, so no map or elevation profile is shown here until they are corrected. The organizer has the route.",
     aboutRaceH: "About the race", titleTailNoCourse: "date, distance and pace plan", metaTailNoCourse: "See the date and distance and get your pace plan in Mila.", ogAltNoCourse: (n: string) => `${n} – race in Mila's race register`,
     prelim: "preliminary date", noDate: "The date of the next edition is not set yet.", last: (d: string) => `Last held: ${d}.`,
     passed: (d: string) => `The race took place on ${d}. The date of the next edition is not set yet.`,
@@ -449,6 +456,7 @@ const T = {
     disclaimer: "Die Angaben stammen aus der Streckendatei und den Informationen des Veranstalters. Prüfe Datum, Startzeiten und Regeln beim Veranstalter.",
     disclaimerNoCourse: "Die Angaben stammen aus den Informationen des Veranstalters. Prüfe Datum, Startzeiten und Regeln beim Veranstalter.",
     noCourse: "Der Veranstalter veröffentlicht die Strecke nicht als Datei, daher gibt es hier keine Karte und kein Höhenprofil. Den Streckenverlauf findest du beim Veranstalter.",
+    courseWithheld: "Die Höhenangaben der Streckendatei können nicht stimmen, daher gibt es hier bis zur Korrektur keine Karte und kein Höhenprofil. Den Streckenverlauf findest du beim Veranstalter.",
     aboutRaceH: "Über den Lauf", titleTailNoCourse: "Datum, Distanz und Pace-Plan", metaTailNoCourse: "Datum und Distanz ansehen und deinen Pace-Plan in Mila holen.", ogAltNoCourse: (n: string) => `${n} – Lauf in Milas Laufregister`,
     prelim: "vorläufiges Datum", noDate: "Das Datum der nächsten Ausgabe steht noch nicht fest.", last: (d: string) => `Zuletzt: ${d}.`,
     passed: (d: string) => `Der Lauf fand am ${d} statt. Das Datum der nächsten Ausgabe steht noch nicht fest.`,
@@ -498,6 +506,7 @@ const T = {
     disclaimer: "Opplysningene kommer fra løypefilen og arrangørens informasjon. Sjekk dato, starttider og regler hos arrangøren.",
     disclaimerNoCourse: "Opplysningene kommer fra arrangørens informasjon. Sjekk dato, starttider og regler hos arrangøren.",
     noCourse: "Arrangøren publiserer ikke løypa som fil, så her finnes verken kart eller høydeprofil. Løypetraseen finner du hos arrangøren.",
+    courseWithheld: "Høydedataene i løypefilen kan ikke stemme, så her vises verken kart eller høydeprofil før de er rettet. Løypetraseen finner du hos arrangøren.",
     aboutRaceH: "Om løpet", titleTailNoCourse: "dato, distanse og tempoplan", metaTailNoCourse: "Se dato og distanse og få tempoplanen din i Mila.", ogAltNoCourse: (n: string) => `${n} – løp i Milas løpsregister`,
     prelim: "foreløpig dato", noDate: "Datoen for neste utgave er ikke klar ennå.", last: (d: string) => `Sist: ${d}.`,
     passed: (d: string) => `Løpet gikk ${d}. Datoen for neste utgave er ikke klar ennå.`,
@@ -547,6 +556,7 @@ const T = {
     disclaimer: "Oplysningerne kommer fra rutefilen og arrangørens information. Tjek dato, starttider og regler hos arrangøren.",
     disclaimerNoCourse: "Oplysningerne kommer fra arrangørens information. Tjek dato, starttider og regler hos arrangøren.",
     noCourse: "Arrangøren offentliggør ikke ruten som fil, så her er hverken kort eller højdeprofil. Rutens forløb finder du hos arrangøren.",
+    courseWithheld: "Højdedataene i rutefilen kan ikke passe, så her vises hverken kort eller højdeprofil, før de er rettet. Rutens forløb finder du hos arrangøren.",
     aboutRaceH: "Om løbet", titleTailNoCourse: "dato, distance og tempoplan", metaTailNoCourse: "Se dato og distance, og få din tempoplan i Mila.", ogAltNoCourse: (n: string) => `${n} – løb i Milas løbskalender`,
     prelim: "foreløbig dato", noDate: "Datoen for næste udgave er ikke fastlagt endnu.", last: (d: string) => `Senest: ${d}.`,
     passed: (d: string) => `Løbet blev afviklet ${d}. Datoen for næste udgave er ikke fastlagt endnu.`,
@@ -596,6 +606,7 @@ const T = {
     disclaimer: "Tiedot ovat reittitiedostosta ja järjestäjän tiedoista. Tarkista päivä, lähtöajat ja säännöt järjestäjältä.",
     disclaimerNoCourse: "Tiedot ovat järjestäjän tiedoista. Tarkista päivä, lähtöajat ja säännöt järjestäjältä.",
     noCourse: "Järjestäjä ei julkaise reittiä tiedostona, joten tässä ei ole karttaa eikä korkeusprofiilia. Reitin kulku löytyy järjestäjältä.",
+    courseWithheld: "Reittitiedoston korkeustiedot eivät voi pitää paikkaansa, joten tässä ei näytetä karttaa eikä korkeusprofiilia ennen kuin ne on korjattu. Reitin kulku löytyy järjestäjältä.",
     aboutRaceH: "Tietoa kisasta", titleTailNoCourse: "päivä, matka ja vauhtisuunnitelma", metaTailNoCourse: "Katso päivä ja matka ja hae vauhtisuunnitelmasi Milasta.", ogAltNoCourse: (n: string) => `${n} – kisa Milan kisakalenterissa`,
     prelim: "alustava päivä", noDate: "Seuraavan kisan päivä ei ole vielä selvillä.", last: (d: string) => `Viimeksi: ${d}.`,
     passed: (d: string) => `Kisa juostiin ${d}. Seuraavan kisan päivä ei ole vielä selvillä.`,
@@ -645,6 +656,7 @@ const T = {
     disclaimer: "Les informations proviennent du fichier du parcours et de l’organisateur. Vérifie la date, les heures de départ et le règlement auprès de l’organisateur.",
     disclaimerNoCourse: "Les informations proviennent de l’organisateur. Vérifie la date, les heures de départ et le règlement auprès de l’organisateur.",
     noCourse: "L’organisateur ne publie pas le parcours sous forme de fichier, il n’y a donc ici ni carte ni profil d’altitude. Le tracé est disponible auprès de l’organisateur.",
+    courseWithheld: "Les altitudes du fichier du parcours ne peuvent pas être justes, il n’y a donc ici ni carte ni profil d’altitude tant qu’elles ne sont pas corrigées. Le tracé est disponible auprès de l’organisateur.",
     aboutRaceH: "À propos de la course", titleTailNoCourse: "date, distance et plan d’allure", metaTailNoCourse: "Consulte la date et la distance, et obtiens ton plan d’allure dans Mila.", ogAltNoCourse: (n: string) => `${n} – course du calendrier de Mila`,
     prelim: "date provisoire", noDate: "La date de la prochaine édition n’est pas encore fixée.", last: (d: string) => `Dernière édition : ${d}.`,
     passed: (d: string) => `La course a eu lieu le ${d}. La date de la prochaine édition n’est pas encore fixée.`,
@@ -694,6 +706,7 @@ const T = {
     disclaimer: "Los datos proceden del archivo del recorrido y de la información del organizador. Comprueba la fecha, las horas de salida y el reglamento con el organizador.",
     disclaimerNoCourse: "Los datos proceden de la información del organizador. Comprueba la fecha, las horas de salida y el reglamento con el organizador.",
     noCourse: "El organizador no publica el recorrido como archivo, así que aquí no hay mapa ni perfil de altitud. El trazado está en la web del organizador.",
+    courseWithheld: "Las altitudes del archivo del recorrido no pueden ser correctas, así que aquí no hay mapa ni perfil de altitud hasta que se corrijan. El trazado está en la web del organizador.",
     aboutRaceH: "Sobre la carrera", titleTailNoCourse: "fecha, distancia y plan de ritmo", metaTailNoCourse: "Consulta la fecha y la distancia y consigue tu plan de ritmo en Mila.", ogAltNoCourse: (n: string) => `${n} – carrera del calendario de Mila`,
     prelim: "fecha provisional", noDate: "La fecha de la próxima edición aún no está fijada.", last: (d: string) => `Última edición: ${d}.`,
     passed: (d: string) => `La carrera se celebró el ${d}. La fecha de la próxima edición aún no está fijada.`,
@@ -1228,7 +1241,9 @@ function metaDescription(r: Race, lang: Lang, today: string): string {
 export function pageTitle(r: Race, lang: Lang, withPlace: boolean, today: string): string {
   // b40-seo-fixar: the title says what the page has. The course ("bana") only with a course file, the date and its year only while the
   // date is ahead on `today` (required, so no caller can forget it); a passed race with no next date says neither
-  const coming = comingDate(r, today), y = coming?.slice(0, 4), name = raceTitle(r, lang), where = withPlace && r.place && !name.includes(r.place) ? r.place : "";
+  // #234: for HELD_DAYS after a race day the title keeps that edition's year (the searches right after a race name it: "<race> 2026"),
+  // also when the next edition is already dated; the page says both dates (the hero's "Senast: …" line)
+  const coming = comingDate(r, today), held = heldDate(r, today), y = (held ?? coming)?.slice(0, 4), name = raceTitle(r, lang), where = withPlace && r.place && !name.includes(r.place) ? r.place : "";
   const year = y && !name.includes(y) ? ` ${y}` : "", place = where ? `, ${where}` : "", kind = !courseless(r) ? 0 : coming ? 1 : 2;
   const full = `${name}${place}${year} – ${kind === 0 ? T[lang].titleTail : kind === 1 ? T[lang].titleTailNoCourse : TAIL_BARE[lang].title} | Mila`;
   // seo round 2, 2026-11-02: at most TITLE_MAX characters (what a search result shows): first shorter tails in the page's language
@@ -1272,6 +1287,18 @@ const SHORT_TAIL: Record<Lang, [string[], string[]]> = {
 /** b40-seo-fixar (2026-11-21): the race's date while it is ahead (race day itself counts as ahead), else null. The one rule for
  *  "coming" on the site: titles, descriptions, the event markup, the hubs and the nearby list all ask it. */
 export const comingDate = (r: Pick<Race, "next_date">, today: string) => r.next_date && r.next_date >= today ? r.next_date : null;
+/** #234 (seo-race-pages, 2026-12-03): how long after a race day its page still leads with that edition (the title's year, the hero's
+ *  "Senast: …"): the weeks people search for "<race> <year>" after the race. */
+export const HELD_DAYS = 45;
+/** #234: the edition just run (a date before `today`, at most HELD_DAYS back: the feed's passed next_date or its newest past date), unless
+ *  the next edition is already closer than it; else null. A fact from the register, never a guess. */
+export function heldDate(r: Pick<Race, "next_date" | "past_dates" | "prelim">, today: string): string | null {
+  // a passed next_date only when it was confirmed (not preliminary): a preliminary day may never have been run
+  const held = [r.prelim ? null : r.next_date, ...r.past_dates].filter((d): d is string => !!d && d < today && daysBetween(d, today) <= HELD_DAYS).sort().pop();
+  if (!held) return null;
+  const coming = comingDate(r, today);
+  return coming && daysBetween(today, coming) < daysBetween(held, today) ? null : held;
+}
 /** b40-seo-fixar: the title and description tails of a race with no course file and no coming date (a passed one, or none yet): the
  *  distance and the organiser's facts, never a date or a course the page does not have. */
 const TAIL_BARE: Record<Lang, { title: string; short: string[]; meta: string }> = {
@@ -1469,7 +1496,9 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const c = r.course, today = ctx.today, country = countryName(r, lang), info = r.info;
   // the date line: a coming date with the countdown, a passed one, or none yet
   let when: string;
-  if (r.next_date && r.next_date >= today) when = `<time datetime="${r.next_date}">${esc(cap(dateLong(r.next_date, lang)))}</time>${r.prelim ? `<span class="badge">${esc(t.prelim)}</span>` : ""}${where ? ` · ${esc(where)}` : ""} · <span class="cd" data-day="${r.next_date}">${esc(countdown(r.next_date, today, lang))}</span>`;
+  // #234: a coming date says the edition just run as well while it is held (heldDate), so a page found for that edition's year has it
+  const held = heldDate(r, today);
+  if (r.next_date && r.next_date >= today) when = `<time datetime="${r.next_date}">${esc(cap(dateLong(r.next_date, lang)))}</time>${r.prelim ? `<span class="badge">${esc(t.prelim)}</span>` : ""}${where ? ` · ${esc(where)}` : ""} · <span class="cd" data-day="${r.next_date}">${esc(countdown(r.next_date, today, lang))}</span>${held ? ` · ${esc(t.last(dateShort(held, lang)))}` : ""}`;
   else if (r.next_date) when = `${esc(t.passed(dateLong(r.next_date, lang)))}${where ? ` · ${esc(where)}` : ""}`;
   else when = `${esc(t.noDate)}${r.past_dates.length ? ` ${esc(t.last(dateShort(r.past_dates[r.past_dates.length - 1], lang)))}` : ""}${where ? ` · ${esc(where)}` : ""}`;
   const orgLink = r.url ? `<a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.organizer ? t.organiserPage : cap(t.organiserPage))}</a>` : "";
@@ -1508,7 +1537,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
     sections.push(`<section aria-labelledby="h-route"><div class="two"><div><h2 id="h-route">${esc(t.routeH)}</h2><figure>${routeFigure(r, lang, path, ctx)}<figcaption>${esc(t.legend(isLoop(c.pts), !!r.aid_stations?.length))} ${credit}${ctx.hasMap?.has(r.id) ? ` <a class="osm" href="https://www.openstreetmap.org/copyright" rel="noopener">${esc(t.osm)}</a>` : ""}</figcaption></figure></div>
 <div class="prose"><h2>${esc(t.aboutH)}</h2>${about}</div></div></section>`);
   } else if (bare) {
-    sections.push(`<section aria-labelledby="h-route"><div class="two"><div><h2 id="h-route">${esc(t.routeH)}</h2><p class="sub">${esc(t.noCourse)}</p>${orgLink ? `<p>${orgLink}</p>` : ""}</div>
+    sections.push(`<section aria-labelledby="h-route"><div class="two"><div><h2 id="h-route">${esc(t.routeH)}</h2><p class="sub">${esc(r.course_withheld ? t.courseWithheld : t.noCourse)}</p>${orgLink ? `<p>${orgLink}</p>` : ""}</div>
 <div class="prose"><h2>${esc(t.aboutRaceH)}</h2>${about}</div></div></section>`);
   } else sections.push(`<section aria-labelledby="h-about"><div class="prose"><h2 id="h-about">${esc(t.aboutH)}</h2>${about}</div></section>`);
   if (r.climbs.length) {
@@ -2181,7 +2210,6 @@ export async function indexNowPing(urls: string[], key: string, fetchFn: typeof 
 export const STATIC_GROUPS: Record<Lang, string>[] = [
   { sv: "sv.html", en: "index.html", de: "index-de.html", nb: "index-nb.html", da: "index-da.html", fi: "index-fi.html", fr: "index-fr.html", es: "index-es.html" },
   { sv: "support-sv.html", en: "support.html", de: "support-de.html", nb: "support-nb.html", da: "support-da.html", fi: "support-fi.html", fr: "support-fr.html", es: "support-es.html" },
-  { sv: "partner-sv.html", en: "partner.html", de: "partner-de.html", nb: "partner-nb.html", da: "partner-da.html", fi: "partner-fi.html", fr: "partner-fr.html", es: "partner-es.html" },
   { sv: "privacy.html", en: "privacy-en.html", de: "privacy-de.html", nb: "privacy-nb.html", da: "privacy-da.html", fi: "privacy-fi.html", fr: "privacy-fr.html", es: "privacy-es.html" },
   { sv: "terms.html", en: "terms-en.html", de: "terms-de.html", nb: "terms-nb.html", da: "terms-da.html", fi: "terms-fi.html", fr: "terms-fr.html", es: "terms-es.html" },
 ];
@@ -2209,7 +2237,16 @@ async function sha(text: string): Promise<string> {
 /** A page's content for its lastmod: without the countdown and the footer's year, so a page counts as changed only when its facts did.
  *  seo round, 2026-11-02: only its title, description, structured data (prices, the event's facts) and <main>, so a change to the
  *  site's frame (the stylesheet, the header's logo, the footer) moves no lastmod; a page without <main> counts whole. */
-export const stable = (html: string) => {
+export const stable = (html: string) => stripNav(stableV1(html));
+/** #234 (seo-race-pages, 2026-12-03): what a page's lastmod ignores besides stableV1's: the lists that only lead elsewhere (a race page's
+ *  "more races nearby" and "more races like this", a hub's "other ways to your race" with its counts) and the hero's scene spec (data-scene,
+ *  a drawing's input). They moved every page's lastmod whenever a race came, went or passed (1 336 addresses on 2026-12-03 alone), so the
+ *  sitemap's lastmod said little; now a page's lastmod moves only when its own facts or texts do. */
+const NAV_SECTIONS = ["h-nearby", "h-hubs", "h-browse"];
+const stripNav = (s: string) => NAV_SECTIONS.reduce((x, id) => x.replace(new RegExp(`<section aria-labelledby="${id}"[^>]*>[\\s\\S]*?</section>`, "g"), ""), s)
+  .replace(/ data-scene="[^"]*"/g, "");
+/** The page hash before #234: still stored as State.pages' `hash` (older generators read it), and compared for a page without `h2`. */
+export const stableV1 = (html: string) => {
   const main = /<main[ >][\s\S]*<\/main>/.exec(html)?.[0];
   const own = main ? [/<title>[\s\S]*?<\/title>/.exec(html)?.[0] ?? "", /<meta name="description" content="[^"]*">/.exec(html)?.[0] ?? "",
     ...(html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []), main].join("\n") : html;
@@ -2355,9 +2392,12 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   // 4. the race pages, and the pages of races that left; every indexed page's lastmod moves only when its content does
   const pages: State["pages"] = {};
   const track = async (path: string, html: string) => {
-    const h = await sha(stable(html)), was = state.pages[path];
-    pages[path] = { hash: h, lastmod: was && was.hash === h ? was.lastmod : today };
-    if (!was || was.hash !== h) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
+    // #234: lastmod follows `stable` (h2); a page with no h2 yet is compared the old way once, so the change of rule moves no lastmod by itself.
+    // `hash` stays stableV1's, so a generator from before #234 (a rollback, a publish from an older tree) still reads this map as before
+    const h1 = await sha(stableV1(html)), h2 = await sha(stable(html)), was = state.pages[path];
+    const same = !!was && (was.h2 ? was.h2 === h2 : was.hash === h1);
+    pages[path] = { hash: h1, h2, lastmod: same ? was!.lastmod : today };
+    if (!same) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
     return pages[path].lastmod;
   };
   const raceEntries: SitemapEntry[] = [];

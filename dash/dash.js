@@ -187,7 +187,7 @@
   };
   var nm = function (k) { return NAMES[k] || String(k).replace(/_/g, " "); };
   var MARKS = [["onb_health", "Apple Hälsa"], ["onb_sources", "Klockor och appar"], ["onb_consent", "Godkänna coachen"], ["onb_profile", "Berätta om dig"],
-    ["onb_paywall", "Erbjudandet"], ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"], ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"],
+    ["onb_paywall", "Erbjudandet"], ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"], ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
     ["back_d2", "Tillbaka dag 2"], ["back_d7", "Tillbaka dag 7"], ["converted", "Betalande efter gratisveckan"]];
   var NOT_MEASURED = { watch_sends: "pass skickade till klockan", lock_screen_taps: "knapptryck på låsskärmen", results_views: "visningar av Mina resultat", duo_device_use: "Duo-skärmens användning",
     call_latency: "svarstid för direkta coachanrop", push_failures: "misslyckade pushnotiser", function_errors: "fel i funktionerna (bara larmen syns)", auto_renew_off: "avstängd förnyelse",
@@ -288,7 +288,7 @@
   function cellOf(r, k) { return (((r || {}).numbers || {}).counts || {})[k] || {}; }
   var KEYS = [["active_day", "Aktiva löpare, dygnet"], ["active_7d", "Aktiva löpare, 7 dagar"], ["active_30d", "Aktiva löpare, 30 dagar"], ["accounts_new", "Nya konton"],
     ["accounts_total", "Konton totalt"], ["subs_active", "Aktiva prenumerationer"], ["subs_trial_active", "I gratisveckan nu"], ["subs_trial_started", "Gratisveckor startade"],
-    ["subs_started", "Prenumerationer startade"], ["subs_cancelled", "Avslutade eller utgångna"], ["texts_total", "Coachtexter skrivna"], ["texts_failed", "Misslyckade coachjobb"],
+    ["subs_code_started", "Startade med erbjudandekod"], ["subs_started", "Prenumerationer startade"], ["subs_cancelled", "Avslutade eller utgångna"], ["texts_total", "Coachtexter skrivna"], ["texts_failed", "Misslyckade coachjobb"],
     ["calls_total", "AI-anrop (liggaren)"], ["queue_stuck", "Coachjobb som fastnat"], ["support_chat_threads", "Supporttrådar i appen"], ["support_escalations", "Eskaleringar"],
     ["support_form", "Supportformuläret (webben)"], ["shares_total", "Delningar"], ["consent_ai_given", "Coachen: godkänt"], ["consent_ai_withdrawn", "Coachen: återkallat"]];
 
@@ -383,9 +383,11 @@
     var co = card("Land", "App Store-land, minst 3 per land", 1);
     co.appendChild(hbars((g.countries || []).map(function (x) { return { label: nm(x.c), value: x.n }; }), { label: "Konton per land", lw: 80, color: tabColor(tab) }));
     note(co, "Landet från App Store-kontot vid senaste samtycket, för den här flikens konton. Länder med färre än 3 konton här ligger i Övriga, som bara visas när de är minst 3.");
-    var f = card("Första veckan", "tratten, 30 dagar", 1), marks = (g.funnel || {}).marks || {}, acc = num((g.funnel || {}).accounts);
-    var items = [{ label: "Nya konton", value: acc }].concat(MARKS.map(function (m) { return { label: m[1], value: num(marks[m[0]]) }; }));
-    var W = Math.max(240, cardW), row = 18, H = items.length * row, svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "chart", role: "img", "aria-label": "Tratten" }), top = Math.max(1, acc, num(marks.onb_health));
+    // b44-tratt-radering: the deleted accounts' kept counts (funnel.deleted) are added in, so the funnel keeps the runners who left
+    var fun = g.funnel || {}, gone = fun.deleted || {}, goneMarks = gone.marks || {}, goneN = num(gone.accounts);
+    var f = card("Första veckan", "tratten, 30 dagar", 1), marks = fun.marks || {}, acc = num(fun.accounts) + goneN;
+    var items = [{ label: "Nya konton", value: acc }].concat(MARKS.map(function (m) { return { label: m[1], value: num(marks[m[0]]) + num(goneMarks[m[0]]) }; }));
+    var W = Math.max(240, cardW), row = 18, H = items.length * row, svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "chart", role: "img", "aria-label": "Tratten" }), top = Math.max(1, acc, num(marks.onb_health) + num(goneMarks.onb_health));
     items.forEach(function (it, i) {
       var yy = i * row + 2, w = Math.max(it.value ? 2 : 0, it.value / top * (W - 230));
       var t = sv("text", { x: 164, y: yy + 11, "text-anchor": "end" }); t.textContent = it.label; svg.appendChild(t);
@@ -393,7 +395,7 @@
       var v = sv("text", { x: 176 + w, y: yy + 11 }); v.textContent = f0(it.value) + (i && acc ? " · " + pct(it.value / acc) : ""); svg.appendChild(v);
     });
     f.appendChild(svg);
-    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton. Installationer finns bara i App Store Connect.");
+    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " Installationer finns bara i App Store Connect.");
     var k = card("Kohorter", "tillbaka dag 1, 7 och 30", 1), rows = (g.cohorts || []).slice().reverse().map(function (x) {
       var cell = function (v) { if (!has(v)) return { t: "–" }; var p = ratio(v, x.n); return { t: pct(p), cls: "heat", bg: "color-mix(in srgb, " + tabColor(tab) + " " + Math.round((p || 0) * 70) + "%, transparent)" }; };
       return [x.w, f0(x.n), cell(x.d1), cell(x.d7), cell(x.d30)];

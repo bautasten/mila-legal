@@ -186,8 +186,11 @@
     health: "Hälsodata", ai: "Coachen", social: "Kompisregler", okand: "Okänd", "övriga": "Övriga"
   };
   var nm = function (k) { return NAMES[k] || String(k).replace(/_/g, " "); };
-  var MARKS = [["onb_health", "Apple Hälsa"], ["onb_sources", "Klockor och appar"], ["onb_consent", "Godkänna coachen"], ["onb_profile", "Berätta om dig"],
-    ["onb_paywall", "Erbjudandet"], ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"], ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
+  // b45-fore-kontot (#253, 2026-12-06): on a new install Apple Hälsa, the watch and the goal come before the account and are counted
+  // anonymously (the morning report's "Före kontot" lines), so here the three are only the accounts that met them after signing in; the
+  // early accounts' own steps start at the coach's consent and its reading of what was written (onb_reading)
+  var MARKS = [["onb_health", "Apple Hälsa (efter kontot)"], ["onb_sources", "Klockor (efter kontot)"], ["onb_consent", "Godkänna coachen"], ["onb_reading", "Coachen läser"],
+    ["onb_profile", "Om dig (efter kontot)"], ["onb_paywall", "Erbjudandet"], ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"], ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
     ["back_d2", "Tillbaka dag 2"], ["back_d7", "Tillbaka dag 7"], ["converted", "Betalande efter gratisveckan"]];
   var NOT_MEASURED = { watch_sends: "pass skickade till klockan", lock_screen_taps: "knapptryck på låsskärmen", results_views: "visningar av Mina resultat", duo_device_use: "Duo-skärmens användning",
     call_latency: "svarstid för direkta coachanrop", push_failures: "misslyckade pushnotiser", function_errors: "fel i funktionerna (bara larmen syns)", auto_renew_off: "avstängd förnyelse",
@@ -391,11 +394,11 @@
     items.forEach(function (it, i) {
       var yy = i * row + 2, w = Math.max(it.value ? 2 : 0, it.value / top * (W - 230));
       var t = sv("text", { x: 164, y: yy + 11, "text-anchor": "end" }); t.textContent = it.label; svg.appendChild(t);
-      if (w) svg.appendChild(sv("rect", { x: 170, y: yy, width: w, height: 14, rx: 3, fill: i < 8 ? tabColor(tab) : css("--s3"), class: "bar" }));
+      if (w) svg.appendChild(sv("rect", { x: 170, y: yy, width: w, height: 14, rx: 3, fill: i < 9 ? tabColor(tab) : css("--s3"), class: "bar" }));
       var v = sv("text", { x: 176 + w, y: yy + 11 }); v.textContent = f0(it.value) + (i && acc ? " · " + pct(it.value / acc) : ""); svg.appendChild(v);
     });
     f.appendChild(svg);
-    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " Installationer finns bara i App Store Connect.");
+    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " En ny installation tar sedan bygge 45 Apple Hälsa, klocka och mål före kontot: de räknas då anonymt (morgonrapportens Före kontot), inte här, så stegen märkta efter kontot gäller dem som loggade in först. Installationer finns bara i App Store Connect.");
     var k = card("Kohorter", "tillbaka dag 1, 7 och 30", 1), rows = (g.cohorts || []).slice().reverse().map(function (x) {
       var cell = function (v) { if (!has(v)) return { t: "–" }; var p = ratio(v, x.n); return { t: pct(p), cls: "heat", bg: "color-mix(in srgb, " + tabColor(tab) + " " + Math.round((p || 0) * 70) + "%, transparent)" }; };
       return [x.w, f0(x.n), cell(x.d1), cell(x.d7), cell(x.d30)];

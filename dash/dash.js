@@ -268,6 +268,18 @@
   // the Kod tab: accounts in an offer-code period that do not pay after it; the small form (fewer than KOD_MIN accounts) is only the count
   // KOD_MIN is the server's (_shared/kod.ts), sent with the data; 5 only for days stored before it was sent (b42-laga-fynd, #165)
   function kodMin(x) { return num(x && x.min) || 5; }
+  // kod-erbjudande (Patrik 2026-12-07, "vilka koder som används"): one row per offer the code accounts' latest code was in, named as in App
+  // Store Connect; how they split only when the server sends it (every offer from KOD_MIN accounts). No list from the server: no card.
+  function kodOffers(e) {
+    if (!Array.isArray(e.offers)) return;
+    var c = card("Erbjudanden som används", "namnet i App Store Connect", 2), min = kodMin(e);
+    if (!e.offers.length) { c.appendChild(el("p", "empty", "Ingen kod inlöst ännu.")); return; }
+    var dash = function (x, k) { return x.split ? f0(x.split[k]) : "–"; };
+    table(c, ["Erbjudande", "Konton", "I kodperiod", "Koden slut", "Betalar efter", "Slutade betala"], e.offers.map(function (x) {
+      return [x.offer ? x.offer : { t: "Namn saknas", cls: "empty" }, f0(x.used), dash(x, "in_code"), dash(x, "ended"), dash(x, "paying"), dash(x, "left")];
+    }));
+    note(c, "Apple säger vilket erbjudande en kod hör till, inte vilken enskild kod som löstes in: alla engångskoder i ett erbjudande räknas ihop. Konton = de vars senaste kod var i erbjudandet, även de som betalar nu. Namn saknas = Apple har inte sagt namnet än. Hur det gått visas bara när varje erbjudande har minst " + f0(min) + " konton.");
+  }
   function kodTab(e) {
     var o = e.outcome || {}, pay = num(o.paying), left = num(o.left), end = num(o.ended);
     section("Kod", "konton vars senaste transaktion fortfarande är en erbjudandekod");
@@ -275,8 +287,9 @@
     tiles(c, [{ v: f0(e.in_code), l: "I kodperiod nu" }, { v: f0(end), l: "Koden slut, inget betalt efter" },
       { v: f0(pay), l: "Betalar efter koden", d: "räknas i Produktion" }, { v: f0(left), l: "Gick vidare efter koden, betalar inte nu", d: "räknas i Produktion" },
       { v: pay + left + end > 0 ? pct((pay + left) / (pay + left + end)) : "–", l: "Andel som gick vidare efter koden" }]);
-    if (e.small) { note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. Färre än " + f0(kodMin(e)) + " konton: bara antal visas, och de räknas fortfarande i Produktion."); return; }
+    if (e.small) { note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. Färre än " + f0(kodMin(e)) + " konton: bara antal visas, och de räknas fortfarande i Produktion."); kodOffers(e); return; }
     note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. De räknas inte i Produktion.");
+    kodOffers(e);
     growthPanels(e.growth);
     moneyPanels(e.money, e.est);
     aiPanels(e.ai, e.est, e.cost_runner, (data || {}).common, (data || {}).reports);

@@ -114,6 +114,9 @@ export type Result = { year: number; finishers: number; overall: { p10: number; 
 export type Race = {
   id: string; slug: string; name: string; place: string | null; country: string | null; country_code: string | null; organizer: string | null;
   url: string | null; next_date: string | null; prelim: boolean; past_dates: string[]; km: number; ascent: number; descent: number | null; trail: boolean;
+  /** b45-lopp-hojdmeter (#138): true: `ascent` is the climb the organiser states; false: the organiser states none (the coach looked);
+   *  absent: not asked yet (an older feed has no field). `course_ascent`: the shown course's own climb when it differs from `ascent`. */
+  ascent_official?: boolean; course_ascent?: number | null;
   /** bygge34-lopp-url: the organiser does not state the surface (races.trail_unknown): said so, never guessed. */
   surface_unknown?: boolean;
   min_ele: number | null; max_ele: number | null; climbs: Climb[]; aid_stations: { km: number; what: string[] }[] | null; info: Info | null;
@@ -202,7 +205,9 @@ export function cleanRace(x: any): Race | null {
     id, slug: typeof x.slug === "string" && SLUG.test(x.slug) && x.slug.length <= 80 ? x.slug : "", name, place: str(x.place, 80), country: str(x.country, 60),
     country_code: code ?? guessed, ...(!code && guessed ? { country_guessed: true } : {}), organizer: str(x.organizer, 120), url: safeUrl(x.url),
     next_date: isDay(x.next_date) ? x.next_date : null, prelim: x.prelim !== false, past_dates: arr(x.past_dates).filter(isDay).sort().slice(-5), km,
-    ascent: isNum(x.ascent) ? Math.max(0, Math.round(x.ascent)) : 0, descent: isNum(x.descent) ? Math.round(x.descent) : null, trail: x.trail !== false, surface_unknown: x.surface_unknown === true,
+    ascent: isNum(x.ascent) ? Math.max(0, Math.round(x.ascent)) : 0,
+    ...(x.ascent_official === true || x.ascent_official === false ? { ascent_official: x.ascent_official } : {}),
+    course_ascent: isNum(x.course_ascent) && x.course_ascent >= 0 ? Math.round(x.course_ascent) : null, descent: isNum(x.descent) ? Math.round(x.descent) : null, trail: x.trail !== false, surface_unknown: x.surface_unknown === true,
     min_ele: isNum(x.min_ele) ? Math.round(x.min_ele) : null, max_ele: isNum(x.max_ele) ? Math.round(x.max_ele) : null,
     climbs: arr(x.climbs).filter((c) => c && [c.km, c.len, c.gain, c.grade, c.top].every(isNum)).slice(0, 60).map((c) => ({ km: c.km, len: c.len, gain: c.gain, grade: c.grade, top: c.top })),
     aid_stations: Array.isArray(x.aid_stations) ? x.aid_stations.filter((s: any) => s && isNum(s.km)).slice(0, 40)
@@ -243,6 +248,25 @@ export function cleanEntry(x: unknown): Entry | null {
 }
 /** A race whose organiser publishes no course file: it gets a page of its own without the profile and the route. */
 export const courseless = (r: Pick<Race, "has_course" | "course">) => !r.has_course && !r.course;
+/** b45-lopp-hojdmeter (#138): whose the headline climb is. */
+export type ClimbSrc = "org" | "file" | "dem" | "runners";
+/** b45-lopp-hojdmeter (#138, Patrik 2026-12-06 "Arrangörens siffra, märkt profil"): whose the race's headline climb is: the organiser's
+ *  stated one ("org": the feed's ascent_official; a race without a course has only the organiser's, from before the mark too), else the
+ *  course's own, computed from its heights and named by where they come from (the course file, the elevation model, Mila runners).
+ *  Null: no climb is known (a race without a course whose organiser states none). Never "org" for a number computed from a course. */
+export function climbSource(r: Pick<Race, "has_course" | "course" | "ascent" | "ascent_official" | "ele_source">): ClimbSrc | null {
+  if (courseless(r)) return r.ascent > 0 && r.ascent_official !== false ? "org" : null;
+  return r.ascent_official === true ? "org" : r.ele_source ?? "file";
+}
+/** b45-lopp-hojdmeter: what the profile's caption adds after its description: where its heights come from (the elevation model, Mila
+ *  runners, or, when the headline is the organiser's and so another source, the course file), and with a stated climb the course's own
+ *  beside it when they differ. A course whose headline is its own climb from the file says nothing more: the label says it. */
+export function profileSource(r: Pick<Race, "has_course" | "course" | "ascent" | "ascent_official" | "ele_source" | "ele_runners" | "course_ascent">, lang: Lang): string {
+  const t = T[lang], org = climbSource(r) === "org";
+  const where = r.ele_source === "dem" ? t.dem : r.ele_source === "runners" ? t.runners(r.ele_runners ?? 1) : org ? t.fileEle : "";
+  const own = org && typeof r.course_ascent === "number" && r.course_ascent !== r.ascent ? t.ownClimb(num(r.course_ascent, lang), num(r.ascent, lang)) : "";
+  return [where, own].filter(Boolean).map((x) => ` ${x}`).join("");
+}
 
 /** Every race in the feed, page by page (a URL), or from a file (a JSON object with "races", or a list). Throws on anything unexpected,
  *  so a run never mistakes a broken feed for an empty register. `ids`: every id the feed named, whether its race was usable or not. */
@@ -328,6 +352,10 @@ const T = {
     profileH: "Höjdprofil", profileTitle: (n: string) => `Höjdprofil för ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Höjden längs banans ${km}${n ? `, med ${n} ${n === 1 ? "vätskekontroll" : "vätskekontroller"} utmärkta` : ""}: från ${lo} till ${hi} m ö.h.`,
     dem: "Höjderna kommer från en höjdmodell, inte från banfilen.",
+    // b45-lopp-hojdmeter (#138): whose the climb is (the hero's label, the FAQ, the meta description), where the profile's heights come from
+    // when the headline is the organiser's, and the course's own climb beside it
+    by: { org: "enligt arrangören", file: "enligt banfilen", dem: "enligt höjdmodell", runners: "enligt löpare med Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Höjderna kommer från banfilen.", ownClimb: (x: string, a: string) => `Räknat på dem har banan ${x} höjdmeter uppför; arrangören anger ${a}.`,
     runners: (n: number) => n === 1 ? "Höjderna är uppmätta av en löpare som sprungit loppet med Mila, inte hämtade ur en höjdmodell." : `Höjderna är uppmätta av ${n} löpare som sprungit loppet med Mila, inte hämtade ur en höjdmodell.`,
     routeH: "Banan", routeTitle: (n: string) => `Banans sträckning för ${n}`, mapAlt: (n: string) => `Karta över banan för ${n}`, osm: "© OpenStreetMap-bidragsgivare",
     routeDesc: (loop: boolean) => loop ? "Banans form sedd uppifrån, norr uppåt. Start och mål på samma plats." : "Banans form sedd uppifrån, norr uppåt, från start till mål.",
@@ -378,6 +406,8 @@ const T = {
     profileH: "Elevation profile", profileTitle: (n: string) => `Elevation profile of ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Elevation along the ${km} course${n ? `, with ${n} aid ${n === 1 ? "station" : "stations"} marked` : ""}: from ${lo} to ${hi} m above sea level.`,
     dem: "Elevations come from an elevation model, not from the course file.",
+    by: { org: "per the organizer", file: "per the course file", dem: "per an elevation model", runners: "per runners with Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Elevations come from the course file.", ownClimb: (x: string, a: string) => `Worked out from them, the course climbs ${x} m; the organizer states ${a} m.`,
     runners: (n: number) => n === 1 ? "Elevations were measured by a runner who ran the race with Mila, not taken from an elevation model." : `Elevations were measured by ${n} runners who ran the race with Mila, not taken from an elevation model.`,
     routeH: "The course", routeTitle: (n: string) => `Course map of ${n}`, mapAlt: (n: string) => `Map of the course of ${n}`, osm: "© OpenStreetMap contributors",
     routeDesc: (loop: boolean) => loop ? "The course seen from above, north up. Start and finish in the same place." : "The course seen from above, north up, from start to finish.",
@@ -428,6 +458,8 @@ const T = {
     profileH: "Höhenprofil", profileTitle: (n: string) => `Höhenprofil von ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Die Höhe entlang der ${km} langen Strecke${n ? `, mit ${n} ${n === 1 ? "markierter Verpflegungsstelle" : "markierten Verpflegungsstellen"}` : ""}: von ${lo} bis ${hi} m ü. M.`,
     dem: "Die Höhen stammen aus einem Höhenmodell, nicht aus der Streckendatei.",
+    by: { org: "laut Veranstalter", file: "laut Streckendatei", dem: "laut Höhenmodell", runners: "laut Läufern mit Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Die Höhen stammen aus der Streckendatei.", ownClimb: (x: string, a: string) => `Daraus berechnet hat die Strecke ${x} Höhenmeter bergauf; der Veranstalter gibt ${a} an.`,
     runners: (n: number) => n === 1 ? "Die Höhen wurden von einer Person gemessen, die den Lauf mit Mila gelaufen ist, nicht aus einem Höhenmodell übernommen." : `Die Höhen wurden von ${n} Läuferinnen und Läufern gemessen, die den Lauf mit Mila gelaufen sind, nicht aus einem Höhenmodell übernommen.`,
     routeH: "Die Strecke", routeTitle: (n: string) => `Streckenverlauf von ${n}`, mapAlt: (n: string) => `Karte der Strecke von ${n}`, osm: "© OpenStreetMap-Mitwirkende",
     routeDesc: (loop: boolean) => loop ? "Die Strecke von oben, Norden oben. Start und Ziel am selben Ort." : "Die Strecke von oben, Norden oben, vom Start bis ins Ziel.",
@@ -478,6 +510,8 @@ const T = {
     profileH: "Høydeprofil", profileTitle: (n: string) => `Høydeprofil for ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Høyden langs løypas ${km}${n ? `, med ${n} ${n === 1 ? "drikkestasjon" : "drikkestasjoner"} markert` : ""}: fra ${lo} til ${hi} moh.`,
     dem: "Høydene kommer fra en høydemodell, ikke fra løypefilen.",
+    by: { org: "ifølge arrangøren", file: "ifølge løypefilen", dem: "ifølge en høydemodell", runners: "ifølge løpere med Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Høydene kommer fra løypefilen.", ownClimb: (x: string, a: string) => `Regnet ut fra dem har løypa ${x} høydemeter oppover; arrangøren oppgir ${a}.`,
     runners: (n: number) => n === 1 ? "Høydene er målt av en løper som har løpt løpet med Mila, ikke hentet fra en høydemodell." : `Høydene er målt av ${n} løpere som har løpt løpet med Mila, ikke hentet fra en høydemodell.`,
     routeH: "Løypa", routeTitle: (n: string) => `Løypetraseen for ${n}`, mapAlt: (n: string) => `Kart over løypa for ${n}`, osm: "© OpenStreetMap-bidragsytere",
     routeDesc: (loop: boolean) => loop ? "Løypa sett ovenfra, nord opp. Start og mål på samme sted." : "Løypa sett ovenfra, nord opp, fra start til mål.",
@@ -528,6 +562,8 @@ const T = {
     profileH: "Højdeprofil", profileTitle: (n: string) => `Højdeprofil for ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Højden langs rutens ${km}${n ? `, med ${n} ${n === 1 ? "væskedepot" : "væskedepoter"} markeret` : ""}: fra ${lo} til ${hi} m o.h.`,
     dem: "Højderne kommer fra en højdemodel, ikke fra rutefilen.",
+    by: { org: "ifølge arrangøren", file: "ifølge rutefilen", dem: "ifølge en højdemodel", runners: "ifølge løbere med Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Højderne kommer fra rutefilen.", ownClimb: (x: string, a: string) => `Regnet ud fra dem har ruten ${x} højdemeter stigning; arrangøren oplyser ${a}.`,
     runners: (n: number) => n === 1 ? "Højderne er målt af en løber, der har gennemført løbet med Mila, ikke hentet fra en højdemodel." : `Højderne er målt af ${n} løbere, der har gennemført løbet med Mila, ikke hentet fra en højdemodel.`,
     routeH: "Ruten", routeTitle: (n: string) => `Rutens forløb for ${n}`, mapAlt: (n: string) => `Kort over ruten for ${n}`, osm: "© OpenStreetMap-bidragydere",
     routeDesc: (loop: boolean) => loop ? "Ruten set oppefra, nord opad. Start og mål samme sted." : "Ruten set oppefra, nord opad, fra start til mål.",
@@ -578,6 +614,8 @@ const T = {
     profileH: "Korkeusprofiili", profileTitle: (n: string) => `Korkeusprofiili: ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `Korkeus ${km}:n reitin varrella${n ? `, ${n} ${n === 1 ? "juomapiste" : "juomapistettä"} merkitty` : ""}: ${lo}–${hi} m mpy.`,
     dem: "Korkeudet ovat korkeusmallista, eivät reittitiedostosta.",
+    by: { org: "järjestäjän mukaan", file: "reittitiedoston mukaan", dem: "korkeusmallin mukaan", runners: "Milan juoksijoiden mukaan" } as Record<ClimbSrc, string>,
+    fileEle: "Korkeudet ovat reittitiedostosta.", ownClimb: (x: string, a: string) => `Niistä laskettuna reitillä on nousua ${x} m; järjestäjän mukaan nousua on ${a} m.`,
     runners: (n: number) => n === 1 ? "Korkeudet on mitannut juoksija, joka on juossut kisan Milan kanssa; niitä ei ole otettu korkeusmallista." : `Korkeudet on mitannut ${n} juoksijaa, jotka ovat juosseet kisan Milan kanssa; niitä ei ole otettu korkeusmallista.`,
     routeH: "Reitti", routeTitle: (n: string) => `Reitin kulku: ${n}`, mapAlt: (n: string) => `Reittikartta: ${n}`, osm: "© OpenStreetMapin tekijät",
     routeDesc: (loop: boolean) => loop ? "Reitti ylhäältä nähtynä, pohjoinen ylhäällä. Lähtö ja maali samassa paikassa." : "Reitti ylhäältä nähtynä, pohjoinen ylhäällä, lähdöstä maaliin.",
@@ -628,6 +666,8 @@ const T = {
     profileH: "Profil d’altitude", profileTitle: (n: string) => `Profil d’altitude : ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `L’altitude le long des ${km} du parcours${n ? `, avec ${n} ${n === 1 ? "ravitaillement indiqué" : "ravitaillements indiqués"}` : ""} : de ${lo} à ${hi} m d’altitude.`,
     dem: "Les altitudes proviennent d’un modèle d’élévation, pas du fichier du parcours.",
+    by: { org: "selon l’organisateur", file: "selon le fichier du parcours", dem: "selon un modèle d’élévation", runners: "selon des coureurs de Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Les altitudes proviennent du fichier du parcours.", ownClimb: (x: string, a: string) => `Calculé à partir de celles-ci, le parcours compte ${x} m de dénivelé positif\u00a0; l’organisateur annonce ${a} m.`,
     runners: (n: number) => n === 1 ? "Les altitudes ont été mesurées par une personne qui a couru l’épreuve avec Mila, et non tirées d’un modèle d’élévation." : `Les altitudes ont été mesurées par ${n} coureurs qui ont couru l’épreuve avec Mila, et non tirées d’un modèle d’élévation.`,
     routeH: "Le parcours", routeTitle: (n: string) => `Tracé du parcours : ${n}`, mapAlt: (n: string) => `Carte du parcours : ${n}`, osm: "© les contributeurs d’OpenStreetMap",
     routeDesc: (loop: boolean) => loop ? "Le parcours vu du dessus, nord en haut. Départ et arrivée au même endroit." : "Le parcours vu du dessus, nord en haut, du départ à l’arrivée.",
@@ -678,6 +718,8 @@ const T = {
     profileH: "Perfil de altitud", profileTitle: (n: string) => `Perfil de altitud de ${n}`,
     profileDesc: (km: string, lo: string, hi: string, n: number) => `La altitud a lo largo de los ${km} del recorrido${n ? `, con ${n} ${n === 1 ? "avituallamiento marcado" : "avituallamientos marcados"}` : ""}: de ${lo} a ${hi} m s. n. m.`,
     dem: "Las altitudes proceden de un modelo de elevación, no del archivo del recorrido.",
+    by: { org: "según el organizador", file: "según el archivo del recorrido", dem: "según un modelo de elevación", runners: "según corredores de Mila" } as Record<ClimbSrc, string>,
+    fileEle: "Las altitudes proceden del archivo del recorrido.", ownClimb: (x: string, a: string) => `Calculado a partir de ellas, el recorrido acumula ${x} m de desnivel positivo; el organizador indica ${a} m.`,
     runners: (n: number) => n === 1 ? "Las altitudes las ha medido una persona que corrió la carrera con Mila; no proceden de un modelo de elevación." : `Las altitudes las han medido ${n} corredores que corrieron la carrera con Mila; no proceden de un modelo de elevación.`,
     routeH: "El recorrido", routeTitle: (n: string) => `Trazado del recorrido de ${n}`, mapAlt: (n: string) => `Mapa del recorrido de ${n}`, osm: "© colaboradores de OpenStreetMap",
     routeDesc: (loop: boolean) => loop ? "El recorrido visto desde arriba, con el norte arriba. Salida y meta en el mismo lugar." : "El recorrido visto desde arriba, con el norte arriba, de la salida a la meta.",
@@ -1114,18 +1156,21 @@ export function aboutText(r: Race, lang: Lang): string[] {
   const perKm = num(r.ascent / r.km, lang, r.ascent / r.km < 10 ? 1 : 0), hasEle = r.max_ele !== null && r.min_ele !== null;
   const climbs = [...r.climbs].sort((a, b) => a.km - b.km), big = [...r.climbs].sort((a, b) => b.gain - a.gain)[0], lastC = climbs[climbs.length - 1];
   const out: string[] = [];
+  // b45-lopp-hojdmeter (#138): a climb the organiser states is said as the organiser's (the course's own descent is then left out: it is
+  // another source's number, and the profile's caption gives the course's own climb beside the stated one)
+  const org = climbSource(r) === "org", a = num(r.ascent, lang);
   if (lang === "sv") {
-    out.push(`${title} är ett ${raceKind(r, t)}${where ? ` i ${where}` : ""} på ${k}. Banan har ${num(r.ascent, lang)} höjdmeter uppför${r.descent !== null ? ` och ${num(r.descent, lang)} nedför` : ""}, ${t.perKm(perKm)}, och räknas därmed som ${h}.${hasEle ? ` Högsta punkten ligger ${num(r.max_ele!, lang)} m ö.h. och den lägsta ${num(r.min_ele!, lang)} m ö.h.` : ""}`);
+    out.push(`${title} är ett ${raceKind(r, t)}${where ? ` i ${where}` : ""} på ${k}.${org ? ` Arrangören anger ${a} höjdmeter, ${t.perKm(perKm)}, och banan räknas därmed som ${h}.` : ` Banan har ${a} höjdmeter uppför${r.descent !== null ? ` och ${num(r.descent, lang)} nedför` : ""}, ${t.perKm(perKm)}, och räknas därmed som ${h}.`}${hasEle ? ` Högsta punkten ligger ${num(r.max_ele!, lang)} m ö.h. och den lägsta ${num(r.min_ele!, lang)} m ö.h.` : ""}`);
     out.push(big ? `Den största klättringen börjar vid km ${num(big.km, lang, 1)}: ${num(big.gain, lang)} höjdmeter på ${lenText(big.len, lang)} med ${num(big.grade, lang, 1)} % i snitt, upp till ${num(big.top, lang)} m ö.h.${climbs.length > 1 ? ` Totalt har banan ${climbs.length} klättringar på minst 25 höjdmeter; den sista börjar vid km ${num(lastC.km, lang, 1)}.` : ""}` : t.noClimbs);
   } else if (lang === "en") {
-    out.push(`${title} is a ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} over ${k}. The course climbs ${num(r.ascent, lang)} m${r.descent !== null ? ` and descends ${num(r.descent, lang)} m` : ""} in total, ${t.perKm(perKm)}, which makes it ${h}.${hasEle ? ` The highest point is ${num(r.max_ele!, lang)} m above sea level and the lowest ${num(r.min_ele!, lang)} m.` : ""}`);
+    out.push(`${title} is a ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} over ${k}.${org ? ` The organizer states ${a} m of climbing, ${t.perKm(perKm)}, which makes the course ${h}.` : ` The course climbs ${a} m${r.descent !== null ? ` and descends ${num(r.descent, lang)} m` : ""} in total, ${t.perKm(perKm)}, which makes it ${h}.`}${hasEle ? ` The highest point is ${num(r.max_ele!, lang)} m above sea level and the lowest ${num(r.min_ele!, lang)} m.` : ""}`);
     out.push(big ? `The biggest climb starts at km ${num(big.km, lang, 1)}: ${num(big.gain, lang)} m of ascent over ${lenText(big.len, lang)} at ${num(big.grade, lang, 1)} % on average, up to ${num(big.top, lang)} m.${climbs.length > 1 ? ` In total the course has ${climbs.length} climbs of at least 25 m; the last one starts at km ${num(lastC.km, lang, 1)}.` : ""}` : t.noClimbs);
   } else if (lang !== "de") {
     const p = PROSE[lang]!;
-    out.push(`${p.intro(title, raceKind(r, t), where, k)}${p.climb(num(r.ascent, lang), r.descent !== null ? num(r.descent, lang) : null, t.perKm(perKm), h, hasEle ? num(r.max_ele!, lang) : null, hasEle ? num(r.min_ele!, lang) : null)}`);
+    out.push(`${p.intro(title, raceKind(r, t), where, k)}${org ? p.climbOrg(a, null, t.perKm(perKm), h, hasEle ? num(r.max_ele!, lang) : null, hasEle ? num(r.min_ele!, lang) : null) : p.climb(a, r.descent !== null ? num(r.descent, lang) : null, t.perKm(perKm), h, hasEle ? num(r.max_ele!, lang) : null, hasEle ? num(r.min_ele!, lang) : null)}`);
     out.push(big ? p.big(num(big.km, lang, 1), num(big.gain, lang), lenText(big.len, lang), num(big.grade, lang, 1), num(big.top, lang), climbs.length, num(lastC.km, lang, 1)) : t.noClimbs);
   } else {
-    out.push(`${title} ist ein ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} über ${k}. Die Strecke hat insgesamt ${num(r.ascent, lang)} Höhenmeter bergauf${r.descent !== null ? ` und ${num(r.descent, lang)} bergab` : ""}, ${t.perKm(perKm)}, und ist damit ${h}.${hasEle ? ` Der höchste Punkt liegt auf ${num(r.max_ele!, lang)} m ü. M., der tiefste auf ${num(r.min_ele!, lang)} m.` : ""}`);
+    out.push(`${title} ist ein ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} über ${k}.${org ? ` Der Veranstalter gibt ${a} Höhenmeter an, ${t.perKm(perKm)}, damit ist die Strecke ${h}.` : ` Die Strecke hat insgesamt ${a} Höhenmeter bergauf${r.descent !== null ? ` und ${num(r.descent, lang)} bergab` : ""}, ${t.perKm(perKm)}, und ist damit ${h}.`}${hasEle ? ` Der höchste Punkt liegt auf ${num(r.max_ele!, lang)} m ü. M., der tiefste auf ${num(r.min_ele!, lang)} m.` : ""}`);
     out.push(big ? `Der größte Anstieg beginnt bei km ${num(big.km, lang, 1)}: ${num(big.gain, lang)} Höhenmeter auf ${lenText(big.len, lang)} mit durchschnittlich ${num(big.grade, lang, 1)} % Steigung, bis auf ${num(big.top, lang)} m.${climbs.length > 1 ? ` Insgesamt hat die Strecke ${climbs.length} Anstiege ab 25 Höhenmetern; der letzte beginnt bei km ${num(lastC.km, lang, 1)}.` : ""}` : t.noClimbs);
   }
   out.push(...aidText(r, lang));
@@ -1135,10 +1180,12 @@ export function aboutText(r: Race, lang: Lang): string[] {
  *  the aid stations and cut-offs; never a word about a profile nobody has. */
 export function aboutNoCourse(r: Race, lang: Lang): string[] {
   const t = T[lang], k = kmText(r.km, lang), where = whereText(r, lang), title = r.name, a = num(r.ascent, lang), out: string[] = [];
-  if (lang === "sv") out.push(`${title} är ett ${raceKind(r, t)}${where ? ` i ${where}` : ""} på ${k}.${r.ascent ? ` Arrangören anger ${a} höjdmeter.` : ""}`);
-  else if (lang === "en") out.push(`${title} is a ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} over ${k}.${r.ascent ? ` The organizer states ${a} m of climbing.` : ""}`);
-  else if (lang === "de") out.push(`${title} ist ein ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} über ${k}.${r.ascent ? ` Der Veranstalter gibt ${a} Höhenmeter an.` : ""}`);
-  else { const p = PROSE[lang]!; out.push(`${p.intro(title, raceKind(r, t), where, k)}${r.ascent ? p.orgClimb(a) : ""}`); }
+  // b45-lopp-hojdmeter: the climb only when it is the organiser's (climbSource), never a number the organiser does not state
+  const org = climbSource(r) === "org";
+  if (lang === "sv") out.push(`${title} är ett ${raceKind(r, t)}${where ? ` i ${where}` : ""} på ${k}.${org ? ` Arrangören anger ${a} höjdmeter.` : ""}`);
+  else if (lang === "en") out.push(`${title} is a ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} over ${k}.${org ? ` The organizer states ${a} m of climbing.` : ""}`);
+  else if (lang === "de") out.push(`${title} ist ein ${raceKind(r, t)}${where ? ` in ${where}${where.includes(",") ? "," : ""}` : ""} über ${k}.${org ? ` Der Veranstalter gibt ${a} Höhenmeter an.` : ""}`);
+  else { const p = PROSE[lang]!; out.push(`${p.intro(title, raceKind(r, t), where, k)}${org ? p.orgClimb(a) : ""}`); }
   out.push(...aidText(r, lang));
   return out;
 }
@@ -1149,12 +1196,15 @@ const raceKind = (r: { trail: boolean; surface_unknown?: boolean }, t: { trailRa
 const PROSE: Partial<Record<Lang, {
   intro: (title: string, kind: string, where: string, k: string) => string;
   climb: (up: string, down: string | null, perKm: string, h: string, hi: string | null, lo: string | null) => string;
+  /** b45-lopp-hojdmeter: the climb the organiser states (no descent: that is the course's own). */
+  climbOrg: (up: string, down: null, perKm: string, h: string, hi: string | null, lo: string | null) => string;
   big: (km: string, gain: string, len: string, grade: string, top: string, count: number, lastKm: string) => string;
   orgClimb: (a: string) => string; aid: (n: number, a0: string, a1: string) => string; cuts: (n: number) => string; app: string; appNoCourse: string;
 }>> = {
   nb: {
     intro: (title, kind, where, k) => `${title} er et ${kind} på ${k}${where ? ` i ${where}` : ""}.`,
     climb: (up, down, perKm, h, hi, lo) => ` Løypa har ${up} høydemeter oppover${down ? ` og ${down} nedover` : ""}, ${perKm}, og regnes dermed som ${h}.${hi ? ` Høyeste punkt ligger ${hi} moh. og laveste ${lo} moh.` : ""}`,
+    climbOrg: (up, _down, perKm, h, hi, lo) => ` Arrangøren oppgir ${up} høydemeter, ${perKm}, og løypa regnes dermed som ${h}.${hi ? ` Høyeste punkt ligger ${hi} moh. og laveste ${lo} moh.` : ""}`,
     big: (km, gain, len, grade, top, count, lastKm) => `Den største stigningen starter ved km ${km}: ${gain} høydemeter på ${len} med ${grade} % i snitt, opp til ${top} moh.${count > 1 ? ` Totalt har løypa ${count} stigninger på minst 25 høydemeter; den siste starter ved km ${lastKm}.` : ""}`,
     orgClimb: (a) => ` Arrangøren oppgir ${a} høydemeter.`,
     aid: (n, a0, a1) => n === 1 ? `Arrangøren har én drikkestasjon langs løypa, ved km ${a0}.` : `Arrangøren har ${n} drikkestasjoner langs løypa, den første ved km ${a0} og den siste ved km ${a1}.`,
@@ -1165,6 +1215,7 @@ const PROSE: Partial<Record<Lang, {
   da: {
     intro: (title, kind, where, k) => `${title} er et ${kind} på ${k}${where ? ` i ${where}` : ""}.`,
     climb: (up, down, perKm, h, hi, lo) => ` Ruten har ${up} højdemeter stigning${down ? ` og ${down} højdemeter fald` : ""}, ${perKm}, og regnes dermed som ${h}.${hi ? ` Det højeste punkt ligger ${hi} m o.h. og det laveste ${lo} m o.h.` : ""}`,
+    climbOrg: (up, _down, perKm, h, hi, lo) => ` Arrangøren oplyser ${up} højdemeter, ${perKm}, og ruten regnes dermed som ${h}.${hi ? ` Det højeste punkt ligger ${hi} m o.h. og det laveste ${lo} m o.h.` : ""}`,
     big: (km, gain, len, grade, top, count, lastKm) => `Den største stigning begynder ved km ${km}: ${gain} højdemeter på ${len} med ${grade} % i snit, op til ${top} m o.h.${count > 1 ? ` I alt har ruten ${count} stigninger på mindst 25 højdemeter; den sidste begynder ved km ${lastKm}.` : ""}`,
     orgClimb: (a) => ` Arrangøren oplyser ${a} højdemeter.`,
     aid: (n, a0, a1) => n === 1 ? `Arrangøren har ét væskedepot langs ruten, ved km ${a0}.` : `Arrangøren har ${n} væskedepoter langs ruten, det første ved km ${a0} og det sidste ved km ${a1}.`,
@@ -1175,6 +1226,7 @@ const PROSE: Partial<Record<Lang, {
   fi: {
     intro: (title, kind, where, k) => `${title} on ${k}:n ${kind}${where ? ` (${where})` : ""}.`,
     climb: (up, down, perKm, h, hi, lo) => ` Reitillä on nousua ${up} m${down ? ` ja laskua ${down} m` : ""}, ${perKm}, joten reitti on ${h}.${hi ? ` Korkein kohta on ${hi} m ja matalin ${lo} m merenpinnan yläpuolella.` : ""}`,
+    climbOrg: (up, _down, perKm, h, hi, lo) => ` Järjestäjän mukaan nousua on ${up} m, ${perKm}, joten reitti on ${h}.${hi ? ` Korkein kohta on ${hi} m ja matalin ${lo} m merenpinnan yläpuolella.` : ""}`,
     big: (km, gain, len, grade, top, count, lastKm) => `Suurin nousu alkaa kohdassa km ${km}: ${gain} nousumetriä ${len}:n matkalla, keskimäärin ${grade} %, ja huippu on ${top} m mpy.${count > 1 ? ` Reitillä on yhteensä ${count} vähintään 25 nousumetrin nousua; viimeinen alkaa kohdassa km ${lastKm}.` : ""}`,
     orgClimb: (a) => ` Järjestäjän mukaan nousua on ${a} m.`,
     aid: (n, a0, a1) => n === 1 ? `Järjestäjällä on reitin varrella yksi juomapiste, kohdassa km ${a0}.` : `Järjestäjällä on reitin varrella ${n} juomapistettä, ensimmäinen kohdassa km ${a0} ja viimeinen kohdassa km ${a1}.`,
@@ -1185,6 +1237,7 @@ const PROSE: Partial<Record<Lang, {
   fr: {
     intro: (title, kind, where, k) => `${title} est ${kind} de ${k}${where ? ` (${where})` : ""}.`,
     climb: (up, down, perKm, h, hi, lo) => ` Le parcours compte ${up} m de dénivelé positif${down ? ` et ${down} m de dénivelé négatif` : ""}, soit ${perKm}\u00a0: il est donc ${h}.${hi ? ` Le point culminant est à ${hi} m d’altitude et le point le plus bas à ${lo} m.` : ""}`,
+    climbOrg: (up, _down, perKm, h, hi, lo) => ` L’organisateur annonce ${up} m de dénivelé positif, soit ${perKm}\u00a0: le parcours est donc ${h}.${hi ? ` Le point culminant est à ${hi} m d’altitude et le point le plus bas à ${lo} m.` : ""}`,
     big: (km, gain, len, grade, top, count, lastKm) => `La plus grande montée commence au km ${km}\u00a0: ${gain} m de dénivelé sur ${len}, à ${grade} % de moyenne, jusqu’à ${top} m d’altitude.${count > 1 ? ` Au total, le parcours compte ${count} montées d’au moins 25 m\u00a0; la dernière commence au km ${lastKm}.` : ""}`,
     orgClimb: (a) => ` L’organisateur annonce ${a} m de dénivelé positif.`,
     aid: (n, a0, a1) => n === 1 ? `L’organisateur prévoit un ravitaillement, au km ${a0}.` : `L’organisateur prévoit ${n} ravitaillements, le premier au km ${a0} et le dernier au km ${a1}.`,
@@ -1195,6 +1248,7 @@ const PROSE: Partial<Record<Lang, {
   es: {
     intro: (title, kind, where, k) => `${title} es ${kind} de ${k}${where ? ` (${where})` : ""}.`,
     climb: (up, down, perKm, h, hi, lo) => ` El recorrido acumula ${up} m de desnivel positivo${down ? ` y ${down} m de desnivel negativo` : ""}, ${perKm}, así que es ${h}.${hi ? ` El punto más alto está a ${hi} m sobre el nivel del mar y el más bajo a ${lo} m.` : ""}`,
+    climbOrg: (up, _down, perKm, h, hi, lo) => ` El organizador indica ${up} m de desnivel positivo, ${perKm}, así que el recorrido es ${h}.${hi ? ` El punto más alto está a ${hi} m sobre el nivel del mar y el más bajo a ${lo} m.` : ""}`,
     big: (km, gain, len, grade, top, count, lastKm) => `La subida más grande empieza en el km ${km}: ${gain} m de desnivel en ${len}, con un ${grade} % de media, hasta los ${top} m.${count > 1 ? ` En total, el recorrido tiene ${count} subidas de al menos 25 m; la última empieza en el km ${lastKm}.` : ""}`,
     orgClimb: (a) => ` El organizador indica ${a} m de desnivel positivo.`,
     aid: (n, a0, a1) => n === 1 ? `El organizador prevé un avituallamiento, en el km ${a0}.` : `El organizador prevé ${n} avituallamientos, el primero en el km ${a0} y el último en el km ${a1}.`,
@@ -1230,7 +1284,9 @@ function aidText(r: Race, lang: Lang): string[] {
 
 function metaDescription(r: Race, lang: Lang, today: string): string {
   const t = T[lang], where = r.place ?? countryName(r, lang), coming = comingDate(r, today);
-  const facts = [r.ascent ? t.metaClimb(num(r.ascent, lang)) : "", r.max_ele !== null ? t.metaHigh(num(r.max_ele, lang)) : "", r.aid_stations?.length ? t.metaAid(r.aid_stations.length) : ""].filter(Boolean).join(", ");
+  // b45-lopp-hojdmeter: a climb computed from the course says where from; the organiser's needs no word (it is the race's)
+  const src = climbSource(r), climb = src && r.ascent ? `${t.metaClimb(num(r.ascent, lang))}${src === "org" ? "" : ` ${t.by[src]}`}` : "";
+  const facts = [climb, r.max_ele !== null ? t.metaHigh(num(r.max_ele, lang)) : "", r.aid_stations?.length ? t.metaAid(r.aid_stations.length) : ""].filter(Boolean).join(", ");
   // b40-seo-fixar: a date that has passed is not said as if it were the next one
   const head = [raceTitle(r, lang), where, coming ? dateShort(coming, lang) : ""].filter(Boolean).join(", ");
   const s = `${head}${facts ? `: ${facts}` : ""}.`, tail = !courseless(r) ? t.metaTail : coming ? t.metaTailNoCourse : TAIL_BARE[lang].meta;
@@ -1504,9 +1560,10 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const orgLink = r.url ? `<a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.organizer ? t.organiserPage : cap(t.organiserPage))}</a>` : "";
   const org = r.organizer ? `<p class="meta">${esc(t.organizer)}${cl(lang)}${esc(r.organizer)}${orgLink ? ` · ${orgLink}` : ""}</p>` : orgLink ? `<p class="meta">${orgLink}</p>` : "";
   const start = mainStart(r);
-  // a race without a course: the climb only as the organiser states it, and no character a profile would give
-  const bare = courseless(r), climbKnown = !bare || r.ascent > 0;
-  const facts: [string, string][] = [[t.distance, kmText(r.km, lang)], ...(climbKnown ? [[t.climbing, `↑ ${num(r.ascent, lang)} m`] as [string, string]] : [])];
+  // a race without a course: the climb only as the organiser states it, and no character a profile would give. b45-lopp-hojdmeter
+  // (#138): the label says whose the climb is, the organiser's or the course's own with where its heights come from (climbSource)
+  const bare = courseless(r), climbSrc = climbSource(r), climbKnown = climbSrc !== null;
+  const facts: [string, string][] = [[t.distance, kmText(r.km, lang)], ...(climbSrc ? [[`${t.climbing} ${t.by[climbSrc]}`, `↑ ${num(r.ascent, lang)} m`] as [string, string]] : [])];
   if (r.max_ele !== null) facts.push([t.highest, `${num(r.max_ele, lang)} ${t.masl}`]);
   facts.push([t.terrain, r.surface_unknown ? t.noSurface : r.trail ? t.trail : t.road], ...(climbKnown ? [[t.character, cap(t.hilly[hilliness(r)])] as [string, string]] : []));
   if (start && r.next_date && r.next_date >= today) facts.push([t.start, t.clock(start)]);
@@ -1528,7 +1585,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const about = coachText ? coachText.split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join("") + `<p class="note">${esc(t.coachNote)}</p>` : aboutText(r, lang).map((p) => `<p>${esc(p)}</p>`).join("");
   if (c) {
     const [eMin, eMax] = eleRange(c.pts);
-    sections.push(`<section aria-labelledby="h-profile"><h2 id="h-profile">${esc(t.profileH)}</h2><figure><div class="chart">${profileSvg(r, lang)}</div><figcaption>${esc(t.profileDesc(kmText(r.km, lang), num(r.min_ele ?? eMin, lang), num(r.max_ele ?? eMax, lang), (r.aid_stations ?? []).length))}${r.ele_source === "dem" ? ` ${esc(t.dem)} ${esc(t.elevAttribution)}` : r.ele_source === "runners" ? ` ${esc(t.runners(r.ele_runners ?? 1))}` : ""}</figcaption></figure></section>`);
+    sections.push(`<section aria-labelledby="h-profile"><h2 id="h-profile">${esc(t.profileH)}</h2><figure><div class="chart">${profileSvg(r, lang)}</div><figcaption>${esc(t.profileDesc(kmText(r.km, lang), num(r.min_ele ?? eMin, lang), num(r.max_ele ?? eMax, lang), (r.aid_stations ?? []).length))}${esc(profileSource(r, lang))}${r.ele_source === "dem" ? ` ${esc(t.elevAttribution)}` : ""}</figcaption></figure></section>`);
     // where the organiser offered the course (decision 3), else the organiser's page as before
     const credit = r.course_source === "official_gpx"
       ? r.course_host ? `${esc(t.published)} <a href="${esc(r.course_page ?? r.url ?? `https://${r.course_host}`)}" rel="noopener nofollow">${esc(r.course_host)}</a>.`
@@ -1590,7 +1647,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
       eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       description: r.prelim ? `${cap(t.prelim)}. ${description}` : description, image: [og.image],
       additionalProperty: [{ "@type": "PropertyValue", name: "distance", value: Math.round(r.km * 100) / 100, unitCode: "KMT", unitText: "km" },
-        ...(climbKnown ? [{ "@type": "PropertyValue", name: "elevationGain", value: r.ascent, unitCode: "MTR", unitText: "m" }] : []),
+        ...(climbKnown ? [{ "@type": "PropertyValue", name: "elevationGain", value: r.ascent, unitCode: "MTR", unitText: "m", description: t.by[climbSrc!] }] : []),
         ...(r.prelim ? [{ "@type": "PropertyValue", name: "dateStatus", value: "preliminary" }] : [])],
       location: { "@type": "Place", name: sp?.name ?? (where || r.name),
         address: { "@type": "PostalAddress", ...(r.place ? { addressLocality: r.place } : {}), ...(r.country_code ? { addressCountry: r.country_code } : r.country ? { addressCountry: r.country } : {}) },
@@ -1690,7 +1747,7 @@ const S = {
     aNoDate: (last: string | null) => `Datum för nästa upplaga är inte klart än.${last ? ` Senast gick loppet ${last}.` : ""}`,
     aPassed: (d: string) => `Loppet gick ${d}. Datum för nästa upplaga är inte klart än.`,
     aStart: (list: string) => `Enligt arrangören: ${list}.`, clock: (t: string) => `kl. ${t}`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `Loppet är ${k} långt${up ? ` med ${up} höjdmeter uppför${down ? ` och ${down} nedför` : ""}` : ""}.${hi ? ` Högsta punkten ligger ${hi} m ö.h.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `Loppet är ${k} långt${up ? ` med ${up} höjdmeter uppför${down ? ` och ${down} nedför` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Högsta punkten ligger ${hi} m ö.h.` : ""}`,
     aDistNoClimb: (k: string) => `Loppet är ${k} långt. Arrangören anger inga höjdmeter.`, aDistOrg: (k: string, a: string) => `Loppet är ${k} långt. Arrangören anger ${a} höjdmeter.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Banan räknas som ${h}, med ${perKm} höjdmeter per km i snitt. ${climbs} ${loop === null ? "" : loop ? "Start och mål ligger på samma plats. " : "Banan går från start till ett mål på en annan plats. "}${trail === null ? "Arrangören anger inte underlaget." : `Underlaget är ${trail ? "terräng och stig" : "väg"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Den har en klättring på minst 25 höjdmeter, vid km ${km}: ${gain} höjdmeter på ${len}.` : `Den har ${n} klättringar på minst 25 höjdmeter; den största börjar vid km ${km}: ${gain} höjdmeter på ${len}.`,
@@ -1721,7 +1778,7 @@ const S = {
     aNoDate: (last: string | null) => `The date of the next edition is not set yet.${last ? ` The race was last held on ${last}.` : ""}`,
     aPassed: (d: string) => `The race took place on ${d}. The date of the next edition is not set yet.`,
     aStart: (list: string) => `According to the organizer: ${list}.`, clock: (t: string) => t,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `The race is ${k}${up ? ` with ${up} m of climbing${down ? ` and ${down} m of descent` : ""}` : ""}.${hi ? ` The highest point is ${hi} m above sea level.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `The race is ${k}${up ? ` with ${up} m of climbing${down ? ` and ${down} m of descent` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` The highest point is ${hi} m above sea level.` : ""}`,
     aDistNoClimb: (k: string) => `The race is ${k}. The organizer states no climbing.`, aDistOrg: (k: string, a: string) => `The race is ${k}. The organizer states ${a} m of climbing.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `The course is ${h}, with ${perKm} m of climbing per km on average. ${climbs} ${loop === null ? "" : loop ? "Start and finish are in the same place. " : "It runs from the start to a finish in another place. "}${trail === null ? "The organizer does not state the surface." : `The surface is ${trail ? "trail" : "road"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `It has one climb of at least 25 m, at km ${km}: ${gain} m over ${len}.` : `It has ${n} climbs of at least 25 m; the biggest starts at km ${km}: ${gain} m over ${len}.`,
@@ -1752,7 +1809,7 @@ const S = {
     aNoDate: (last: string | null) => `Das Datum der nächsten Ausgabe steht noch nicht fest.${last ? ` Zuletzt fand der Lauf am ${last} statt.` : ""}`,
     aPassed: (d: string) => `Der Lauf fand am ${d} statt. Das Datum der nächsten Ausgabe steht noch nicht fest.`,
     aStart: (list: string) => `Laut Veranstalter: ${list}.`, clock: (t: string) => `${t} Uhr`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `Der Lauf ist ${k} lang${up ? ` mit ${up} Höhenmetern bergauf${down ? ` und ${down} bergab` : ""}` : ""}.${hi ? ` Der höchste Punkt liegt auf ${hi} m ü. M.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `Der Lauf ist ${k} lang${up ? ` mit ${up} Höhenmetern bergauf${down ? ` und ${down} bergab` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Der höchste Punkt liegt auf ${hi} m ü. M.` : ""}`,
     aDistNoClimb: (k: string) => `Der Lauf ist ${k} lang. Der Veranstalter nennt keine Höhenmeter.`, aDistOrg: (k: string, a: string) => `Der Lauf ist ${k} lang. Der Veranstalter gibt ${a} Höhenmeter an.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Die Strecke ist ${h}, mit durchschnittlich ${perKm} Höhenmetern pro km. ${climbs} ${loop === null ? "" : loop ? "Start und Ziel liegen am selben Ort. " : "Sie führt vom Start zu einem Ziel an einem anderen Ort. "}${trail === null ? "Der Veranstalter gibt den Untergrund nicht an." : `Der Untergrund ist ${trail ? "Trail und Gelände" : "Straße"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Sie hat einen Anstieg ab 25 Höhenmetern, bei km ${km}: ${gain} Höhenmeter auf ${len}.` : `Sie hat ${n} Anstiege ab 25 Höhenmetern; der größte beginnt bei km ${km}: ${gain} Höhenmeter auf ${len}.`,
@@ -1783,7 +1840,7 @@ const S = {
     aNoDate: (last: string | null) => `Datoen for neste utgave er ikke klar ennå.${last ? ` Løpet gikk sist ${last}.` : ""}`,
     aPassed: (d: string) => `Løpet gikk ${d}. Datoen for neste utgave er ikke klar ennå.`,
     aStart: (list: string) => `Ifølge arrangøren: ${list}.`, clock: (t: string) => `kl. ${t}`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `Løpet er ${k} langt${up ? ` med ${up} høydemeter oppover${down ? ` og ${down} nedover` : ""}` : ""}.${hi ? ` Høyeste punkt ligger ${hi} moh.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `Løpet er ${k} langt${up ? ` med ${up} høydemeter oppover${down ? ` og ${down} nedover` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Høyeste punkt ligger ${hi} moh.` : ""}`,
     aDistNoClimb: (k: string) => `Løpet er ${k} langt. Arrangøren oppgir ingen høydemeter.`, aDistOrg: (k: string, a: string) => `Løpet er ${k} langt. Arrangøren oppgir ${a} høydemeter.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Løypa regnes som ${h}, med ${perKm} høydemeter per km i snitt. ${climbs} ${loop === null ? "" : loop ? "Start og mål ligger på samme sted. " : "Løypa går fra start til et mål på et annet sted. "}${trail === null ? "Arrangøren oppgir ikke underlaget." : `Underlaget er ${trail ? "terreng og sti" : "vei"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Den har én stigning på minst 25 høydemeter, ved km ${km}: ${gain} høydemeter på ${len}.` : `Den har ${n} stigninger på minst 25 høydemeter; den største starter ved km ${km}: ${gain} høydemeter på ${len}.`,
@@ -1814,7 +1871,7 @@ const S = {
     aNoDate: (last: string | null) => `Datoen for næste udgave er ikke fastlagt endnu.${last ? ` Løbet blev senest afviklet ${last}.` : ""}`,
     aPassed: (d: string) => `Løbet blev afviklet ${d}. Datoen for næste udgave er ikke fastlagt endnu.`,
     aStart: (list: string) => `Ifølge arrangøren: ${list}.`, clock: (t: string) => `kl. ${t}`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `Løbet er ${k} langt${up ? ` med ${up} højdemeter stigning${down ? ` og ${down} højdemeter fald` : ""}` : ""}.${hi ? ` Det højeste punkt ligger ${hi} m o.h.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `Løbet er ${k} langt${up ? ` med ${up} højdemeter stigning${down ? ` og ${down} højdemeter fald` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Det højeste punkt ligger ${hi} m o.h.` : ""}`,
     aDistNoClimb: (k: string) => `Løbet er ${k} langt. Arrangøren oplyser ingen højdemeter.`, aDistOrg: (k: string, a: string) => `Løbet er ${k} langt. Arrangøren oplyser ${a} højdemeter.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Ruten regnes som ${h}, med ${perKm} højdemeter pr. km i snit. ${climbs} ${loop === null ? "" : loop ? "Start og mål ligger samme sted. " : "Ruten går fra start til et mål et andet sted. "}${trail === null ? "Arrangøren oplyser ikke underlaget." : `Underlaget er ${trail ? "terræn og sti" : "vej"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Den har én stigning på mindst 25 højdemeter, ved km ${km}: ${gain} højdemeter på ${len}.` : `Den har ${n} stigninger på mindst 25 højdemeter; den største begynder ved km ${km}: ${gain} højdemeter på ${len}.`,
@@ -1845,7 +1902,7 @@ const S = {
     aNoDate: (last: string | null) => `Seuraavan kisan päivä ei ole vielä selvillä.${last ? ` Viimeksi kisa juostiin ${last}.` : ""}`,
     aPassed: (d: string) => `Kisa juostiin ${d}. Seuraavan kisan päivä ei ole vielä selvillä.`,
     aStart: (list: string) => `Järjestäjän mukaan: ${list}.`, clock: (t: string) => `klo ${t}`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `Matka on ${k}${up ? `, nousua ${up} m${down ? ` ja laskua ${down} m` : ""}` : ""}.${hi ? ` Korkein kohta on ${hi} m mpy.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `Matka on ${k}${up ? `, nousua ${up} m${down ? ` ja laskua ${down} m` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Korkein kohta on ${hi} m mpy.` : ""}`,
     aDistNoClimb: (k: string) => `Matka on ${k}. Järjestäjä ei ilmoita nousumetrejä.`, aDistOrg: (k: string, a: string) => `Matka on ${k}. Järjestäjän mukaan nousua on ${a} m.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Reitti on ${h}, nousua keskimäärin ${perKm} m kilometrillä. ${climbs} ${loop === null ? "" : loop ? "Lähtö ja maali ovat samassa paikassa. " : "Reitti kulkee lähdöstä maaliin, joka on eri paikassa. "}${trail === null ? "Järjestäjä ei kerro alustaa." : `Alusta on ${trail ? "maastoa ja polkua" : "maantietä"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Reitillä on yksi vähintään 25 nousumetrin nousu, kohdassa km ${km}: ${gain} m ${len}:n matkalla.` : `Reitillä on ${n} vähintään 25 nousumetrin nousua; suurin alkaa kohdassa km ${km}: ${gain} m ${len}:n matkalla.`,
@@ -1876,7 +1933,7 @@ const S = {
     aNoDate: (last: string | null) => `La date de la prochaine édition n’est pas encore fixée.${last ? ` La dernière édition a eu lieu le ${last}.` : ""}`,
     aPassed: (d: string) => `La course a eu lieu le ${d}. La date de la prochaine édition n’est pas encore fixée.`,
     aStart: (list: string) => `Selon l’organisateur : ${list}.`, clock: (t: string) => frClock(t),
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `La course fait ${k}${up ? `, avec ${up} m de dénivelé positif${down ? ` et ${down} m de dénivelé négatif` : ""}` : ""}.${hi ? ` Le point culminant est à ${hi} m d’altitude.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `La course fait ${k}${up ? `, avec ${up} m de dénivelé positif${down ? ` et ${down} m de dénivelé négatif` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` Le point culminant est à ${hi} m d’altitude.` : ""}`,
     aDistNoClimb: (k: string) => `La course fait ${k}. L’organisateur n’indique pas de dénivelé.`, aDistOrg: (k: string, a: string) => `La course fait ${k}. L’organisateur annonce ${a} m de dénivelé positif.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `Le parcours est ${h}, avec ${perKm} m de dénivelé par km en moyenne. ${climbs} ${loop === null ? "" : loop ? "Le départ et l’arrivée sont au même endroit. " : "Il va du départ à une arrivée située ailleurs. "}${trail === null ? "L’organisateur ne précise pas le revêtement." : `On y court ${trail ? "sur sentiers et en nature" : "sur route"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Il compte une montée d’au moins 25 m, au km ${km} : ${gain} m sur ${len}.` : `Il compte ${n} montées d’au moins 25 m ; la plus grande commence au km ${km} : ${gain} m sur ${len}.`,
@@ -1907,7 +1964,7 @@ const S = {
     aNoDate: (last: string | null) => `La fecha de la próxima edición aún no está fijada.${last ? ` La última edición se celebró el ${last}.` : ""}`,
     aPassed: (d: string) => `La carrera se celebró el ${d}. La fecha de la próxima edición aún no está fijada.`,
     aStart: (list: string) => `Según el organizador: ${list}.`, clock: (t: string) => `${t} h`,
-    aDist: (k: string, up: string | null, down: string | null, hi: string | null) => `La carrera tiene ${k}${up ? `, con ${up} m de desnivel positivo${down ? ` y ${down} m de desnivel negativo` : ""}` : ""}.${hi ? ` El punto más alto está a ${hi} m sobre el nivel del mar.` : ""}`,
+    aDist: (k: string, up: string | null, down: string | null, hi: string | null, by: string | null) => `La carrera tiene ${k}${up ? `, con ${up} m de desnivel positivo${down ? ` y ${down} m de desnivel negativo` : ""}${by ? ` ${by}` : ""}` : ""}.${hi ? ` El punto más alto está a ${hi} m sobre el nivel del mar.` : ""}`,
     aDistNoClimb: (k: string) => `La carrera tiene ${k}. El organizador no indica desnivel.`, aDistOrg: (k: string, a: string) => `La carrera tiene ${k}. El organizador indica ${a} m de desnivel positivo.`,
     aCourse: (h: string, perKm: string, loop: boolean | null, trail: boolean | null, climbs: string) => `El recorrido es ${h}, con ${perKm} m de desnivel por km de media. ${climbs} ${loop === null ? "" : loop ? "La salida y la meta están en el mismo lugar. " : "Va de la salida a una meta situada en otro lugar. "}${trail === null ? "La organización no indica la superficie." : `Se corre ${trail ? "por senderos y caminos" : "sobre asfalto"}.`}`,
     aClimbs: (n: number, km: string, gain: string, len: string) => n === 1 ? `Tiene una subida de al menos 25 m, en el km ${km}: ${gain} m en ${len}.` : `Tiene ${n} subidas de al menos 25 m; la mayor empieza en el km ${km}: ${gain} m en ${len}.`,
@@ -2107,8 +2164,13 @@ export function faqItems(r: Race, lang: Lang, today: string): { q: string; a: st
   const starts = r.info?.starts ?? [];
   if (starts.length && r.next_date && r.next_date >= today) out.push({ q: s.qStart(n), a: s.aStart(starts.map((x) => `${x.label ? `${x.label}${cl(lang)}` : ""}${s.clock(x.time)}`).join(", ")) });
   const bare = courseless(r), k = kmText(r.km, lang);
-  // a race without a course: the climb only as the organiser states it, never a word about a profile nobody has
-  out.push({ q: s.qDist(n), a: bare ? (r.ascent ? s.aDistOrg(k, num(r.ascent, lang)) : s.aDistNoClimb(k)) : s.aDist(k, num(r.ascent, lang), r.descent !== null ? num(r.descent, lang) : null, r.max_ele !== null ? num(r.max_ele, lang) : null) });
+  // a race without a course: the climb only as the organiser states it, never a word about a profile nobody has. b45-lopp-hojdmeter
+  // (#138): the organiser's stated climb said as the organiser's, a computed one with where it comes from; "states none" only when the
+  // coach looked and found none (ascent_official false), else nothing about a climb nobody knows
+  // (review): a race with a course keeps its highest point beside the organiser's climb (the sentence aDist ends with, said alone)
+  const src = climbSource(r), hi = !bare && r.max_ele !== null ? s.aDist(k, null, null, num(r.max_ele, lang), null).slice(s.aDist(k, null, null, null, null).length) : "";
+  out.push({ q: s.qDist(n), a: src === "org" ? s.aDistOrg(k, num(r.ascent, lang)) + hi : bare || !src ? (r.ascent_official === false ? s.aDistNoClimb(k) : s.aDist(k, null, null, null, null))
+    : s.aDist(k, num(r.ascent, lang), r.descent !== null ? num(r.descent, lang) : null, r.max_ele !== null ? num(r.max_ele, lang) : null, t.by[src]) });
   const climbs = [...r.climbs].sort((a, b) => a.km - b.km);
   if (!bare) {
     const big = [...r.climbs].sort((a, b) => b.gain - a.gain)[0], perKm = num(r.ascent / r.km, lang, r.ascent / r.km < 10 ? 1 : 0);

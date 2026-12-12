@@ -361,7 +361,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Banans form sedd uppifrån, norr uppåt. Start och mål på samma plats." : "Banans form sedd uppifrån, norr uppåt, från start till mål.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Grön punkt: start och mål." : "Grön punkt: start. Vit punkt: mål."}${aid ? " Små gröna punkter: vätskekontroller." : ""}`,
     official: "Bana från arrangören", organiserPage: "arrangörens sida", upload: "Banan bygger på en banfil uppladdad i Mila och kan avvika från årets officiella bana.",
-    aboutH: "Om banan", coachNote: "Beskrivningen är skriven av Milas coach med hjälp av AI, utifrån uppgifterna i Milas loppregister.",
+    aboutH: "Om banan", updated: (d: string) => `Uppdaterad ${d}`, coachNote: "Beskrivningen är skriven av Milas coach med hjälp av AI, utifrån uppgifterna i Milas loppregister.",
     climbsH: "Klättringar", climbsCaption: "Klättringar på minst 25 höjdmeter. Lutningen är snittet från botten till toppen.",
     climbCols: ["Börjar vid", "Längd", "Höjdmeter", "Lutning", "Topp (m ö.h.)"], noClimbs: "Banan har inga sammanhängande klättringar på 25 höjdmeter eller mer.",
     aidH: "Vätskekontroller", aidOne: "Vätskekontroll", aidCaption: "Vätskekontroller enligt arrangören.", aidCols: ["Vid", "Här finns"], aidNone: "ej angivet",
@@ -413,7 +413,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "The course seen from above, north up. Start and finish in the same place." : "The course seen from above, north up, from start to finish.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Green dot: start and finish." : "Green dot: start. White dot: finish."}${aid ? " Small green dots: aid stations." : ""}`,
     official: "Course from the organizer", organiserPage: "organizer's website", upload: "The course is based on a course file uploaded in Mila and may differ from this year's official course.",
-    aboutH: "About the course", coachNote: "This description is written by Mila’s coach with the help of AI, from the facts in Mila’s race register.",
+    aboutH: "About the course", updated: (d: string) => `Updated ${d}`, coachNote: "This description is written by Mila’s coach with the help of AI, from the facts in Mila’s race register.",
     climbsH: "Climbs", climbsCaption: "Climbs of at least 25 m elevation gain. The gradient is the average from bottom to top.",
     climbCols: ["Starts at", "Length", "Gain", "Gradient", "Top (m above sea level)"], noClimbs: "The course has no sustained climbs of 25 m or more.",
     aidH: "Aid stations", aidOne: "Aid station", aidCaption: "Aid stations per the organizer.", aidCols: ["At", "What's there"], aidNone: "not specified",
@@ -465,7 +465,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Die Strecke von oben, Norden oben. Start und Ziel am selben Ort." : "Die Strecke von oben, Norden oben, vom Start bis ins Ziel.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Grüner Punkt: Start und Ziel." : "Grüner Punkt: Start. Weißer Punkt: Ziel."}${aid ? " Kleine grüne Punkte: Verpflegungsstellen." : ""}`,
     official: "Strecke vom Veranstalter", organiserPage: "Website des Veranstalters", upload: "Die Strecke beruht auf einer in Mila hochgeladenen Streckendatei und kann von der diesjährigen offiziellen Strecke abweichen.",
-    aboutH: "Über die Strecke", coachNote: "Die Beschreibung hat Milas Coach mithilfe von KI anhand der Angaben in Milas Laufregister geschrieben.",
+    aboutH: "Über die Strecke", updated: (d: string) => `Aktualisiert am ${d}`, coachNote: "Die Beschreibung hat Milas Coach mithilfe von KI anhand der Angaben in Milas Laufregister geschrieben.",
     climbsH: "Anstiege", climbsCaption: "Anstiege ab 25 Höhenmetern. Die Steigung ist der Schnitt vom Fuß bis zum Gipfel.",
     climbCols: ["Beginnt bei", "Länge", "Höhenmeter", "Steigung", "Gipfel (m ü. M.)"], noClimbs: "Die Strecke hat keine zusammenhängenden Anstiege ab 25 Höhenmetern.",
     aidH: "Verpflegungsstellen", aidOne: "Verpflegungsstelle", aidCaption: "Verpflegungsstellen laut Veranstalter.", aidCols: ["Bei", "Angebot"], aidNone: "keine Angabe",
@@ -517,7 +517,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Løypa sett ovenfra, nord opp. Start og mål på samme sted." : "Løypa sett ovenfra, nord opp, fra start til mål.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Grønt punkt: start og mål." : "Grønt punkt: start. Hvitt punkt: mål."}${aid ? " Små grønne punkter: drikkestasjoner." : ""}`,
     official: "Løype fra arrangøren", organiserPage: "arrangørens side", upload: "Løypa bygger på en løypefil lastet opp i Mila og kan avvike fra årets offisielle løype.",
-    aboutH: "Om løypa", coachNote: "Beskrivelsen er skrevet av Milas coach med hjelp av KI, ut fra opplysningene i Milas løpsregister.",
+    aboutH: "Om løypa", updated: (d: string) => `Oppdatert ${d}`, coachNote: "Beskrivelsen er skrevet av Milas coach med hjelp av KI, ut fra opplysningene i Milas løpsregister.",
     climbsH: "Stigninger", climbsCaption: "Stigninger på minst 25 høydemeter. Stigningsgraden er snittet fra bunn til topp.",
     climbCols: ["Starter ved", "Lengde", "Høydemeter", "Stigning", "Topp (moh.)"], noClimbs: "Løypa har ingen sammenhengende stigninger på 25 høydemeter eller mer.",
     aidH: "Drikkestasjoner", aidOne: "Drikkestasjon", aidCaption: "Drikkestasjoner ifølge arrangøren.", aidCols: ["Ved", "Her finnes"], aidNone: "ikke oppgitt",
@@ -569,7 +569,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Ruten set oppefra, nord opad. Start og mål samme sted." : "Ruten set oppefra, nord opad, fra start til mål.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Grøn prik: start og mål." : "Grøn prik: start. Hvid prik: mål."}${aid ? " Små grønne prikker: væskedepoter." : ""}`,
     official: "Rute fra arrangøren", organiserPage: "arrangørens side", upload: "Ruten bygger på en rutefil uploadet i Mila og kan afvige fra årets officielle rute.",
-    aboutH: "Om ruten", coachNote: "Beskrivelsen er skrevet af Milas coach ved hjælp af AI ud fra oplysningerne i Milas løbsregister.",
+    aboutH: "Om ruten", updated: (d: string) => `Opdateret ${d}`, coachNote: "Beskrivelsen er skrevet af Milas coach ved hjælp af AI ud fra oplysningerne i Milas løbsregister.",
     climbsH: "Stigninger", climbsCaption: "Stigninger på mindst 25 højdemeter. Hældningen er gennemsnittet fra bund til top.",
     climbCols: ["Begynder ved", "Længde", "Højdemeter", "Hældning", "Top (m o.h.)"], noClimbs: "Ruten har ingen sammenhængende stigninger på 25 højdemeter eller mere.",
     aidH: "Væskedepoter", aidOne: "Væskedepot", aidCaption: "Væskedepoter ifølge arrangøren.", aidCols: ["Ved", "Her er"], aidNone: "ikke oplyst",
@@ -621,7 +621,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Reitti ylhäältä nähtynä, pohjoinen ylhäällä. Lähtö ja maali samassa paikassa." : "Reitti ylhäältä nähtynä, pohjoinen ylhäällä, lähdöstä maaliin.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Vihreä piste: lähtö ja maali." : "Vihreä piste: lähtö. Valkoinen piste: maali."}${aid ? " Pienet vihreät pisteet: juomapisteet." : ""}`,
     official: "Järjestäjän reitti", organiserPage: "järjestäjän sivu", upload: "Reitti perustuu Milaan ladattuun reittitiedostoon ja voi poiketa tämän vuoden virallisesta reitistä.",
-    aboutH: "Tietoa reitistä", coachNote: "Kuvauksen on kirjoittanut Milan valmentaja tekoälyn avulla Milan kisarekisterin tietojen pohjalta.",
+    aboutH: "Tietoa reitistä", updated: (d: string) => `Päivitetty ${d}`, coachNote: "Kuvauksen on kirjoittanut Milan valmentaja tekoälyn avulla Milan kisarekisterin tietojen pohjalta.",
     climbsH: "Nousut", climbsCaption: "Vähintään 25 nousumetrin nousut. Jyrkkyys on keskiarvo alhaalta huipulle.",
     climbCols: ["Alkaa kohdassa", "Pituus", "Nousumetrit", "Jyrkkyys", "Huippu (m mpy)"], noClimbs: "Reitillä ei ole yhtenäisiä vähintään 25 nousumetrin nousuja.",
     aidH: "Juomapisteet", aidOne: "Juomapiste", aidCaption: "Juomapisteet järjestäjän mukaan.", aidCols: ["Kohta", "Tarjolla"], aidNone: "ei ilmoitettu",
@@ -673,7 +673,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "Le parcours vu du dessus, nord en haut. Départ et arrivée au même endroit." : "Le parcours vu du dessus, nord en haut, du départ à l’arrivée.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Point vert : départ et arrivée." : "Point vert : départ. Point blanc : arrivée."}${aid ? " Petits points verts : ravitaillements." : ""}`,
     official: "Parcours fourni par l’organisateur", organiserPage: "site de l’organisateur", upload: "Le parcours s’appuie sur un fichier importé dans Mila et peut différer du parcours officiel de cette année.",
-    aboutH: "À propos du parcours", coachNote: "Cette description est écrite par le coach de Mila avec l’aide de l’IA, à partir des informations du registre des courses de Mila.",
+    aboutH: "À propos du parcours", updated: (d: string) => `Mis à jour le ${d}`, coachNote: "Cette description est écrite par le coach de Mila avec l’aide de l’IA, à partir des informations du registre des courses de Mila.",
     climbsH: "Montées", climbsCaption: "Montées d’au moins 25 m de dénivelé. La pente est la moyenne du bas jusqu’au sommet.",
     climbCols: ["Début", "Longueur", "Dénivelé", "Pente", "Sommet (m d’altitude)"], noClimbs: "Le parcours ne compte aucune montée continue de 25 m ou plus.",
     aidH: "Ravitaillements", aidOne: "Ravitaillement", aidCaption: "Ravitaillements selon l’organisateur.", aidCols: ["Au", "Ce qu’on y trouve"], aidNone: "non précisé",
@@ -725,7 +725,7 @@ const T = {
     routeDesc: (loop: boolean) => loop ? "El recorrido visto desde arriba, con el norte arriba. Salida y meta en el mismo lugar." : "El recorrido visto desde arriba, con el norte arriba, de la salida a la meta.",
     legend: (loop: boolean, aid: boolean) => `${loop ? "Punto verde: salida y meta." : "Punto verde: salida. Punto blanco: meta."}${aid ? " Puntos verdes pequeños: avituallamientos." : ""}`,
     official: "Recorrido del organizador", organiserPage: "web del organizador", upload: "El recorrido se basa en un archivo subido a Mila y puede diferir del recorrido oficial de este año.",
-    aboutH: "Sobre el recorrido", coachNote: "Esta descripción la ha escrito el coach de Mila con ayuda de IA, a partir de los datos del registro de carreras de Mila.",
+    aboutH: "Sobre el recorrido", updated: (d: string) => `Actualizado el ${d}`, coachNote: "Esta descripción la ha escrito el coach de Mila con ayuda de IA, a partir de los datos del registro de carreras de Mila.",
     climbsH: "Subidas", climbsCaption: "Subidas de al menos 25 m de desnivel. La pendiente es la media de abajo arriba.",
     climbCols: ["Empieza en", "Longitud", "Desnivel", "Pendiente", "Cima (m s. n. m.)"], noClimbs: "El recorrido no tiene subidas continuas de 25 m o más.",
     aidH: "Avituallamientos", aidOne: "Avituallamiento", aidCaption: "Avituallamientos según el organizador.", aidCols: ["En", "Qué hay"], aidNone: "sin especificar",
@@ -1546,6 +1546,14 @@ function routeFigure(r: Race, lang: Lang, path: string, ctx: Ctx): string {
   return `<div class="chart map"><div class="mb"><img src="${esc(rel(path, mapPath(slug)))}" srcset="${esc(rel(path, mapPath(slug, 2)))} 2x" width="${W}" height="${H}" alt="${esc(t.mapAlt(raceTitle(r, lang)))}" loading="lazy" decoding="async">${routeSvg(r, lang)}</div></div>`;
 }
 /** One race's page in one language. */
+/** #410 (site FAQ and dates, 2026-12-12): the page says when it last changed, in words a reader sees, beside the sitemap's lastmod and a
+ *  guide's dateModified. A race page renders an empty marker; the generator fills it with the page's lastmod once `track` has compared
+ *  the page, so it moves with anything that moves the hash (a fact, the coach's text, a template string), never by itself (the line is left out of the hash, see stableV1), so the date never moves the date it shows. A guide shows its own
+ *  `updated`, the same day as its dateModified. Never today's date for a page whose facts did not change: that would show a stale page as new. */
+export const UPD_MARK = '<p class="note upd"></p>';
+export const updatedLine = (day: string, lang: Lang) => `<p class="note upd"><time datetime="${esc(day)}">${esc(T[lang].updated(dateShort(day, lang)))}</time></p>`;
+export const withUpdated = (html: string, day: string, lang: Lang) => html.replace(UPD_MARK, isDay(day) ? updatedLine(day, lang) : "");
+
 export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   const t = T[lang], slug = ctx.slugs.get(r.id)!, path = racePath(lang, slug), title = raceTitle(r, lang), where = whereText(r, lang);
   const alternates = Object.fromEntries(LANGS.map((l) => [l, racePath(l, slug)])) as Record<Lang, string>;
@@ -1575,7 +1583,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   // the name in the headings is without its sponsors; the official name stays here when it differs
   const official = displayName(r.name) !== r.name ? `<p class="meta">${esc(t.officialName)}${cl(lang)}${esc(r.name)}</p>` : "";
   const hero = `<div class="race-hero"${scene}><div class="eyebrow">${esc([t.races, country].filter(Boolean).join(" · "))}</div><h1>${esc(title)}</h1><p class="meta">${when}</p>${official}${org}
-<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`;
+<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${UPD_MARK}</div>`;
   const button = `${storeCta(path, lang, ctx, "race")}<p class="brandline">${esc(t.brandLine)}</p>`;
   const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p>${button}</div>`;
   const sections: string[] = [];
@@ -2245,7 +2253,7 @@ export function guidePage(g: Guide, lang: Lang, ctx: Ctx): string {
     author: { "@type": "Organization", name: "Mila", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "Mila", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } } },
     crumbsLd([{ name: t.home, path: L[lang].home }, { name: S[lang].guidesCrumb, path }, { name: doc.title, path }])];
   return frame({ lang, path, title: `${doc.title} | Mila`, description: doc.description, css: ctx.css, today: ctx.today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "guide" : null,
-    og: { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: `<article class="prose"><h1>${esc(doc.title)}</h1>${body}</article>${cta}`,
+    og: { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: `<article class="prose"><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}${body}</article>${cta}`,
     crumbs: [{ name: t.home, path: L[lang].home }, { name: doc.title }] });
 }
 
@@ -2315,7 +2323,9 @@ export const stableV1 = (html: string) => {
   // b43 synlighet (#201): nor the App Store link's campaign (ct, pt, ppid) or the search line under the badge: a new campaign or provider
   // token is no new content, so it moves no page's lastmod and sends nothing to IndexNow
   return own.replace(/<span class="cd"[^>]*>[^<]*<\/span>/g, "").replace(/© \d{4} Mila/, "")
-    .replace(/(href="https:\/\/apps\.apple\.com\/[^"?]*)\?[^"]*"/g, '$1"').replace(/<p class="note find">[^<]*<\/p>/g, "");
+    .replace(/(href="https:\/\/apps\.apple\.com\/[^"?]*)\?[^"]*"/g, '$1"').replace(/<p class="note find">[^<]*<\/p>/g, "")
+    // #410: nor the page's own "updated" line, which shows the lastmod this hash decides (a race page) or repeats dateModified (a guide)
+    .replace(/<p class="note upd">(?:<time datetime="[^"]*">[^<]*<\/time>)?<\/p>/g, "");
 };
 async function readText(p: string): Promise<string | null> { try { return await Deno.readTextFile(p); } catch (e) { if (e instanceof Deno.errors.NotFound) return null; throw e; } }
 async function readBytes(p: string): Promise<Uint8Array | null> { try { return await Deno.readFile(p); } catch (e) { if (e instanceof Deno.errors.NotFound) return null; throw e; } }
@@ -2466,9 +2476,9 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   for (const r of [...active].sort((a, b) => slugs.get(a.id)!.localeCompare(slugs.get(b.id)!))) {
     const slug = slugs.get(r.id)!, alt = Object.fromEntries([...LANGS.map((l) => [l, abs(racePath(l, slug))]), ["x-default", abs(racePath("en", slug))]]);
     for (const lang of LANGS) {
-      const html = racePage(r, lang, ctx), path = racePath(lang, slug);
-      await put(`${path}index.html`, html);
-      raceEntries.push({ loc: abs(path), lastmod: await track(path, html), alternates: alt });
+      const html = racePage(r, lang, ctx), path = racePath(lang, slug), lastmod = await track(path, html);
+      await put(`${path}index.html`, withUpdated(html, lastmod, lang));
+      raceEntries.push({ loc: abs(path), lastmod, alternates: alt });
     }
   }
   // a race's old addresses send the reader on (their share image and course map go); the pages of races that left are deleted, every language and

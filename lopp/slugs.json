@@ -1168,7 +1168,8 @@
    "old": [
     "adidas-innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k"
    ],
-   "og": "cfe627eb12be1588ca739eba"
+   "og": "1374c056596a2c955c585093",
+   "map": "c139a1182157d249"
   },
   "2bacbf1e-ce9e-42da-9c30-fe264d507deb": {
    "slug": "int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km",
@@ -1476,7 +1477,8 @@
    "slug": "lofoten-ultra-trail-50-miles-87k",
    "name": "Lofoten Ultra-Trail® // 50 miles",
    "first": "2026-10-15",
-   "og": "25159c7dffcfce27889a4ef8"
+   "og": "896211d06648aafbc5f71a98",
+   "map": "18f39a0820b70df3"
   },
   "cd8c99ef-16c2-48c5-a7c4-1bf6f90c1058": {
    "slug": "london-marathon-42-2-km",
@@ -1800,7 +1802,8 @@
    "slug": "minerva-energia-ultra-trail-lago-d-orta-utlo-58-km",
    "name": "Minerva Energia Ultra Trail Lago d'Orta – UTLO 58 km",
    "first": "2026-10-15",
-   "og": "33479c3a68152a3c13dcac73"
+   "og": "6ae00581f1f5d1643baec43b",
+   "map": "f8140e9454952297"
   },
   "f0a2697b-75ee-48a6-8214-b4974b7394bd": {
    "slug": "minimaraton-1500-m-2k",
@@ -2098,7 +2101,8 @@
    "slug": "rmb-ultra-trail-cape-town-ut100-ultra-trail-100km",
    "name": "RMB Ultra-trail Cape Town – UT100 (Ultra-Trail 100km)",
    "first": "2026-10-15",
-   "og": "adb0fadf7f4ef53f6c384353"
+   "og": "7fb641d86dae23725b39eb3e",
+   "map": "b1342976ede06cd8"
   },
   "68ad7bdd-a9a9-4672-a08d-316de5c02992": {
    "slug": "romaostia-half-marathon-21k",
@@ -2117,7 +2121,8 @@
    "slug": "rontgenlauf-schein-ultra-marathon-63-3-km",
    "name": "Röntgenlauf – Schein-Ultra-Marathon (63,3 km)",
    "first": "2026-11-24",
-   "og": "7f5009444dcb67c1a74ab064"
+   "og": "d1a080bc7babedcebe77f5c4",
+   "map": "4da2af74e548309c"
   },
   "af703786-bde2-4443-a0de-52d99a3eb61c": {
    "slug": "route-du-vin-semi-marathon-21-098-km",
@@ -2718,7 +2723,8 @@
    "old": [
     "hoka-val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km"
    ],
-   "og": "82e6d88ea45b0e14713fb51c"
+   "og": "21a1ee84a0377125068a4236",
+   "map": "7b704906d7a5bcf0"
   },
   "cc4421b8-5669-4a64-babe-6e272d8a86e8": {
    "slug": "val-foncine-trail-tour-du-val-foncine-26k",
@@ -3095,8 +3101,8 @@
    "lastmod": "2026-12-07"
   },
   "da/lob/": {
-   "hash": "3b1b3c23442ce8faafd2ef17",
-   "h2": "8a658b57b2b676e0cd5789eb",
+   "hash": "079434d320b993c3c85fc2d8",
+   "h2": "9fe148fc9aa6b7e7be604b52",
    "lastmod": "2026-12-12"
   },
   "da/lob/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -3485,9 +3491,9 @@
    "lastmod": "2026-12-03"
   },
   "da/lob/by/cape-town/": {
-   "hash": "979f6e5c6e9255cf33a77e33",
-   "h2": "32d9cd4b29f1fdf469f74ea6",
-   "lastmod": "2026-12-06"
+   "hash": "a5f1c2975199b44c65048178",
+   "h2": "ab1599f8972e0ce5411b1889",
+   "lastmod": "2026-12-12"
   },
   "da/lob/by/castellon-de-la-plana/": {
    "hash": "383eae2acb9ca7dc2a2cf1ce",
@@ -3865,14 +3871,14 @@
    "lastmod": "2026-12-12"
   },
   "da/lob/distance/trail/": {
-   "hash": "c79f0604feb545b64394022c",
-   "h2": "30224a06e3d0f3d6973fac43",
-   "lastmod": "2026-12-11"
+   "hash": "83c89087035eed9a2494fb24",
+   "h2": "e7e9a4c240fb0105b1d5cc1b",
+   "lastmod": "2026-12-12"
   },
   "da/lob/distance/ultra/": {
-   "hash": "4650a11bee67dd9eeb56b1a7",
-   "h2": "c43b1700746ca3f71d98f91e",
-   "lastmod": "2026-12-10"
+   "hash": "8818b1abd1719e57eb96491f",
+   "h2": "9215da5b696734992ec207d3",
+   "lastmod": "2026-12-12"
   },
   "da/lob/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "35110905f19046e537e6135f",
@@ -4305,9 +4311,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "519e98695707a20e6c31cdcf",
-   "h2": "6925c24bb31de2069f516e85",
-   "lastmod": "2026-12-08"
+   "hash": "7a1157d79d2c738bd16daef2",
+   "h2": "abe29e21f001583ce9af6c9f",
+   "lastmod": "2026-12-12"
   },
   "da/lob/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "74f09a32f2294222135a7370",
@@ -4590,14 +4596,14 @@
    "lastmod": "2026-12-06"
   },
   "da/lob/land/norge/": {
-   "hash": "2d325e4b36cf6a0a85cd54d8",
-   "h2": "b26415015f1ea323c3076a6a",
-   "lastmod": "2026-12-11"
+   "hash": "4f21c559fab2fd14dbe79fc0",
+   "h2": "d2be32e1d867cb50238097ad",
+   "lastmod": "2026-12-12"
   },
   "da/lob/land/ostrig/": {
-   "hash": "3a522628e49b5cfc08b18f2a",
-   "h2": "288d8a4c3842cb50147dde67",
-   "lastmod": "2026-12-07"
+   "hash": "818947fa571da52e47ffc730",
+   "h2": "021229620ccb78d6b4938543",
+   "lastmod": "2026-12-12"
   },
   "da/lob/land/polen/": {
    "hash": "dab20577ee6ed364e394ad44",
@@ -4630,9 +4636,9 @@
    "lastmod": "2026-12-11"
   },
   "da/lob/land/sydafrika/": {
-   "hash": "7e3b17c865b92e0b163e2178",
-   "h2": "baf6f8d802339df8fc59fbbb",
-   "lastmod": "2026-12-06"
+   "hash": "a33eda32ffb9a6f7d358ad29",
+   "h2": "7f2b3ffe252ffa32deaffde9",
+   "lastmod": "2026-12-12"
   },
   "da/lob/land/sydkorea/": {
    "hash": "573c42b507a1d7cb038626ed",
@@ -4720,9 +4726,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "6e29a7cdbd96467ac2cdcfa1",
-   "h2": "6c6a617ae869c93ee712eb53",
-   "lastmod": "2026-12-08"
+   "hash": "65a6d5f9903549bbc3be35e0",
+   "h2": "87e944af5ebddad186f85ab8",
+   "lastmod": "2026-12-12"
   },
   "da/lob/london-marathon-42-2-km/": {
    "hash": "a158ab11bba77660fcb85103",
@@ -4755,9 +4761,9 @@
    "lastmod": "2026-12-10"
   },
   "da/lob/maaned/2026-11/": {
-   "hash": "6c684d7bd9d9812a3f19850c",
-   "h2": "73609318ce6d84c82d76c73b",
-   "lastmod": "2026-12-11"
+   "hash": "5067a361e66c76fa43574761",
+   "h2": "0d26b564c14ec8b4b5151275",
+   "lastmod": "2026-12-12"
   },
   "da/lob/maaned/2026-12/": {
    "hash": "7c6093828c56c756377d8ac1",
@@ -4785,14 +4791,14 @@
    "lastmod": "2026-12-11"
   },
   "da/lob/maaned/2027-05/": {
-   "hash": "a11e9a803a5007c88872a659",
-   "h2": "f50363342a1d7b416b2a5381",
-   "lastmod": "2026-12-11"
+   "hash": "21e0f784674bf6069580a57f",
+   "h2": "54621e421c8ecd532c8c41f7",
+   "lastmod": "2026-12-12"
   },
   "da/lob/maaned/2027-06/": {
-   "hash": "8870780075e45461dafe6e3d",
-   "h2": "a1468b2b56c8649a730032b1",
-   "lastmod": "2026-12-11"
+   "hash": "12f45c1e56ca892dccff4cb0",
+   "h2": "8b8f93e118ce287623e56e29",
+   "lastmod": "2026-12-12"
   },
   "da/lob/maaned/2027-07/": {
    "hash": "0a591ece8f05cd40b71ce727",
@@ -5040,9 +5046,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "9af412a3ecd673fd952ba9f0",
-   "h2": "493240afc7d2d0622b6f647a",
-   "lastmod": "2026-12-08"
+   "hash": "ffedb0b79fc0658f2661fb24",
+   "h2": "84e03e628d959585699947d3",
+   "lastmod": "2026-12-12"
   },
   "da/lob/minimaraton-1500-m-2k/": {
    "hash": "565e4426e94343e28fd2f399",
@@ -5275,9 +5281,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "510bb6848c1e6a8c3ffc6a12",
-   "h2": "db643fcce59afd4ddffcfd71",
-   "lastmod": "2026-12-06"
+   "hash": "e95b7d261fa6dee211f4f00f",
+   "h2": "e0b2c8ddf1226ba11f4ef0dd",
+   "lastmod": "2026-12-12"
   },
   "da/lob/romaostia-half-marathon-21k/": {
    "hash": "794df62bb1a23dd17cbf1e4a",
@@ -5290,9 +5296,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "78ba0ee5ad1348212970d8a6",
-   "h2": "6aa0d3b83be9baf604f36bd1",
-   "lastmod": "2026-12-10"
+   "hash": "43a25dc918265738d204cc29",
+   "h2": "4891f6b88164d9d54e7dd963",
+   "lastmod": "2026-12-12"
   },
   "da/lob/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "6599fe1c253b5becc5db7381",
@@ -5395,8 +5401,8 @@
    "lastmod": "2026-12-12"
   },
   "da/lob/side/3/": {
-   "hash": "705e47e29e06022affa53258",
-   "h2": "705e47e29e06022affa53258",
+   "hash": "d1edda036b7b640af1a1e12b",
+   "h2": "d1edda036b7b640af1a1e12b",
    "lastmod": "2026-12-12"
   },
   "da/lob/sinister-7-ultra-100-miler-161k/": {
@@ -5760,9 +5766,9 @@
    "lastmod": "2026-12-08"
   },
   "da/lob/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "93ef2deeb66a97818da8eac1",
-   "h2": "7824ed909bd373b571b69e15",
-   "lastmod": "2026-12-08"
+   "hash": "7c247b2323feaeb142fbcc9c",
+   "h2": "37dcdc1402d32983348e21cd",
+   "lastmod": "2026-12-12"
   },
   "da/lob/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "d661fda5ab220ce44a50edda",
@@ -5925,8 +5931,8 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/": {
-   "hash": "c77ca75010947846d6ef4f0e",
-   "h2": "6c7f7e4b760e165b106a77ab",
+   "hash": "8cf8eed0f9816fdb5c37377d",
+   "h2": "12b6f88f3c77d8a582ae69c0",
    "lastmod": "2026-12-12"
   },
   "de/laeufe/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -6420,14 +6426,14 @@
    "lastmod": "2026-12-12"
   },
   "de/laeufe/distanz/trail/": {
-   "hash": "464926bf170e1fdcb6daea3e",
-   "h2": "c613a7568c671eb2f4d1426f",
-   "lastmod": "2026-12-11"
+   "hash": "f94e3e04838c4d5cb677e012",
+   "h2": "3750ee27f75d4dda542e03fb",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/distanz/ultra/": {
-   "hash": "25325cec7c6546d072ae7d5b",
-   "h2": "76e3c7aa434b7956788ba80d",
-   "lastmod": "2026-12-10"
+   "hash": "f36a3f84feb8a4a67716820a",
+   "h2": "19865d3047e10a8324cfc973",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "acef68a1723f828446c20fab",
@@ -6860,9 +6866,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "e98ba26bd9ca1c2d6d673818",
-   "h2": "adae01a7405c53edb2fdefa3",
-   "lastmod": "2026-12-08"
+   "hash": "57d96619443037b56c30f75a",
+   "h2": "5af4b2eb0523d7c17414e6b2",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "7588c754a99b066a298c5f37",
@@ -7150,14 +7156,14 @@
    "lastmod": "2026-12-07"
   },
   "de/laeufe/land/norwegen/": {
-   "hash": "cfaf29e054bf3e7a80a68432",
-   "h2": "c47cbe7e5ef2a352fc034d83",
-   "lastmod": "2026-12-11"
+   "hash": "f51c29b3c18db8772f78e129",
+   "h2": "5fbae8f148be78c8e97d1163",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/land/osterreich/": {
-   "hash": "001420e90132e00c1df6b62d",
-   "h2": "7bb7de51606d13afe059200f",
-   "lastmod": "2026-12-07"
+   "hash": "4d830d63a5cae66feb09c069",
+   "h2": "4a7fc502f90878da349df9fc",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/land/polen/": {
    "hash": "a94fa7f6977f7ea8c0fe8b9d",
@@ -7185,9 +7191,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/land/sudafrika/": {
-   "hash": "6e9facf1109d957fdb8666a1",
-   "h2": "cd35d7c53c2f37f5c1fef12f",
-   "lastmod": "2026-12-06"
+   "hash": "0df69e7f2ee2e940e8336e1e",
+   "h2": "a24bdc4d6f924ad00b42cc47",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/land/sudkorea/": {
    "hash": "01c4fd68a9b09614618c5df8",
@@ -7275,9 +7281,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "7401b5a443ca02672733ca97",
-   "h2": "e9a818cf6b15301d7908e326",
-   "lastmod": "2026-12-08"
+   "hash": "7d4d3dcb2ab08252759106aa",
+   "h2": "54fd95a23e37016764c6e4c5",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/london-marathon-42-2-km/": {
    "hash": "ef1af704b643efce7637916a",
@@ -7525,9 +7531,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "cd2fe84a1449bafe30e881f2",
-   "h2": "05a42f817d66bb31b1256393",
-   "lastmod": "2026-12-08"
+   "hash": "05daa9c8ce3de4a4a98b5104",
+   "h2": "73b107e35462832a841fad73",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/minimaraton-1500-m-2k/": {
    "hash": "fcac96f9ea800219656955b9",
@@ -7555,9 +7561,9 @@
    "lastmod": "2026-12-10"
   },
   "de/laeufe/monat/2026-11/": {
-   "hash": "b0a2d0940ad2a141931139dc",
-   "h2": "e2dcb1b50c331e662d73ba95",
-   "lastmod": "2026-12-11"
+   "hash": "2cc8bb5bf3f6b5be455bea3a",
+   "h2": "7a5c9b202115e0aad8706bd3",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/monat/2026-12/": {
    "hash": "0e98c95ba636627b00f4fd4c",
@@ -7585,14 +7591,14 @@
    "lastmod": "2026-12-11"
   },
   "de/laeufe/monat/2027-05/": {
-   "hash": "ed1183341fef8af14c34cf41",
-   "h2": "6b5fa1a14f0fe554d02e500b",
-   "lastmod": "2026-12-11"
+   "hash": "66263973acd5f8f3b9da918d",
+   "h2": "cbeca0877417fb12351804b7",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/monat/2027-06/": {
-   "hash": "a3866b6a80f2f833194982ce",
-   "h2": "6335138cf6ba8856d076bf8c",
-   "lastmod": "2026-12-11"
+   "hash": "7f224ac81e82cc687c2be7b9",
+   "h2": "1f6dfa90e6120ffc343ae0ef",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/monat/2027-07/": {
    "hash": "4637a706772d5b8d87819659",
@@ -7830,9 +7836,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "44d920b8b20ed48b4d8dfb88",
-   "h2": "cfd2e015835b971eb1160aea",
-   "lastmod": "2026-12-06"
+   "hash": "e41f07e480fac735ef6831c0",
+   "h2": "1b24a315e4a98f971ca07d97",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/romaostia-half-marathon-21k/": {
    "hash": "fb5abc92210df407ee079c79",
@@ -7845,9 +7851,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "a9addaa7ec582b36ee35caca",
-   "h2": "bd9ed7fa17b78e6921a831ab",
-   "lastmod": "2026-12-10"
+   "hash": "8345997bc1545abdd3659b78",
+   "h2": "38954ab9db01301432c8d698",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "e4e182e655c391cca527045b",
@@ -7930,8 +7936,8 @@
    "lastmod": "2026-12-12"
   },
   "de/laeufe/seite/3/": {
-   "hash": "142bc5499a1bc462039c3d12",
-   "h2": "142bc5499a1bc462039c3d12",
+   "hash": "f60372a8dd0c2bc5aff921e9",
+   "h2": "f60372a8dd0c2bc5aff921e9",
    "lastmod": "2026-12-12"
   },
   "de/laeufe/semi-de-paris-21k/": {
@@ -8045,9 +8051,9 @@
    "lastmod": "2026-12-03"
   },
   "de/laeufe/stadt/cape-town/": {
-   "hash": "87e3819aa457b5f985ab0325",
-   "h2": "95607b9ed35411b373108d32",
-   "lastmod": "2026-12-06"
+   "hash": "23424bf92305cd2ff1d9dbbb",
+   "h2": "08288a77b2929e78e7d19add",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/stadt/castellon-de-la-plana/": {
    "hash": "d1d35522b0217c54ccc3368a",
@@ -8590,9 +8596,9 @@
    "lastmod": "2026-12-08"
   },
   "de/laeufe/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "0e5200e9c90c317a9de781f8",
-   "h2": "ca264c44410e4ecbc0417616",
-   "lastmod": "2026-12-08"
+   "hash": "8410de356d9dc413fcbf131d",
+   "h2": "8ee668ad491dd66cddc5464d",
+   "lastmod": "2026-12-12"
   },
   "de/laeufe/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "812916375b5e6a17db1934e7",
@@ -8815,8 +8821,8 @@
    "lastmod": "2026-11-24"
   },
   "en/races/": {
-   "hash": "c7ee5808dd655c3ec37b9e12",
-   "h2": "b4c9f67d798a285f5828f20f",
+   "hash": "09de8e8c48a83cc0850f27b3",
+   "h2": "a006d85b673edc7b851ca780",
    "lastmod": "2026-12-12"
   },
   "en/races/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -9260,9 +9266,9 @@
    "lastmod": "2026-12-03"
   },
   "en/races/city/cape-town/": {
-   "hash": "936d37b89b72fe97ffaa1429",
-   "h2": "e5c79cfa15c805d9a1040797",
-   "lastmod": "2026-12-06"
+   "hash": "cedb493faaf568deaf1bb74c",
+   "h2": "ae6c569f344f94763da9d6a9",
+   "lastmod": "2026-12-12"
   },
   "en/races/city/castellon-de-la-plana/": {
    "hash": "8ad83c951687aea98757e4f2",
@@ -9535,9 +9541,9 @@
    "lastmod": "2026-12-03"
   },
   "en/races/country/austria/": {
-   "hash": "0550d402474f55e7505bf5a5",
-   "h2": "0a73d112664b47af187a4d38",
-   "lastmod": "2026-12-07"
+   "hash": "14912aa9add7674c91a0360f",
+   "h2": "d46cb0030637560d18b5c919",
+   "lastmod": "2026-12-12"
   },
   "en/races/country/belgium/": {
    "hash": "3e90060dbc3859088db8b1db",
@@ -9650,9 +9656,9 @@
    "lastmod": "2026-12-06"
   },
   "en/races/country/norway/": {
-   "hash": "8a76ca011217d4ab06b875ff",
-   "h2": "f7f09d0f15e23168dd888a54",
-   "lastmod": "2026-12-11"
+   "hash": "9090159fd13c3b0146788a01",
+   "h2": "a9899b10745c2c029ebb8fe5",
+   "lastmod": "2026-12-12"
   },
   "en/races/country/poland/": {
    "hash": "c0fcb125a2a6dada9eb8a8b8",
@@ -9665,9 +9671,9 @@
    "lastmod": "2026-12-07"
   },
   "en/races/country/south-africa/": {
-   "hash": "f3e31b158d059b89d7ff806c",
-   "h2": "1fab3748e2891b6ff18cfce9",
-   "lastmod": "2026-12-06"
+   "hash": "8a9cf8c11529264a9baed570",
+   "h2": "c76098ed54c77f269376c0bb",
+   "lastmod": "2026-12-12"
   },
   "en/races/country/south-korea/": {
    "hash": "a0dc6b059ef4b5e83d9c5dda",
@@ -9760,14 +9766,14 @@
    "lastmod": "2026-12-12"
   },
   "en/races/distance/trail/": {
-   "hash": "ec4cca8327ca29ce74fa6f12",
-   "h2": "0cad2d9a5a570eac827cf5ef",
-   "lastmod": "2026-12-11"
+   "hash": "eb5de61fd22e56a8e676884b",
+   "h2": "6c26270028f7bcd71a24fca5",
+   "lastmod": "2026-12-12"
   },
   "en/races/distance/ultra/": {
-   "hash": "88432dfcaf4cb18d738f9a08",
-   "h2": "997314edbf900bb1658f7bf9",
-   "lastmod": "2026-12-10"
+   "hash": "bf94836ae5d61706712f1ba3",
+   "h2": "88a9314da214101fc1301d3d",
+   "lastmod": "2026-12-12"
   },
   "en/races/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "a3a45eeedac458b9dd171a20",
@@ -10200,9 +10206,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "1b7a428a152649313b540892",
-   "h2": "3cb17bcef1d65e162a20db3e",
-   "lastmod": "2026-12-08"
+   "hash": "d0f05284dc2befe608fac24f",
+   "h2": "6dc8b31fce2053bc4eae64f5",
+   "lastmod": "2026-12-12"
   },
   "en/races/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "657792a3b224e0b69f4cb3b5",
@@ -10440,9 +10446,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "427beb1aeb8006071f420cc6",
-   "h2": "e1695fe231cf01225ede665f",
-   "lastmod": "2026-12-08"
+   "hash": "b1a62870d4ebbd3c117a79c8",
+   "h2": "3fdfb9f4a2a9a1c7dbdc1695",
+   "lastmod": "2026-12-12"
   },
   "en/races/london-marathon-42-2-km/": {
    "hash": "9e461f2de611d2a7f5c00d39",
@@ -10690,9 +10696,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "95c2f90537896ae69e411e8f",
-   "h2": "31d55ea5c0dab402c8577ea3",
-   "lastmod": "2026-12-08"
+   "hash": "c2e2801b4eb2615549fc9bd7",
+   "h2": "e88ef3ab8ef90699f9b76420",
+   "lastmod": "2026-12-12"
   },
   "en/races/minimaraton-1500-m-2k/": {
    "hash": "b3bb3fe88cb5bc567f62a572",
@@ -10725,9 +10731,9 @@
    "lastmod": "2026-12-10"
   },
   "en/races/month/2026-11/": {
-   "hash": "88bebfea1f2c2c7969fb82aa",
-   "h2": "e80da5696e0f111a6442c341",
-   "lastmod": "2026-12-11"
+   "hash": "25c5d37cc947c2e597d8714c",
+   "h2": "781fc4c2ab967769ac27281a",
+   "lastmod": "2026-12-12"
   },
   "en/races/month/2026-12/": {
    "hash": "17bdb8eceec5d32d45802ad7",
@@ -10755,14 +10761,14 @@
    "lastmod": "2026-12-11"
   },
   "en/races/month/2027-05/": {
-   "hash": "7c4443fa8b417e22422ae2b5",
-   "h2": "acd24b15a407070e8457439a",
-   "lastmod": "2026-12-11"
+   "hash": "44ee82a8b6a5d7c2daf4a797",
+   "h2": "fffac078bd53d0f9833b342b",
+   "lastmod": "2026-12-12"
   },
   "en/races/month/2027-06/": {
-   "hash": "866470c17bb4721f24d0c545",
-   "h2": "304aa8c78b040ec457de1170",
-   "lastmod": "2026-12-11"
+   "hash": "05c6e29a03bdb02098155b8d",
+   "h2": "6dbe9322b6be4c505936f41f",
+   "lastmod": "2026-12-12"
   },
   "en/races/month/2027-07/": {
    "hash": "2ae53d98a7d4dc4eaa3ff98e",
@@ -10940,8 +10946,8 @@
    "lastmod": "2026-12-12"
   },
   "en/races/page/3/": {
-   "hash": "2c1beeefee28e99b6e0feb0b",
-   "h2": "2c1beeefee28e99b6e0feb0b",
+   "hash": "6416f64f605c2b293262e624",
+   "h2": "6416f64f605c2b293262e624",
    "lastmod": "2026-12-12"
   },
   "en/races/pikes-peak-marathon-42k/": {
@@ -11005,9 +11011,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "b38754d5f5ff698e41d5339c",
-   "h2": "f563ccdcd3b917bcecb42029",
-   "lastmod": "2026-12-06"
+   "hash": "9d9944b0508b1b0487a59f09",
+   "h2": "b68de5f2ef818b610d16be24",
+   "lastmod": "2026-12-12"
   },
   "en/races/romaostia-half-marathon-21k/": {
    "hash": "48a0942c1aa7bbfb31ae31f7",
@@ -11020,9 +11026,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "472dfe008ee6abe77ae64c41",
-   "h2": "4367f14910f19f2f48a64adc",
-   "lastmod": "2026-12-10"
+   "hash": "1e48a06358be4a4f840b7665",
+   "h2": "2a6bea20da51336c26f88344",
+   "lastmod": "2026-12-12"
   },
   "en/races/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "489c2f250a8acf1941eb4439",
@@ -11480,9 +11486,9 @@
    "lastmod": "2026-12-08"
   },
   "en/races/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "699f89750a06aeaf68471883",
-   "h2": "52e4d24a6e280306ea669a92",
-   "lastmod": "2026-12-08"
+   "hash": "467872d7b228743760ccd3b4",
+   "h2": "bdee93df3a9f7884452bc035",
+   "lastmod": "2026-12-12"
   },
   "en/races/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "a27831398c048d624b02260e",
@@ -11645,8 +11651,8 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/": {
-   "hash": "41294c3211d45538bb4f4e00",
-   "h2": "5ee5ebdc7de0444da75bb4b6",
+   "hash": "196f208e813523c900f08139",
+   "h2": "0ccbf6e1318121b0485ffac5",
    "lastmod": "2026-12-12"
   },
   "es/carreras/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -12090,9 +12096,9 @@
    "lastmod": "2026-12-03"
   },
   "es/carreras/ciudad/cape-town/": {
-   "hash": "c078ab20b9e1267fda947614",
-   "h2": "db6f09055caedbf31bfffe34",
-   "lastmod": "2026-12-06"
+   "hash": "4b232f0fccd6087d27eb654e",
+   "h2": "11a36ba93bacf7aca10869e6",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/ciudad/castellon-de-la-plana/": {
    "hash": "0dcd7ce2542f0a7293d515a9",
@@ -12415,14 +12421,14 @@
    "lastmod": "2026-12-11"
   },
   "es/carreras/distancia/trail/": {
-   "hash": "a72eae1dfc9279e4e8803c16",
-   "h2": "d6ca789d6095bc6dba2984ad",
-   "lastmod": "2026-12-11"
+   "hash": "c55e243228ff7e02cdc4099c",
+   "h2": "19e32f98d47a8c4a30ff1d02",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/distancia/ultra/": {
-   "hash": "39de698db023807a744cf2a9",
-   "h2": "51cc0041bec1d9b49e51a6c8",
-   "lastmod": "2026-12-10"
+   "hash": "4a9b87a29221ac957ad4d673",
+   "h2": "52dc6af1df976f326cc98a0d",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "5270901163dcd62cc3d1463d",
@@ -12855,9 +12861,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "45931f467de76142edb223f4",
-   "h2": "1fbe39741c26e7aa77f1f869",
-   "lastmod": "2026-12-08"
+   "hash": "6ff81e29eb6a847183e6c092",
+   "h2": "e3e44da6caf19a0fb4bc44b2",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "15e23a6133620b3033a42d20",
@@ -13095,9 +13101,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "ed6d03f1a5ee19813e117119",
-   "h2": "8e5932f50a34bafcc850b868",
-   "lastmod": "2026-12-08"
+   "hash": "e4d8b508f0375d4c0cec930d",
+   "h2": "35db8ad2844b5435ad749d6e",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/london-marathon-42-2-km/": {
    "hash": "cf110af9d7460f4490d7778b",
@@ -13295,9 +13301,9 @@
    "lastmod": "2026-12-10"
   },
   "es/carreras/mes/2026-11/": {
-   "hash": "ccbc6e4e91c5da9c34b44b8c",
-   "h2": "065bb133d37bddd66ad24680",
-   "lastmod": "2026-12-11"
+   "hash": "52f4171995347ee2d91406af",
+   "h2": "7f195f717a9d7aa2453dcb30",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/mes/2026-12/": {
    "hash": "bab872032b4aa34acececa38",
@@ -13325,14 +13331,14 @@
    "lastmod": "2026-12-11"
   },
   "es/carreras/mes/2027-05/": {
-   "hash": "71fb98e75967880e49369136",
-   "h2": "8834f2d47f856df7d042cbca",
-   "lastmod": "2026-12-11"
+   "hash": "fc2c03fc7dc5cea5897e7ff0",
+   "h2": "5b512f755e563327ad756253",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/mes/2027-06/": {
-   "hash": "64fd172dfcdb1df8a4717994",
-   "h2": "32bdbf8ddf2e53eb2116f9f7",
-   "lastmod": "2026-12-11"
+   "hash": "8e30789a88be2b65fd185eeb",
+   "h2": "1ae62baebbf54538eabcc007",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/mes/2027-07/": {
    "hash": "4881c06cc267cc4d2018d394",
@@ -13415,9 +13421,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "b995ef6e04236474a242d4fc",
-   "h2": "5163caf355340d8294e300e3",
-   "lastmod": "2026-12-08"
+   "hash": "3a24c49a86ca73d845548cb1",
+   "h2": "95303e10ec31e97a3497f402",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/minimaraton-1500-m-2k/": {
    "hash": "5f6f3892995d8514c05d5bcc",
@@ -13595,8 +13601,8 @@
    "lastmod": "2026-12-12"
   },
   "es/carreras/pagina/3/": {
-   "hash": "1084a07cadcffa5343650c7a",
-   "h2": "1084a07cadcffa5343650c7a",
+   "hash": "d91aab0b7d557bd31761192d",
+   "h2": "d91aab0b7d557bd31761192d",
    "lastmod": "2026-12-12"
   },
   "es/carreras/pais/alemania/": {
@@ -13610,9 +13616,9 @@
    "lastmod": "2026-12-03"
   },
   "es/carreras/pais/austria/": {
-   "hash": "89424c5cbb0bd15dc49c9297",
-   "h2": "74f579bccd0f979859c669bd",
-   "lastmod": "2026-12-07"
+   "hash": "b2bcb7ce84caa9714165b1f0",
+   "h2": "2dfb4586a760f783cd79f409",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/pais/belgica/": {
    "hash": "8bd044feeea57e8ed9a50cd9",
@@ -13725,9 +13731,9 @@
    "lastmod": "2026-12-03"
   },
   "es/carreras/pais/noruega/": {
-   "hash": "74e4bc6029fef6ed46c24cee",
-   "h2": "024f497643a4c8bda8c7aa20",
-   "lastmod": "2026-12-11"
+   "hash": "fb0e5497e8cff0e3ca004039",
+   "h2": "6f7298ed33f753147a534ebd",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/pais/nueva-zelanda/": {
    "hash": "221af05da00be1029b7419c9",
@@ -13755,9 +13761,9 @@
    "lastmod": "2026-12-10"
   },
   "es/carreras/pais/sudafrica/": {
-   "hash": "7ba2ac2afcb2ae1e3b5eef1e",
-   "h2": "56482dd7b3fa0efeb0695eaa",
-   "lastmod": "2026-12-06"
+   "hash": "b2c46e176249a85070158796",
+   "h2": "f40cf1142061a78149333506",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/pais/suecia/": {
    "hash": "1dcf5df01573db06a179f0e6",
@@ -13835,9 +13841,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "48f0b3555bba69e6a2879fc7",
-   "h2": "e7e44473c363ae1bdc7f68be",
-   "lastmod": "2026-12-06"
+   "hash": "117536574988fc40cc03ace9",
+   "h2": "bb84cb4cef321fbc2f6321df",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/romaostia-half-marathon-21k/": {
    "hash": "770dee4030f644357d1e948f",
@@ -13850,9 +13856,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "820126f1b0537cc541421f26",
-   "h2": "08ec492bd7a18f0134db8bb5",
-   "lastmod": "2026-12-10"
+   "hash": "c9ca704aea40c0a41bdb48ec",
+   "h2": "ace3a123a5e75682aaee6abc",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "b14666455ccdd9b12df75355",
@@ -14310,9 +14316,9 @@
    "lastmod": "2026-12-08"
   },
   "es/carreras/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "9d403006f40f03f3d379552c",
-   "h2": "54b5c7a418c3fc5e3ac84e32",
-   "lastmod": "2026-12-08"
+   "hash": "aa68ff2018e17bf1b4e40e9a",
+   "h2": "7c5aad424436b0cf24c3a7eb",
+   "lastmod": "2026-12-12"
   },
   "es/carreras/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "511a3540a56d51b2c8f31184",
@@ -14475,8 +14481,8 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/": {
-   "hash": "ca50188012265f8fa2572c7e",
-   "h2": "1ef4eadb40e42366cc1df6e4",
+   "hash": "cd5af06e0e622b14bce6f425",
+   "h2": "dc6049e52b0a54de53851e80",
    "lastmod": "2026-12-12"
   },
   "fi/kisat/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -15380,9 +15386,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "d9412f7ce1c944ca68ebcfee",
-   "h2": "f52ab3a48f3d0d60d6296f28",
-   "lastmod": "2026-12-08"
+   "hash": "7e3c4a6fe1d700f016d07910",
+   "h2": "7e517fa8cc7683f3498e83ef",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "9b356c2582611d900b630a3c",
@@ -15495,9 +15501,9 @@
    "lastmod": "2026-12-03"
   },
   "fi/kisat/kaupunki/cape-town/": {
-   "hash": "8084d4c71b8b5ae9776caf9f",
-   "h2": "35494ebfe4985adbfc1bb892",
-   "lastmod": "2026-12-06"
+   "hash": "575c6ef5dc20e02ed65c1215",
+   "h2": "2a1df05a45c83af57d826853",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/kaupunki/castellon-de-la-plana/": {
    "hash": "02bf37586631aad30d85dd0d",
@@ -15810,9 +15816,9 @@
    "lastmod": "2026-12-10"
   },
   "fi/kisat/kuukausi/2026-11/": {
-   "hash": "630218cd7e85d217d9e07e6d",
-   "h2": "57de7ab65e8942d166b919c9",
-   "lastmod": "2026-12-11"
+   "hash": "e8ac0c693cd6558450f03444",
+   "h2": "71bc37797d21596bfc5d8d60",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/kuukausi/2026-12/": {
    "hash": "9188a60b9ab62cb39b1f0527",
@@ -15840,14 +15846,14 @@
    "lastmod": "2026-12-11"
   },
   "fi/kisat/kuukausi/2027-05/": {
-   "hash": "c1708e33aed34953dd012c0d",
-   "h2": "3f9c76c56d66832a757e648a",
-   "lastmod": "2026-12-11"
+   "hash": "c9b9c31fff5a661889751610",
+   "h2": "bcdbb0fffd430c57e6658505",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/kuukausi/2027-06/": {
-   "hash": "9218e6845dcac729c952c2ce",
-   "h2": "306623503392a0cfc7ca3b12",
-   "lastmod": "2026-12-11"
+   "hash": "1e5ac77e25d3ab39d6a3b152",
+   "h2": "22b4cec38e4c31f614c91523",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/kuukausi/2027-07/": {
    "hash": "401bec6db78793bc65388b8e",
@@ -15965,9 +15971,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "c42f36b90a42e869bc80e6e7",
-   "h2": "f88fca2c9fbd074a997e810b",
-   "lastmod": "2026-12-08"
+   "hash": "c6ad29c74e3ad54101e65408",
+   "h2": "65f75842162f68dc2810c360",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/london-marathon-42-2-km/": {
    "hash": "2265f32de88c3d204bb03bff",
@@ -16020,9 +16026,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/maa/etela-afrikka/": {
-   "hash": "b9de26eed24adef157ab6aaf",
-   "h2": "dcadcfe4d008512d83ba308e",
-   "lastmod": "2026-12-06"
+   "hash": "91188852f9a33c23a41fe7d3",
+   "h2": "e6f531b3d468d2a7b6d6d330",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/maa/etela-korea/": {
    "hash": "4c5f46c24144d0588f740733",
@@ -16065,9 +16071,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/maa/itavalta/": {
-   "hash": "44a7e65d1c8587a5f2bc9f6f",
-   "h2": "e9f33153c8c7aae1c1a130dd",
-   "lastmod": "2026-12-07"
+   "hash": "38a61a71d026c388a8869052",
+   "h2": "dac16161a2d27d2af3de60ee",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/maa/japani/": {
    "hash": "502794491abb16b9e4662fc3",
@@ -16105,9 +16111,9 @@
    "lastmod": "2026-12-03"
   },
   "fi/kisat/maa/norja/": {
-   "hash": "abb72c6bf2e57bf4f9e64f3b",
-   "h2": "c1c53fe5dd8cbfa76332651b",
-   "lastmod": "2026-12-11"
+   "hash": "f312b8291c826cd25f775fff",
+   "h2": "403a677e8415dda75cbaa829",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/maa/portugali/": {
    "hash": "2cbad6597df0ffe38204cd30",
@@ -16295,9 +16301,9 @@
    "lastmod": "2026-12-12"
   },
   "fi/kisat/matka/polkujuoksu/": {
-   "hash": "96011c727f65316a7b4d79ce",
-   "h2": "d7132642ba785bf074ead94e",
-   "lastmod": "2026-12-11"
+   "hash": "9a4898ccb7ef5d893675ddd0",
+   "h2": "b52743fea890a78ae6bf1f14",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/matka/puolimaraton/": {
    "hash": "508606fdd90fbb4ebe9ce505",
@@ -16305,9 +16311,9 @@
    "lastmod": "2026-12-11"
   },
   "fi/kisat/matka/ultra/": {
-   "hash": "24b0d1efd79a0d4c325059d2",
-   "h2": "50e386be4d5286b3ca51d466",
-   "lastmod": "2026-12-10"
+   "hash": "67cc7096b46aff845c6f0dc4",
+   "h2": "a259976ae6ebd60f0f2f9064",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/maxi-race-tour-du-lac-en-solo-1-jour-100k/": {
    "hash": "d52fe940717fada350704af6",
@@ -16420,9 +16426,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "0af80fd1bd2a943d0bfdd5d3",
-   "h2": "17de3d0b01518bcd8bf20f16",
-   "lastmod": "2026-12-08"
+   "hash": "50e9819c73c4dadf950fe4cc",
+   "h2": "0c78d1e966809412c757eb05",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/minimaraton-1500-m-2k/": {
    "hash": "5ea5fdd12db8f2eee35208a3",
@@ -16655,9 +16661,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "af9c2b1eafce7e934b4c5c34",
-   "h2": "5777d4455000be4b5574e8c1",
-   "lastmod": "2026-12-06"
+   "hash": "323418e4c83196bd1a055f5b",
+   "h2": "2952c77b0486c414a114b804",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/romaostia-half-marathon-21k/": {
    "hash": "78db23c7f3dc584c718c004a",
@@ -16670,9 +16676,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "6210528856777cd3bfc6831b",
-   "h2": "cd950d091c609bcd2d14f1f8",
-   "lastmod": "2026-12-10"
+   "hash": "d0ccc2cedf1d14519dfe4b4f",
+   "h2": "de466fd54229446e09d3c848",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "5d01392af955de38ec730417",
@@ -16780,8 +16786,8 @@
    "lastmod": "2026-12-12"
   },
   "fi/kisat/sivu/3/": {
-   "hash": "f2da2616219113e83c9f50b7",
-   "h2": "f2da2616219113e83c9f50b7",
+   "hash": "1c60dcb6be6f126fb6a811ed",
+   "h2": "1c60dcb6be6f126fb6a811ed",
    "lastmod": "2026-12-12"
   },
   "fi/kisat/six-foot-track-marathon-45k/": {
@@ -17140,9 +17146,9 @@
    "lastmod": "2026-12-08"
   },
   "fi/kisat/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "7554cb1746ebc3f51c1ea338",
-   "h2": "3a85878ac1fbc897070e43e3",
-   "lastmod": "2026-12-08"
+   "hash": "5170d6c15e2f2a7c37a164d4",
+   "h2": "93b6fe956fc07813ae50d123",
+   "lastmod": "2026-12-12"
   },
   "fi/kisat/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "49c3182389e929277f4f3c2a",
@@ -17305,8 +17311,8 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/": {
-   "hash": "00f65e939896204486284e05",
-   "h2": "bf02dc2adb9c5b26bd676af7",
+   "hash": "ce9c9b7dabb71a16a886853a",
+   "h2": "21d4e3f95231b55b5d5dca60",
    "lastmod": "2026-12-12"
   },
   "fr/courses/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -17800,14 +17806,14 @@
    "lastmod": "2026-12-11"
   },
   "fr/courses/distance/trail/": {
-   "hash": "0a0055c17847d82f7717276f",
-   "h2": "433660f132e444ed8748e874",
-   "lastmod": "2026-12-11"
+   "hash": "91eccd618410be72c7711986",
+   "h2": "6a0edc878a849bbeb9911704",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/distance/ultra/": {
-   "hash": "b5e5e883b89be2c031f1020c",
-   "h2": "52df229feea51e55560b2491",
-   "lastmod": "2026-12-10"
+   "hash": "ee1d95f971abf64a8b9c66eb",
+   "h2": "84ab783ce7c8dcba7ac0e773",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "71c41becaf2a982756dbb95c",
@@ -18240,9 +18246,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "1c5694c1eaf887cd1b26006a",
-   "h2": "a97adc7ef3e765bb3c936a04",
-   "lastmod": "2026-12-08"
+   "hash": "52478a9b24aab929dc281ce3",
+   "h2": "7208139250c237b48be1c2b1",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "6d0d0c7b6cc25cbb2edb46ed",
@@ -18480,9 +18486,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "5ecfb999b5c9992dc52b4c34",
-   "h2": "94d7aadf9eadc65e809f08c6",
-   "lastmod": "2026-12-08"
+   "hash": "58b9c99e33d2c11f521a6bfa",
+   "h2": "e1976111a6c3a0f6aa58cb6d",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/london-marathon-42-2-km/": {
    "hash": "b1a5fab3ee70b54c0ec9071c",
@@ -18730,9 +18736,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "1592dd637f8ad2e84d630b8d",
-   "h2": "886724ff0ab32329c9d63859",
-   "lastmod": "2026-12-08"
+   "hash": "b29bb71b599ce3ec1963515c",
+   "h2": "f7e973430b942e48700884ed",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/minimaraton-1500-m-2k/": {
    "hash": "4110f5052125839d3d716634",
@@ -18755,9 +18761,9 @@
    "lastmod": "2026-12-10"
   },
   "fr/courses/mois/2026-11/": {
-   "hash": "c2be5ca827bb0546d33ca303",
-   "h2": "fd88b6fd79232393ccb29be9",
-   "lastmod": "2026-12-11"
+   "hash": "0f46d91e1852defc2e380ee5",
+   "h2": "d0c813aa7fa7dae47eb2afc1",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/mois/2026-12/": {
    "hash": "54d1766b5943fe06b80e1a59",
@@ -18785,14 +18791,14 @@
    "lastmod": "2026-12-11"
   },
   "fr/courses/mois/2027-05/": {
-   "hash": "d2f364ef5a9c8f472ad4c322",
-   "h2": "adb9f8211ceb2e3295a4fba0",
-   "lastmod": "2026-12-11"
+   "hash": "3719d997f1379fb66badfaee",
+   "h2": "99898690518058afaf8d2dc4",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/mois/2027-06/": {
-   "hash": "19f3f81c71db07f7c0e6457c",
-   "h2": "bc9e6c8dd3551a61ccfcc250",
-   "lastmod": "2026-12-11"
+   "hash": "b4a03eb20afe0f8919a16f05",
+   "h2": "912587a9f7c5b77d9a5e0d0c",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/mois/2027-07/": {
    "hash": "24c00dd599165abf05c4d0e0",
@@ -18980,14 +18986,14 @@
    "lastmod": "2026-12-12"
   },
   "fr/courses/page/3/": {
-   "hash": "5b421caf099a4f3899b51d11",
-   "h2": "5b421caf099a4f3899b51d11",
+   "hash": "d52a50a225f8ee4974fa8705",
+   "h2": "d52a50a225f8ee4974fa8705",
    "lastmod": "2026-12-12"
   },
   "fr/courses/pays/afrique-du-sud/": {
-   "hash": "0cf40787b33cf12630398a77",
-   "h2": "cb5e1bd9231fd6a043a37534",
-   "lastmod": "2026-12-06"
+   "hash": "7aef232d33fc1c2c0c2cd211",
+   "h2": "65c7263eeddddd97a18ebdef",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/pays/allemagne/": {
    "hash": "258b4299c4ea2f1363b718e5",
@@ -19000,9 +19006,9 @@
    "lastmod": "2026-12-03"
   },
   "fr/courses/pays/autriche/": {
-   "hash": "ea503e2dbcc002940b99d443",
-   "h2": "e6773265fdbda399e83ba7cf",
-   "lastmod": "2026-12-07"
+   "hash": "fdc75fa1b9ecae6e48a2e9f6",
+   "h2": "87702d20e17b1c42e1b89726",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/pays/belgique/": {
    "hash": "0d67a44e5c7a3dc313815567",
@@ -19115,9 +19121,9 @@
    "lastmod": "2026-12-03"
   },
   "fr/courses/pays/norvege/": {
-   "hash": "bca6586bfccf98c75f4af66d",
-   "h2": "9043ff2bf9668a2487ba1a8f",
-   "lastmod": "2026-12-11"
+   "hash": "1ec1190e6827ad28a15482c5",
+   "h2": "bfdf7cdc04fc386aa5b6a532",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/pays/nouvelle-zelande/": {
    "hash": "fec22379e54f07a247efdd80",
@@ -19220,9 +19226,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "f328c0833cfdf068a5fc7766",
-   "h2": "95c9c7cf35921133de352c80",
-   "lastmod": "2026-12-06"
+   "hash": "2900f608428d6767870e1b93",
+   "h2": "6b6f5f8f4031d7eb149649af",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/romaostia-half-marathon-21k/": {
    "hash": "19a6696ccde6f45e9e02431b",
@@ -19235,9 +19241,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "5293eb1577b2b3fcda5cd06e",
-   "h2": "14cc6264deb53217f0a4f2c7",
-   "lastmod": "2026-12-10"
+   "hash": "da40ee9c94470526f5da6af1",
+   "h2": "d2aecc5876b27b97493de252",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "d464e29bba1a8a910e20aa95",
@@ -19695,9 +19701,9 @@
    "lastmod": "2026-12-08"
   },
   "fr/courses/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "eb89e64f20c8229ee25b1aaa",
-   "h2": "a940008715536397e004931c",
-   "lastmod": "2026-12-08"
+   "hash": "f9af6c3bd3363bd84bd9b7d7",
+   "h2": "d655ae3c45d1241af9455ddf",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "6f951de5ca4a7043c06e7376",
@@ -19785,9 +19791,9 @@
    "lastmod": "2026-12-03"
   },
   "fr/courses/ville/cape-town/": {
-   "hash": "a7b64b48477168c47cca4038",
-   "h2": "024eae9ed3b5ce25a1f3b804",
-   "lastmod": "2026-12-06"
+   "hash": "e87b26c4235086ceda563a2d",
+   "h2": "5fcb920d1d27757a0a5829be",
+   "lastmod": "2026-12-12"
   },
   "fr/courses/ville/castellon-de-la-plana/": {
    "hash": "bb18ddcf876e201c1ed75178",
@@ -20165,8 +20171,8 @@
    "lastmod": "2026-11-24"
   },
   "lopp/": {
-   "hash": "1517066c17f7a8524d6246f7",
-   "h2": "d89c79bcda79115604912821",
+   "hash": "77a3efc9d8c70437607559ec",
+   "h2": "676d194c2fd4cf7b594c9ffe",
    "lastmod": "2026-12-12"
   },
   "lopp/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -20660,14 +20666,14 @@
    "lastmod": "2026-12-12"
   },
   "lopp/distans/trail/": {
-   "hash": "fc5de6af76dc839871c7c1f3",
-   "h2": "138b77a3ca18fae2d064547f",
-   "lastmod": "2026-12-11"
+   "hash": "0e6f81e8e2a2e162026fd847",
+   "h2": "4aa228c76e803229fbb4628e",
+   "lastmod": "2026-12-12"
   },
   "lopp/distans/ultra/": {
-   "hash": "b477d649ea4730cf1c0d2eda",
-   "h2": "2b115924a75dd17b8ce13701",
-   "lastmod": "2026-12-10"
+   "hash": "a58b2a311e6ab8e85359a015",
+   "h2": "3bf0bbbf18cf5cad0fd67bdd",
+   "lastmod": "2026-12-12"
   },
   "lopp/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "fe632fa239f11ea0c19405a8",
@@ -21100,9 +21106,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "3d078c598fcab92df0a35881",
-   "h2": "54d9d1318a2019aba1b494cf",
-   "lastmod": "2026-12-08"
+   "hash": "4de28208ec3782c16b978f75",
+   "h2": "7395f9296fcc30337fa7f763",
+   "lastmod": "2026-12-12"
   },
   "lopp/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "447dedc01c9576d15360946c",
@@ -21380,9 +21386,9 @@
    "lastmod": "2026-12-07"
   },
   "lopp/land/norge/": {
-   "hash": "b0e61efc1089d2f8359e8b39",
-   "h2": "32e9f2fa613fb7f8b2cc4c7c",
-   "lastmod": "2026-12-11"
+   "hash": "4f058285fda23744b02bff68",
+   "h2": "df3e7dda205b473740b61352",
+   "lastmod": "2026-12-12"
   },
   "lopp/land/nya-zeeland/": {
    "hash": "786ed0a0de2c3b52face7df2",
@@ -21390,9 +21396,9 @@
    "lastmod": "2026-12-06"
   },
   "lopp/land/osterrike/": {
-   "hash": "d471a05496d4b64c265764d1",
-   "h2": "34212edca8d4770480d188cc",
-   "lastmod": "2026-12-07"
+   "hash": "a37cd95cd6a8c412120cedeb",
+   "h2": "1516b81a9cec0564382c415d",
+   "lastmod": "2026-12-12"
   },
   "lopp/land/polen/": {
    "hash": "e54c66c351b704ca01c2f4b6",
@@ -21425,9 +21431,9 @@
    "lastmod": "2026-12-11"
   },
   "lopp/land/sydafrika/": {
-   "hash": "e355bf06650245c5af02a465",
-   "h2": "37dd2508c5e8dfa5eee38909",
-   "lastmod": "2026-12-06"
+   "hash": "6b142be6ff285ea887e607a1",
+   "h2": "27ddce66906beb6fd34f5fc1",
+   "lastmod": "2026-12-12"
   },
   "lopp/land/sydkorea/": {
    "hash": "940a0a6863fec0d00448290a",
@@ -21515,9 +21521,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "a8d8d1bd1b72210e55d90948",
-   "h2": "74148b4fc84c6cb2fd2c4208",
-   "lastmod": "2026-12-08"
+   "hash": "c34930de6bc22f7ca8495436",
+   "h2": "bf7260dd73a129123ae6a630",
+   "lastmod": "2026-12-12"
   },
   "lopp/london-marathon-42-2-km/": {
    "hash": "7329cd4dd899965d6336a567",
@@ -21555,9 +21561,9 @@
    "lastmod": "2026-12-10"
   },
   "lopp/manad/2026-11/": {
-   "hash": "7c21142b97cc4431062c8e40",
-   "h2": "c58dc36e3261bbaf33dc09f0",
-   "lastmod": "2026-12-11"
+   "hash": "bfb4a111518502e224e86575",
+   "h2": "5ed1c02e959a7557db0336ff",
+   "lastmod": "2026-12-12"
   },
   "lopp/manad/2026-12/": {
    "hash": "9b5a2b622baa116010945e1a",
@@ -21585,14 +21591,14 @@
    "lastmod": "2026-12-11"
   },
   "lopp/manad/2027-05/": {
-   "hash": "36dcfa503cd90a75a4231a24",
-   "h2": "d21723c133d4602090e32df8",
-   "lastmod": "2026-12-11"
+   "hash": "6ee969475d473d54ef52a14d",
+   "h2": "57d3c922747b60fb662309cf",
+   "lastmod": "2026-12-12"
   },
   "lopp/manad/2027-06/": {
-   "hash": "a2f98c4915ad8628fc73b573",
-   "h2": "10c05cbcfc6db04dccbe6fcb",
-   "lastmod": "2026-12-11"
+   "hash": "2772fca0a9061fe6ffb7fdb7",
+   "h2": "970a479ab1136e69728f3a6e",
+   "lastmod": "2026-12-12"
   },
   "lopp/manad/2027-07/": {
    "hash": "d2f7a879d92fa8bd56d2fda5",
@@ -21835,9 +21841,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "633b3ea18a10ae47a4cc9e06",
-   "h2": "5d19058341f848292512db0d",
-   "lastmod": "2026-12-08"
+   "hash": "4b362ef382374c593915a1ce",
+   "h2": "be20247497d1c8be396ff8cb",
+   "lastmod": "2026-12-12"
   },
   "lopp/minimaraton-1500-m-2k/": {
    "hash": "3d6e78564f766e7f141d270e",
@@ -22070,9 +22076,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "06966ae517d0b54a7d1dacbf",
-   "h2": "4770b9bcf95628326fa6ea97",
-   "lastmod": "2026-12-06"
+   "hash": "e4a7ce8792add4b5474a540a",
+   "h2": "228edf16e74f2a07632959f5",
+   "lastmod": "2026-12-12"
   },
   "lopp/romaostia-half-marathon-21k/": {
    "hash": "b3a9d19bf5fc6e227b7aff40",
@@ -22085,9 +22091,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "8c6499cd40a9c4896f6213ab",
-   "h2": "de65246a89319995c46a1d52",
-   "lastmod": "2026-12-10"
+   "hash": "4d7a7fc72a9a853c09dcee9b",
+   "h2": "ccd6e08570636c33d8664434",
+   "lastmod": "2026-12-12"
   },
   "lopp/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "9ee6b1456b129540628b3064",
@@ -22190,8 +22196,8 @@
    "lastmod": "2026-12-12"
   },
   "lopp/sida/3/": {
-   "hash": "c8e505d60a726e8d110f323f",
-   "h2": "c8e505d60a726e8d110f323f",
+   "hash": "a01a89388224d2fb9af91a56",
+   "h2": "a01a89388224d2fb9af91a56",
    "lastmod": "2026-12-12"
   },
   "lopp/sinister-7-ultra-100-miler-161k/": {
@@ -22285,9 +22291,9 @@
    "lastmod": "2026-12-03"
   },
   "lopp/stad/cape-town/": {
-   "hash": "872ae68b007f501a4f130372",
-   "h2": "eeffafdb726bff17fec27d60",
-   "lastmod": "2026-12-06"
+   "hash": "baa2be3375f628e2143cce22",
+   "h2": "4c1788dd2a8491bf370177e5",
+   "lastmod": "2026-12-12"
   },
   "lopp/stad/castellon-de-la-plana/": {
    "hash": "8d19ce689f64340c1ec245db",
@@ -22830,9 +22836,9 @@
    "lastmod": "2026-12-08"
   },
   "lopp/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "2d6f10b4ac3cf07bcc27334a",
-   "h2": "29f58f8e3fb8985638288e17",
-   "lastmod": "2026-12-08"
+   "hash": "eacd1835cb0b6aab1bb57f9f",
+   "h2": "97d9d812fc8d39e6af7d9b49",
+   "lastmod": "2026-12-12"
   },
   "lopp/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "445a990c0a48653f0a9ac82e",
@@ -22995,8 +23001,8 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/": {
-   "hash": "94610a78c91875467b47c73b",
-   "h2": "ef6c1d5e06b59fe0fa164db5",
+   "hash": "bd7aa96c81d0344d8bfbd3d5",
+   "h2": "1781205b57450991540c3fa8",
    "lastmod": "2026-12-12"
   },
   "nb/lop/101a-corrida-internacional-de-sao-silvestre-15k/": {
@@ -23385,9 +23391,9 @@
    "lastmod": "2026-12-03"
   },
   "nb/lop/by/cape-town/": {
-   "hash": "f3065a448539495a534cae89",
-   "h2": "d048a52b5a4e89d12505ceeb",
-   "lastmod": "2026-12-06"
+   "hash": "fd586c1f32dcbe44e9a98e14",
+   "h2": "6946446882c66bbcf6d1d518",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/by/castellon-de-la-plana/": {
    "hash": "47b3c28a95b707d75dbb14fe",
@@ -23765,14 +23771,14 @@
    "lastmod": "2026-12-12"
   },
   "nb/lop/distanse/terrenglop/": {
-   "hash": "e46f7310315903ad63b29acc",
-   "h2": "2c7464477fa16fe53d0e714f",
-   "lastmod": "2026-12-11"
+   "hash": "92ec88ebfe2217c117717772",
+   "h2": "b0c0b8740586f89c1ce6d43c",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/distanse/ultra/": {
-   "hash": "c56da30f9373d4377f794899",
-   "h2": "6045d076275b1414f9b89120",
-   "lastmod": "2026-12-10"
+   "hash": "4c965cc155e6d6273ea47b8c",
+   "h2": "7670ad3e5757a37c463298ad",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/dnb-oslo-maraton-halvmaraton-21k/": {
    "hash": "240cc90d2f9b3f0dcadc9288",
@@ -24205,9 +24211,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/innsbruck-alpine-trailrun-festival-k85-heart-of-the-alps-ultra-86k/": {
-   "hash": "cf854cfa262a7ac03eb9b767",
-   "h2": "b983fc78f245929e58cf0d98",
-   "lastmod": "2026-12-08"
+   "hash": "d1c440b9bf4ff6457f29693d",
+   "h2": "72e09a74d571bc9fcfa29f7f",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/int-raiffeisen-silvesterlauf-peuerbach-generali-volkslauf-6-8-km/": {
    "hash": "f419cda8169c89125f9368ef",
@@ -24490,14 +24496,14 @@
    "lastmod": "2026-12-06"
   },
   "nb/lop/land/norge/": {
-   "hash": "870a022372e45982f3946797",
-   "h2": "69657d99b71729610918c9c4",
-   "lastmod": "2026-12-11"
+   "hash": "7844dcda3e68194c84e79c6c",
+   "h2": "71b8feb582ff5a3bcc01dd52",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/land/osterrike/": {
-   "hash": "59d0d9b83f2c8f1da405b7fb",
-   "h2": "dccdfb994b1291a74b941ced",
-   "lastmod": "2026-12-07"
+   "hash": "c6f5b40a60d460546cc3ce54",
+   "h2": "a46d946043c2310b70628b88",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/land/polen/": {
    "hash": "ce1ed11e5d2346a9c7f0bd55",
@@ -24510,9 +24516,9 @@
    "lastmod": "2026-12-07"
   },
   "nb/lop/land/sor-afrika/": {
-   "hash": "d94cb128884ecb639ef4b492",
-   "h2": "cfbcc9e24eaf9f251f646c93",
-   "lastmod": "2026-12-06"
+   "hash": "e434c5115ec27c56291cf2a7",
+   "h2": "206bbde34c21da8858170f5c",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/land/sor-korea/": {
    "hash": "087c33ddce1b8eafab23b900",
@@ -24620,9 +24626,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/lofoten-ultra-trail-50-miles-87k/": {
-   "hash": "e0b50aa766918bdc50169856",
-   "h2": "cb64a4bb71f928ad3a201257",
-   "lastmod": "2026-12-08"
+   "hash": "7bf02c1d2099804b59ca0199",
+   "h2": "29d87d0c8582cc6db7a77d17",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/london-marathon-42-2-km/": {
    "hash": "2250554b61db332b9f9fb501",
@@ -24665,9 +24671,9 @@
    "lastmod": "2026-12-10"
   },
   "nb/lop/maned/2026-11/": {
-   "hash": "ad1bab6a38fcb2648d4ced7e",
-   "h2": "ed5598063286259b98b9f08f",
-   "lastmod": "2026-12-11"
+   "hash": "450374f277d0f60e561b63d7",
+   "h2": "b43bd2908a8c36f22be9ecea",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/maned/2026-12/": {
    "hash": "fcf62da358244cd7d6ba1a9c",
@@ -24695,14 +24701,14 @@
    "lastmod": "2026-12-11"
   },
   "nb/lop/maned/2027-05/": {
-   "hash": "db14d7c6c2c83d74ee4a77ac",
-   "h2": "10d16593a539c8ea15308037",
-   "lastmod": "2026-12-11"
+   "hash": "7d7130cc77d92a75ed928392",
+   "h2": "c3ee9e2521d2906bd46aa23f",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/maned/2027-06/": {
-   "hash": "23ccefac8eecae3fbbab762d",
-   "h2": "23e3e4ae5d4eacec5a7c36bf",
-   "lastmod": "2026-12-11"
+   "hash": "0815de576cea25f2ff6a6ad9",
+   "h2": "c4a894067313932f7f33361c",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/maned/2027-07/": {
    "hash": "d2bb8bf6c27fecea1489c941",
@@ -24940,9 +24946,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/minerva-energia-ultra-trail-lago-d-orta-utlo-58-km/": {
-   "hash": "78e855ee70948e8a6988beef",
-   "h2": "e3e7127a71523fe81f025baa",
-   "lastmod": "2026-12-08"
+   "hash": "88dd671a4c094d2e8c048e04",
+   "h2": "f3a80240d6031fa617aedc6c",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/minimaraton-1500-m-2k/": {
    "hash": "f0c7b5a8a6757247c3d7c045",
@@ -25175,9 +25181,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/rmb-ultra-trail-cape-town-ut100-ultra-trail-100km/": {
-   "hash": "a4b776eb288d2957058a8b35",
-   "h2": "8d91eff8e5e9f5577c6021b5",
-   "lastmod": "2026-12-06"
+   "hash": "ceaa8f9faef7061359e4b446",
+   "h2": "6e34949323c2578dd3d30629",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/romaostia-half-marathon-21k/": {
    "hash": "f9d6361f5b32f1129f5faa84",
@@ -25190,9 +25196,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/rontgenlauf-schein-ultra-marathon-63-3-km/": {
-   "hash": "00b1496a82a55e1d84e07ee8",
-   "h2": "572056507971d4e7abd8053f",
-   "lastmod": "2026-12-10"
+   "hash": "f74068f50528076b88e583b2",
+   "h2": "6960b5bead90f792c6ab1298",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/route-du-vin-semi-marathon-21-098-km/": {
    "hash": "d68938794f31861235d78512",
@@ -25295,8 +25301,8 @@
    "lastmod": "2026-12-12"
   },
   "nb/lop/side/3/": {
-   "hash": "e5d2f1d643472769fecc5217",
-   "h2": "e5d2f1d643472769fecc5217",
+   "hash": "dd623fc7be4e8ff2d2dc2aaf",
+   "h2": "dd623fc7be4e8ff2d2dc2aaf",
    "lastmod": "2026-12-12"
   },
   "nb/lop/sinister-7-ultra-100-miler-161k/": {
@@ -25660,9 +25666,9 @@
    "lastmod": "2026-12-08"
   },
   "nb/lop/val-d-aran-by-utmb-torn-dera-val-d-aran-vda-163-km/": {
-   "hash": "160bf45154b98172d9242d5a",
-   "h2": "186004f603d6fc4da2a73db8",
-   "lastmod": "2026-12-08"
+   "hash": "caa95163a81bf03e592c2560",
+   "h2": "ef2151221a1f71556022443a",
+   "lastmod": "2026-12-12"
   },
   "nb/lop/val-foncine-trail-tour-du-val-foncine-26k/": {
    "hash": "7829434cd338dd931b5a0841",

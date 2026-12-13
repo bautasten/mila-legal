@@ -212,6 +212,7 @@ footer { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 1.5rem; color: 
 .kv-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .125rem 1rem; padding: .5rem 0; border-top: 1px solid var(--line); }
 .kv-row:first-child { border-top: 0; }
 .kv dt { color: var(--ink2); flex: 1 1 9rem; min-width: min(9rem, 100%); }
+.kv-row.kv-part dt { padding-left: 1rem; }
 .kv dd { margin: 0 0 0 auto; font-weight: 600; flex: 0 1 auto; max-width: 100%; font-variant-numeric: tabular-nums; }
 
 /* bars: one hue, thin, a hairline base */

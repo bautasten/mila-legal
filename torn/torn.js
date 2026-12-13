@@ -210,8 +210,7 @@
   }
   function newWeek() {
     var envs = (data.money && data.money.dash && data.money.dash.envs) || {}, n = 0, b = 0, ok = false;
-    // b41-kod-dash: Kod (offer codes, from 5 accounts its own tab) counts with them; a small Kod is still inside App Store
-    ["as", "kod", "tf"].forEach(function (e) { ((envs[e] && envs[e].growth && envs[e].growth.daily) || []).forEach(function (x) { ok = true; var v = sum(x.new); if (x.d >= plusDays(data.today, -7) && x.d <= plusDays(data.today, -1)) n += v; else if (x.d >= plusDays(data.today, -14) && x.d <= plusDays(data.today, -8)) b += v; }); });
+    ["as", "tf"].forEach(function (e) { ((envs[e] && envs[e].growth && envs[e].growth.daily) || []).forEach(function (x) { ok = true; var v = sum(x.new); if (x.d >= plusDays(data.today, -7) && x.d <= plusDays(data.today, -1)) n += v; else if (x.d >= plusDays(data.today, -14) && x.d <= plusDays(data.today, -8)) b += v; }); });
     return ok ? { now: n, before: b } : null;
   }
   function todoMail(m) { return m.category !== "skrap" && (m.state === "ny" || m.state === "last"); }
@@ -225,7 +224,7 @@
     var ai = aiToday();
     var site = data.ops && data.ops.site && data.ops.site.data, down = site ? (site.checks || []).filter(function (c) { return !c.ok; }).length : 0;
     var ag = data.ops && data.ops.agents && data.ops.agents.data;
-    var envs = (data.money && data.money.dash && data.money.dash.envs) || {}, act7 = sum(((envs.as || {}).growth || {}).active_7d) + sum(((envs.kod || {}).growth || {}).active_7d) + sum(((envs.tf || {}).growth || {}).active_7d);
+    var envs = (data.money && data.money.dash && data.money.dash.envs) || {}, act7 = sum(((envs.as || {}).growth || {}).active_7d) + sum(((envs.tf || {}).growth || {}).active_7d);
     var cv = (data.legal && data.legal.consent_versions) || {};
     var races = num(data.ops && data.ops.races_pending);
     // the next expiry (certificates, profiles, the domain, keys): what "Behöver dig" and the timeline do not already say
@@ -910,26 +909,11 @@
     var a = el("div", "acts"); button(a, "Uppdatera nu", "soft", function () { load(); toast("Hämtar läget…"); }); button(a, "Logga ut", "soft", logout); mo.appendChild(a);
   }
 
-  // b41-kod-dash: Kod's counts (in a code's period, code ran out unpaid; paid after a code: paying now or stopped, both in App Store)
-  function kodKv(c, k) {
-    var o = k.outcome || {}, paid = num(o.paying) + num(o.left), done = paid + num(o.ended);
-    kv(c, [["I kodperiod nu", f0(k.in_code)], ["Koden slut, inget betalt efter", f0(o.ended)], ["Betalar efter koden (i App Store)", f0(o.paying)],
-      ["Gick vidare efter koden, betalar inte nu (i App Store)", f0(o.left)], ["Andel som gick vidare efter koden", done ? Math.round(paid / done * 100) + " %" : "–"]]);
-  }
-
   // ---- Användare (bara sammanräknat: inga namn, inga hälsovärden)
   function drawUsers(b) {
     var d = (data.money && data.money.dash) || {}, envs = d.envs || {}, g = el("div", "grid two"); b.appendChild(g);
-    // b41-kod-dash: Kod (accounts whose latest App Store transaction is still an offer code) has its own card; under 5 accounts only
-    // its counts, and those accounts are still in App Store's numbers
-    var kod = envs.kod;
-    if (kod && kod.small) {
-      var kc = card(g, "Kod", "Erbjudandekoder. Färre än 5 konton: bara antal, och de räknas i App Store.");
-      kodKv(kc, kod);
-    }
-    [["as", "App Store"]].concat(kod && !kod.small ? [["kod", "Kod"]] : [], [["tf", "TestFlight"]]).forEach(function (e) {
-      var gr = (envs[e[0]] && envs[e[0]].growth) || {}, c = card(g, e[1], e[0] === "kod" ? "Erbjudandekoder: konton vars senaste transaktion fortfarande är koden. Inte med i App Store." : null);
-      if (e[0] === "kod") kodKv(c, kod);
+    [["as", "App Store"], ["tf", "TestFlight"]].forEach(function (e) {
+      var gr = (envs[e[0]] && envs[e[0]].growth) || {}, c = card(g, e[1], null);
       tiles(c, [{ v: f0(sum(gr.active_1d)), l: "Aktiva i dag" }, { v: f0(sum(gr.active_7d)), l: "Aktiva 7 d" }, { v: f0(sum(gr.active_30d)), l: "Aktiva 30 d", d: f0(sum(gr.accounts)) + " konton" }]);
       var co = (gr.cohorts || []).slice(-6);
       if (co.length) kv(c, co.map(function (x) { return ["Vecka " + String(x.w).slice(-2) + " (" + f0(x.n) + " nya)", "dag 1: " + (has(x.d1) ? f0(x.d1) : "–") + " · dag 7: " + (has(x.d7) ? f0(x.d7) : "–") + " · dag 30: " + (has(x.d30) ? f0(x.d30) : "–")]; }));
@@ -1034,6 +1018,27 @@
     return d === 0 ? "som veckan före" : (d > 0 ? "↑ " : "↓ ") + Math.abs(d) + " % mot veckan före";
   }
   function isoWeek(d) { var t = new Date(d + "T12:00:00Z"), day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day + 3); var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - y) / 864e5 - 3 + ((y.getUTCDay() + 6) % 7)) / 7); }
+  // deviceRows:start
+  // The rows of "Enheter" (b47-besok-plattform #327, 2026-12-10; review fixes 2026-12-13). Phones are counted as iPhone, Android or another
+  // phone since the split; "mobil" also holds every phone counted before it. While no iPhone or Android row exists (the split not yet
+  // live, or no such visit in the window) there is one plain "Mobil" row, never a total that repeats its only part. Once one exists:
+  // "Mobil totalt" first, the phone kinds under it (part), then computers and tablets; a kind this page does not know comes last.
+  // Pure (no DOM, no page state) so the test can run it.
+  function deviceRows(devices) {
+    var n = function (x) { var v = Number(x); return isFinite(v) ? v : 0; };
+    var phone = { iphone: "iPhone", android: "Android", mobil: "Mobil, annan eller okänd" }, other = { dator: "Dator", surfplatta: "Surfplatta" };
+    var order = ["iphone", "android", "mobil", "dator", "surfplatta"], at = function (k) { var i = order.indexOf(k); return i < 0 ? order.length : i; };
+    var devs = (devices || []).slice().sort(function (a, b) { return at(a.k) - at(b.k) || String(a.k).localeCompare(String(b.k)); });
+    var split = devs.some(function (x) { return (x.k === "iphone" || x.k === "android") && n(x.n) > 0; });
+    var rows = [];
+    if (split) rows.push({ k: "mobil_totalt", label: "Mobil totalt", n: devs.reduce(function (s, x) { return s + (phone[x.k] ? n(x.n) : 0); }, 0), part: false });
+    devs.forEach(function (x) {
+      var isPhone = !!phone[x.k];
+      rows.push({ k: x.k, label: isPhone ? (split ? phone[x.k] : "Mobil") : (other[x.k] || x.k), n: n(x.n), part: split && isPhone });
+    });
+    return rows;
+  }
+  // deviceRows:end
   /** A count and its share of a whole (the whole is the total, never the shown top list). */
   function shareOf(total) { var t = num(total) || 1; return function (x) { return f0(x.n) + " · " + Math.round(num(x.n) / t * 100) + " %"; }; }
   function drawVisits(g, live) {
@@ -1079,8 +1084,13 @@
     var dl = card(g, "Enheter och språk", "Grovt, de senaste 30 dagarna; språket är webbläsarens.");
     if (!(v.devices || []).length) dl.appendChild(el("p", "empty", "Inget räknat än."));
     else {
-      var shv = shareOf(v30);
-      kv(dl, v.devices.map(function (x) { return [{ mobil: "Mobil", dator: "Dator", surfplatta: "Surfplatta" }[x.k] || x.k, shv(x)]; }));
+      var shv = shareOf(v30), rows = deviceRows(v.devices);
+      var dk = kv(dl, rows.map(function (x) { return [x.label, shv(x)]; }));
+      // the phone kinds sit under "Mobil totalt", indented, so the total is not read as one more kind
+      rows.forEach(function (x, i) { if (x.part) dk.children[i].classList.add("kv-part"); });
+      // "mobil" holds other phones and every phone counted before the split: the note says so in words that stay true whenever it shows
+      // (the page does not know the split's day; within its first 30 days iPhone and Android read low)
+      if (rows.some(function (x) { return x.k === "mobil" && x.part; })) dl.appendChild(el("p", "sub", "iPhone och Android räknas var för sig sedan bygge 47. Under Mobil, annan eller okänd står andra mobiler och alla mobilbesök från före det, så under de första 30 dagarna efter delningen visar iPhone och Android för lite."));
       dl.appendChild(el("h3", "minor", "Språk"));
       kv(dl, (v.langs || []).map(function (x) { var n = langName(x.k); return [n.charAt(0).toUpperCase() + n.slice(1), shv(x)]; }));
     }
@@ -1148,23 +1158,17 @@
   function drawMoney(b) {
     var m = data.money || {}, d = m.dash || {}, as = (d.envs && d.envs.as) || {}, tf = (d.envs && d.envs.tf) || {}, est = as.est || {}, mon = as.money || {}, g = el("div", "grid two"); b.appendChild(g);
     var c = card(g, "Prenumerationer i App Store", "Uppskattningar: listpris minus moms och Apples 15 %, inte Apples utbetalning.");
-    // b41-kod-dash: of them, those who came in through an offer code
-    tiles(c, [{ v: f0(est.payers || 0), l: "Betalande", d: "månad " + f0((mon.by_plan || {})["as:monthly"] || 0) + " · år " + f0(((mon.by_plan || {})["as:yearly"] || 0) + ((mon.by_plan || {})["as:other"] || 0)) + (num(as.via_code) > 0 ? " · varav via kod " + f0(as.via_code) : "") },
+    tiles(c, [{ v: f0(est.payers || 0), l: "Betalande", d: "månad " + f0((mon.by_plan || {})["as:monthly"] || 0) + " · år " + f0(((mon.by_plan || {})["as:yearly"] || 0) + ((mon.by_plan || {})["as:other"] || 0)) },
       { v: f0(sum(mon.trial)), l: "I provperiod" }, { v: est.mrr_sek ? kr(est.mrr_sek) : "0 kr", l: "≈ MRR netto", d: "159 kr/mån · 1 290 kr/år" }]);
     tiles(c, [{ v: mon.cohort_trials ? Math.round(num(mon.cohort_converted) / num(mon.cohort_trials) * 100) + " %" : "–", l: "Blev betalande", d: mon.cohort_trials ? f0(mon.cohort_converted) + " av " + f0(mon.cohort_trials) : "inga provperioder än" },
       { v: f0(mon.ended_30d), l: "Avslutade, 30 d" }, { v: f0(mon.refunded_30d), l: "Återbetalda, 30 d" }]);
     if (tf.money) c.appendChild(el("p", "sub", "TestFlight (sandlåda, inga pengar): " + f0(sum(tf.money.active)) + " aktiva köp."));
-    var kd = d.envs && d.envs.kod;
-    if (kd) c.appendChild(el("p", "sub", "Kod (erbjudandekoder" + (kd.small ? ", räknas ovan" : ", inte med ovan") + "): " + f0(kd.in_code) + " i kodperiod nu, " + f0((kd.outcome || {}).ended) + " där koden tog slut utan betalning."));
     var s = m.sales && m.sales.data;
     if (s) { kv(c, [["Apples försäljningsrapport, 7 d", s.units7 !== undefined ? f0(s.units7) + " enheter" : "–"], ["Senaste utbetalning", s.payout ? s.payout : "ingen än"]]); age(c, m.sales.at, "sales", 36 * 60); }
     else c.appendChild(el("p", "sub", "Apples försäljningsrapporter och utbetalningar: inte hämtade än."));
     var daily = aiDaily().slice(-30);
     var a = card(g, "AI-kostnad", "Per dag, alla konton. Spärren är $2 per konto och dag.");
     var cr = as.cost_runner && as.cost_runner.users ? as.cost_runner : tf.cost_runner;
-    // b41-kod-dash: from 5 accounts Kod has its own cost; the dearest account is the dearest of both
-    var kcr = d.envs && d.envs.kod && !d.envs.kod.small ? d.envs.kod.cost_runner : null;
-    if (kcr && kcr.users && (!cr || !cr.users || num(kcr.max) > num(cr.max))) cr = { users: num(cr && cr.users) + num(kcr.users), max: kcr.max, median: cr && cr.users ? cr.median : kcr.median };
     var last7 = daily.slice(-7).reduce(function (s2, x) { return s2 + num(x.usd); }, 0);
     tiles(a, [{ v: usd(daily.length ? daily[daily.length - 1].usd : null), l: "I dag hittills" }, { v: usd(last7), l: "Senaste 7 dagarna" },
       { v: cr ? usd(cr.max) : "–", l: "Dyraste konto, 24 h", d: cr ? "median " + usd(cr.median) + " · av $2" : null }]);

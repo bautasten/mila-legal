@@ -2936,9 +2936,9 @@
  },
  "pages": {
   "/consumer-health-data.html": {
-   "hash": "d8ff7163bac569344a80428a",
-   "h2": "d8ff7163bac569344a80428a",
-   "lastmod": "2026-12-07"
+   "hash": "a88fa1fc580fedc7eff590df",
+   "h2": "a88fa1fc580fedc7eff590df",
+   "lastmod": "2026-12-13"
   },
   "/index-da.html": {
    "hash": "019d3a29e75ab818cf0e5e10",
@@ -2976,84 +2976,84 @@
    "lastmod": "2026-12-12"
   },
   "/privacy-da.html": {
-   "hash": "2b4a3620b68113853c43219c",
-   "h2": "2b4a3620b68113853c43219c",
-   "lastmod": "2026-12-07"
+   "hash": "b4195a9b9c8189de633871ec",
+   "h2": "b4195a9b9c8189de633871ec",
+   "lastmod": "2026-12-13"
   },
   "/privacy-de.html": {
-   "hash": "7f1d5fe25ba8c6c70120ad60",
-   "h2": "7f1d5fe25ba8c6c70120ad60",
-   "lastmod": "2026-12-07"
+   "hash": "5e3d6b64c5a986e8467c3705",
+   "h2": "5e3d6b64c5a986e8467c3705",
+   "lastmod": "2026-12-13"
   },
   "/privacy-en.html": {
-   "hash": "7b64cafcebb146e01c23e84c",
-   "h2": "7b64cafcebb146e01c23e84c",
-   "lastmod": "2026-12-07"
+   "hash": "eea87279662885643a5c6ab7",
+   "h2": "eea87279662885643a5c6ab7",
+   "lastmod": "2026-12-13"
   },
   "/privacy-es.html": {
-   "hash": "cf7d41f1fd0b6bc268ac5eec",
-   "h2": "cf7d41f1fd0b6bc268ac5eec",
-   "lastmod": "2026-12-07"
+   "hash": "9a58de7250b20d2c443b8df0",
+   "h2": "9a58de7250b20d2c443b8df0",
+   "lastmod": "2026-12-13"
   },
   "/privacy-fi.html": {
-   "hash": "de93a1dee4f15f575388f5af",
-   "h2": "de93a1dee4f15f575388f5af",
-   "lastmod": "2026-12-07"
+   "hash": "e5a2a54469669170e9476249",
+   "h2": "e5a2a54469669170e9476249",
+   "lastmod": "2026-12-13"
   },
   "/privacy-fr.html": {
-   "hash": "dd41eed79f6100f78cc53435",
-   "h2": "dd41eed79f6100f78cc53435",
-   "lastmod": "2026-12-07"
+   "hash": "309955242c23d34e613a9a83",
+   "h2": "309955242c23d34e613a9a83",
+   "lastmod": "2026-12-13"
   },
   "/privacy-nb.html": {
-   "hash": "34a5b293e1fdf08c058ed1e6",
-   "h2": "34a5b293e1fdf08c058ed1e6",
-   "lastmod": "2026-12-07"
+   "hash": "f75aa137e7563174e9fb3a6a",
+   "h2": "f75aa137e7563174e9fb3a6a",
+   "lastmod": "2026-12-13"
   },
   "/privacy.html": {
-   "hash": "e2ab2322a53397261f44d46d",
-   "h2": "e2ab2322a53397261f44d46d",
-   "lastmod": "2026-12-07"
+   "hash": "f9b7a92105ca0e91216b6ee4",
+   "h2": "f9b7a92105ca0e91216b6ee4",
+   "lastmod": "2026-12-13"
   },
   "/support-da.html": {
-   "hash": "9833a846ca181df3276fa8e0",
-   "h2": "9833a846ca181df3276fa8e0",
-   "lastmod": "2026-11-30"
+   "hash": "4675b88772b0c07430c5b0d6",
+   "h2": "4675b88772b0c07430c5b0d6",
+   "lastmod": "2026-12-13"
   },
   "/support-de.html": {
-   "hash": "f964b854a90b80b1825f3734",
-   "h2": "f964b854a90b80b1825f3734",
-   "lastmod": "2026-11-30"
+   "hash": "4c5154b32538fb0f86c30381",
+   "h2": "4c5154b32538fb0f86c30381",
+   "lastmod": "2026-12-13"
   },
   "/support-es.html": {
-   "hash": "8535a82f64909ba6ab6cb6e8",
-   "h2": "8535a82f64909ba6ab6cb6e8",
-   "lastmod": "2026-11-30"
+   "hash": "63fc24f6a231eea8cde6f097",
+   "h2": "63fc24f6a231eea8cde6f097",
+   "lastmod": "2026-12-13"
   },
   "/support-fi.html": {
-   "hash": "346bf110ab162d9847ae0522",
-   "h2": "346bf110ab162d9847ae0522",
-   "lastmod": "2026-11-30"
+   "hash": "ce73484ab19049b5bfbf2977",
+   "h2": "ce73484ab19049b5bfbf2977",
+   "lastmod": "2026-12-13"
   },
   "/support-fr.html": {
-   "hash": "5baeb24a1a0d05311f43034f",
-   "h2": "5baeb24a1a0d05311f43034f",
-   "lastmod": "2026-11-30"
+   "hash": "0e5bda33498c244d09e72109",
+   "h2": "0e5bda33498c244d09e72109",
+   "lastmod": "2026-12-13"
   },
   "/support-nb.html": {
-   "hash": "fba4b2636f58cbbbeb587c8e",
-   "h2": "fba4b2636f58cbbbeb587c8e",
-   "lastmod": "2026-11-30"
+   "hash": "4721105c8f00e525c0517d55",
+   "h2": "4721105c8f00e525c0517d55",
+   "lastmod": "2026-12-13"
   },
   "/support-sv.html": {
-   "hash": "5933730c52b16df19878e9ff",
-   "h2": "5933730c52b16df19878e9ff",
-   "lastmod": "2026-11-30"
+   "hash": "7e7e1a41246fab6104e954ac",
+   "h2": "7e7e1a41246fab6104e954ac",
+   "lastmod": "2026-12-13"
   },
   "/support.html": {
-   "hash": "7aabd3d749fc556995e17def",
-   "h2": "7aabd3d749fc556995e17def",
-   "lastmod": "2026-11-30"
+   "hash": "53021ec8b7165bd01b56521c",
+   "h2": "53021ec8b7165bd01b56521c",
+   "lastmod": "2026-12-13"
   },
   "/sv.html": {
    "hash": "2c7f8464e81b39d138c10a17",

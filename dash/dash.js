@@ -189,9 +189,20 @@
   // b45-fore-kontot (#253, 2026-12-06): on a new install Apple Hälsa, the watch and the goal come before the account and are counted
   // anonymously (the morning report's "Före kontot" lines), so here the three are only the accounts that met them after signing in; the
   // early accounts' own steps start at the coach's consent and its reading of what was written (onb_reading)
-  var MARKS = [["onb_health", "Apple Hälsa (efter kontot)"], ["onb_sources", "Klockor (efter kontot)"], ["onb_consent", "Godkänna coachen"], ["onb_reading", "Coachen läser"],
-    ["onb_profile", "Om dig (efter kontot)"], ["onb_paywall", "Erbjudandet"], ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"], ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
-    ["back_d2", "Tillbaka dag 2"], ["back_d7", "Tillbaka dag 7"], ["converted", "Betalande efter gratisveckan"]];
+  // tratt-ordning (#454, Patrik 2026-12-15, decisions/2026-12-15-tratten-i-lopordning.md): the rows in the order a runner meets them,
+  // checked against OnboardingGuide and every new account's marks in production. The coach's consent is the first step both ways share;
+  // the reading (new way) and "Om dig" (old way) are the same place on two ways; the coach's questions and plan stood nowhere before; the
+  // start (free week, paid, code) comes at the offer, before the wait for the first week, never after the guide's end. The old way's
+  // Apple Hälsa and watch rows stay (nothing disappears), last and faded, since a new install meets them before the account.
+  var MARKS = [["onb_consent", "Godkänna coachen"], ["onb_reading", "Coachen läser"], ["onb_profile", "Om dig (efter kontot)"],
+    ["onb_followups", "Coachens frågor"], ["onb_plan", "Coachens plan"], ["onb_paywall", "Erbjudandet"],
+    ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
+    ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"],
+    ["back_d2", "Tillbaka dag 2"], ["back_d7", "Tillbaka dag 7"], ["converted", "Betalande efter gratisveckan"],
+    ["onb_health", "Apple Hälsa (efter kontot)"], ["onb_sources", "Klockor (efter kontot)"]];
+  // the bars' colour by kind: Mila Coach started and what follows it green, the rest the tab's; the old way's steps before the coach are the
+  // tab's colour faded (a fixed grey would match the Kod and Övrigt tabs' own grey there)
+  var STARTED = { start_trial: 1, start_paid: 1, start_code: 1, back_d2: 1, back_d7: 1, converted: 1 }, OLD_WAY = { onb_health: 1, onb_sources: 1 };
   var NOT_MEASURED = { watch_sends: "pass skickade till klockan", lock_screen_taps: "knapptryck på låsskärmen", results_views: "visningar av Mina resultat", duo_device_use: "Duo-skärmens användning",
     call_latency: "svarstid för direkta coachanrop", push_failures: "misslyckade pushnotiser", function_errors: "fel i funktionerna (bara larmen syns)", auto_renew_off: "avstängd förnyelse",
     installs: "installationer (finns i App Store Connect)", eval_runs: "busfröets utvärdering (körs lokalt)", deploys: "senaste driftsättningar" };
@@ -402,16 +413,16 @@
     // b44-tratt-radering: the deleted accounts' kept counts (funnel.deleted) are added in, so the funnel keeps the runners who left
     var fun = g.funnel || {}, gone = fun.deleted || {}, goneMarks = gone.marks || {}, goneN = num(gone.accounts);
     var f = card("Första veckan", "tratten, 30 dagar", 1), marks = fun.marks || {}, acc = num(fun.accounts) + goneN;
-    var items = [{ label: "Nya konton", value: acc }].concat(MARKS.map(function (m) { return { label: m[1], value: num(marks[m[0]]) + num(goneMarks[m[0]]) }; }));
+    var items = [{ label: "Nya konton", value: acc }].concat(MARKS.map(function (m) { return { label: m[1], key: m[0], value: num(marks[m[0]]) + num(goneMarks[m[0]]) }; }));
     var W = Math.max(240, cardW), row = 18, H = items.length * row, svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "chart", role: "img", "aria-label": "Tratten" }), top = Math.max(1, acc, num(marks.onb_health) + num(goneMarks.onb_health));
     items.forEach(function (it, i) {
       var yy = i * row + 2, w = Math.max(it.value ? 2 : 0, it.value / top * (W - 230));
       var t = sv("text", { x: 164, y: yy + 11, "text-anchor": "end" }); t.textContent = it.label; svg.appendChild(t);
-      if (w) svg.appendChild(sv("rect", { x: 170, y: yy, width: w, height: 14, rx: 3, fill: i < 9 ? tabColor(tab) : css("--s3"), class: "bar" }));
+      if (w) svg.appendChild(sv("rect", { x: 170, y: yy, width: w, height: 14, rx: 3, fill: STARTED[it.key] ? css("--s3") : tabColor(tab), "fill-opacity": OLD_WAY[it.key] ? 0.4 : 1, class: "bar" }));
       var v = sv("text", { x: 176 + w, y: yy + 11 }); v.textContent = f0(it.value) + (i && acc ? " · " + pct(it.value / acc) : ""); svg.appendChild(v);
     });
     f.appendChild(svg);
-    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " En ny installation tar sedan bygge 45 Apple Hälsa, klocka och mål före kontot: de räknas då anonymt (morgonrapportens Före kontot), inte här, så stegen märkta efter kontot gäller dem som loggade in först. Installationer finns bara i App Store Connect.");
+    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " Stegen står i den ordning löparen möter dem. Coachen läser (ny väg) och Om dig (efter kontot, äldre väg) är samma plats på två vägar. Grönt är Mila Coach startad och det som följer; starten sker vid erbjudandet, före väntan på första veckan, och en kod kan lösas in före introduktionen. En ny installation tar sedan bygge 45 Apple Hälsa, klocka och mål före kontot: de räknas då anonymt (morgonrapportens Före kontot), inte här, så de bleka stegen sist gäller bara dem som loggade in först. Installationer finns bara i App Store Connect.");
     var k = card("Kohorter", "tillbaka dag 1, 7 och 30", 1), rows = (g.cohorts || []).slice().reverse().map(function (x) {
       var cell = function (v) { if (!has(v)) return { t: "–" }; var p = ratio(v, x.n); return { t: pct(p), cls: "heat", bg: "color-mix(in srgb, " + tabColor(tab) + " " + Math.round((p || 0) * 70) + "%, transparent)" }; };
       return [x.w, f0(x.n), cell(x.d1), cell(x.d7), cell(x.d30)];

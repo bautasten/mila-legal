@@ -186,23 +186,13 @@
     health: "Hälsodata", ai: "Coachen", social: "Kompisregler", okand: "Okänd", "övriga": "Övriga"
   };
   var nm = function (k) { return NAMES[k] || String(k).replace(/_/g, " "); };
-  // b45-fore-kontot (#253, 2026-12-06): on a new install Apple Hälsa, the watch and the goal come before the account and are counted
-  // anonymously (the morning report's "Före kontot" lines), so here the three are only the accounts that met them after signing in; the
-  // early accounts' own steps start at the coach's consent and its reading of what was written (onb_reading)
-  // tratt-ordning (#454, Patrik 2026-12-15, decisions/2026-12-15-tratten-i-lopordning.md): the rows in the order a runner meets them,
-  // checked against OnboardingGuide and every new account's marks in production. The coach's consent is the first step both ways share;
-  // the reading (new way) and "Om dig" (old way) are the same place on two ways; the coach's questions and plan stood nowhere before; the
-  // start (free week, paid, code) comes at the offer, before the wait for the first week, never after the guide's end. The old way's
-  // Apple Hälsa and watch rows stay (nothing disappears), last and faded, since a new install meets them before the account.
-  var MARKS = [["onb_consent", "Godkänna coachen"], ["onb_reading", "Coachen läser"], ["onb_profile", "Om dig (efter kontot)"],
-    ["onb_followups", "Coachens frågor"], ["onb_plan", "Coachens plan"], ["onb_paywall", "Erbjudandet"],
-    ["start_trial", "Gratisvecka"], ["start_paid", "Betalt direkt"], ["start_code", "Startat med kod"],
-    ["onb_loading", "Väntan på första veckan"], ["onb_done", "Introduktionen klar"],
-    ["back_d2", "Tillbaka dag 2"], ["back_d7", "Tillbaka dag 7"], ["converted", "Betalande efter gratisveckan"],
-    ["onb_health", "Apple Hälsa (efter kontot)"], ["onb_sources", "Klockor (efter kontot)"]];
-  // the bars' colour by kind: Mila Coach started and what follows it green, the rest the tab's; the old way's steps before the coach are the
-  // tab's colour faded (a fixed grey would match the Kod and Övrigt tabs' own grey there)
-  var STARTED = { start_trial: 1, start_paid: 1, start_code: 1, back_d2: 1, back_d7: 1, converted: 1 }, OLD_WAY = { onb_health: 1, onb_sources: 1 };
+  // tratt-konton (#577, Patrik 2026-12-26, decisions/2026-12-26-tratten-raknar-konton.md): Första veckan's steps, in the order a runner
+  // meets them (OnboardingGuide). The server counts accounts, each once at every step up to the furthest it reached (dash_tratt), so no
+  // bar is longer than the one before. A step is marked when it shows, so the names are the screens', never an answer given there.
+  // "Coachen läser / Om dig" is one step on two ways: the coach's reading of what was written before the account (new) and Om dig after it
+  // (old). The start and the guide's end are green.
+  var TRATT = [["accounts", "Nya konton"], ["consent", "Godkänna coachen"], ["told", "Coachen läser / Om dig"], ["questions", "Coachens frågor"],
+    ["plan", "Coachens plan"], ["offer", "Erbjudandet"], ["started", "Startat Mila Coach"], ["done", "Introduktionen klar"]];
   var NOT_MEASURED = { watch_sends: "pass skickade till klockan", lock_screen_taps: "knapptryck på låsskärmen", results_views: "visningar av Mina resultat", duo_device_use: "Duo-skärmens användning",
     call_latency: "svarstid för direkta coachanrop", push_failures: "misslyckade pushnotiser", function_errors: "fel i funktionerna (bara larmen syns)", auto_renew_off: "avstängd förnyelse",
     installs: "installationer (finns i App Store Connect)", eval_runs: "busfröets utvärdering (körs lokalt)", deploys: "senaste driftsättningar" };
@@ -264,7 +254,7 @@
     }
     if (tab === "kod") return kodTab(e);
     section(name, tab === "ovr" ? "bara dessa konton" : "bara " + name + "s löpare");
-    growthPanels(e.growth);
+    growthPanels(e.growth, e.tratt);
     moneyPanels(e.money, e.est);
     aiPanels(e.ai, e.est, e.cost_runner, d.common, d.reports);
     coachPanels(e.coach);
@@ -301,7 +291,7 @@
     if (e.small) { note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. Färre än " + f0(kodMin(e)) + " konton: bara antal visas, och de räknas fortfarande i Produktion."); kodOffers(e); return; }
     note(c, "Kod = konton som löst in en erbjudandekod i App Store och inte har betalat efter den. De räknas inte i Produktion.");
     kodOffers(e);
-    growthPanels(e.growth);
+    growthPanels(e.growth, e.tratt);
     moneyPanels(e.money, e.est);
     aiPanels(e.ai, e.est, e.cost_runner, (data || {}).common, (data || {}).reports);
     coachPanels(e.coach);
@@ -393,7 +383,44 @@
     fj.appendChild(legend(fs)); fj.appendChild(chart(xs, fs, { label: "Misslyckade jobb och eskaleringar" }));
   }
 
-  function growthPanels(g) {
+  /** tratt-konton (#577): Första veckan. Up to the guide's end each bar is new accounts, never longer than the one before, with how many were
+   *  lost since it; after the start the shares are of those who started and whose day has passed. The rest stands behind Så räknas det. */
+  function trattCard(t) {
+    var c = card("Första veckan", "nya konton, 30 dagar", 1);
+    if (!t) return missing(c);
+    var gone = t.deleted || {}, n = function (k) { return num(t[k]) + num(gone[k]); }, acc = n("accounts");
+    var rows = TRATT.map(function (r, i) { return { key: r[0], label: r[1], value: n(r[0]), lost: i ? n(TRATT[i - 1][0]) - n(r[0]) : 0 }; });
+    // a deleted account's steps are least numbers (dash_tratt), so with any of them in the bars a loss is not exact
+    var worst = 0, ca = num(gone.accounts) ? "ca " : "";
+    rows.forEach(function (r, i) { if (r.lost > rows[worst].lost) worst = i; });
+    if (worst) c.appendChild(el("p", "lead", "Flest faller bort före ”" + rows[worst].label + "”: " + ca + f0(rows[worst].lost) + " av " + f0(rows[worst - 1].value) + "."));
+    var W = Math.max(240, cardW), row = 22, X = 156, svg = sv("svg", { viewBox: "0 0 " + W + " " + rows.length * row, class: "chart", role: "img",
+      "aria-label": "Tratten: " + rows.map(function (r) { return r.label + " " + f0(r.value); }).join(", ") });
+    rows.forEach(function (r, i) {
+      var y = i * row + 2, w = Math.max(r.value ? 2 : 0, r.value / Math.max(1, acc) * Math.max(20, W - X - 136));
+      var l = sv("text", { x: X - 8, y: y + 13, "text-anchor": "end" }); l.textContent = r.label; svg.appendChild(l);
+      if (w) svg.appendChild(sv("rect", { x: X, y: y, width: w, height: 18, rx: 3, fill: r.key === "started" || r.key === "done" ? css("--s3") : tabColor(tab), class: "bar" }));
+      var v = sv("text", { x: X + 6 + w, y: y + 13 }); v.textContent = f0(r.value) + (i && acc ? " · " + pct(r.value / acc) : ""); svg.appendChild(v);
+      if (r.lost > 0) { var d = sv("text", { x: W, y: y + 13, "text-anchor": "end" }); d.textContent = ca + "−" + f0(r.lost); svg.appendChild(d); }
+    });
+    c.appendChild(svg);
+    note(c, "Startat Mila Coach: gratisvecka " + f0(n("trial")) + ", betalt direkt " + f0(n("paid")) + ", kod " + f0(n("code")) + "."
+      + (num(t.started_early) ? " Därtill " + f0(t.started_early) + " som startat utan att komma till erbjudandet i introduktionen." : ""));
+    var after = function (label, k) { var of = num(t[k + "_of"]); return [label, of ? f0(t[k]) + " av " + f0(of) : { t: "för tidigt", cls: "empty" }, of ? pct(num(t[k]) / of) : ""]; };
+    // an account with a code is never counted in the payment (dash_tratt), so on Kod's tab the row could only ever say "för tidigt"
+    table(c, ["Efter starten", "Konton", "Andel"], [after("Tillbaka dag 2", "back_d2"), after("Tillbaka dag 7", "back_d7")].concat(tab === "kod" ? [] : [after("Betalat efter gratisveckan", "converted")]));
+    var det = el("details", "more"); det.appendChild(el("summary", null, "Så räknas det"));
+    note(det, "Bara konton som skapats de senaste 30 dagarna. Varje konto räknas en gång per steg, fram till det steg det kommit längst. Ett steg räknas när skärmen visas, inte när löparen svarat. Procenten är av nya konton, och siffran med minus är hur många som föll bort sedan steget före.");
+    note(det, "Den som gått förbi ett steg räknas dit också: den som löst in en kod ser aldrig erbjudandet, och den som inte godkänner coachen går direkt till erbjudandet utan frågor och plan. Utan att godkänna coachen har " + f0(t.declined) + " konton gått vidare.");
+    note(det, "Coachen läser är den nya vägen, där löparen skrev före kontot. Om dig är samma steg på den äldre vägen, efter kontot.");
+    note(det, "Dag 1 är dagen då introduktionen kom till väntan på första veckan, eller dagen då coachen godkändes om det var senare. Dag 2 och dag 7 räknas bara för dem vars dag har gått, och betalningen från åtta dagar efter att gratisveckan började. Konton med kod räknas inte i betalningen.");
+    note(det, "På den äldre vägen kom Apple Hälsa och klockor efter kontot: " + f0(t.old_health) + " konton nådde Apple Hälsa och " + f0(t.old_sources) + " klockorna. En ny installation tar dem före kontot, och de räknas då utan konto i Morgonrapporten.");
+    if (t.deleted) note(det, "Raderade konton räknas med i staplarna" + (num(gone.accounts) >= 3 ? " (" + f0(gone.accounts) + " av de nya)" : "") + ", men inte i tabellen. För dem finns bara antal per steg, så siffrorna är ungefärliga när de är med." + (num(gone.code_unknown) ? " Ett raderat konto med kod räknas som startat bara när det går att se att det kom till väntan på första veckan." : ""));
+    note(det, "Installationer syns bara i App Store Connect.");
+    c.appendChild(det);
+  }
+
+  function growthPanels(g, tratt) {
     var c = card("Tillväxt", "konton och aktiva", 1);
     if (!g) return missing(c);
     var dau = sum(g.active_1d), wau = sum(g.active_7d), mau = sum(g.active_30d), split = Object.keys(g.accounts || {}).length > 1;
@@ -410,19 +437,7 @@
     var co = card("Land", "App Store-land, minst 3 per land", 1);
     co.appendChild(hbars((g.countries || []).map(function (x) { return { label: nm(x.c), value: x.n }; }), { label: "Konton per land", lw: 80, color: tabColor(tab) }));
     note(co, "Landet från App Store-kontot vid senaste samtycket, för den här flikens konton. Länder med färre än 3 konton här ligger i Övriga, som bara visas när de är minst 3.");
-    // b44-tratt-radering: the deleted accounts' kept counts (funnel.deleted) are added in, so the funnel keeps the runners who left
-    var fun = g.funnel || {}, gone = fun.deleted || {}, goneMarks = gone.marks || {}, goneN = num(gone.accounts);
-    var f = card("Första veckan", "tratten, 30 dagar", 1), marks = fun.marks || {}, acc = num(fun.accounts) + goneN;
-    var items = [{ label: "Nya konton", value: acc }].concat(MARKS.map(function (m) { return { label: m[1], key: m[0], value: num(marks[m[0]]) + num(goneMarks[m[0]]) }; }));
-    var W = Math.max(240, cardW), row = 18, H = items.length * row, svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "chart", role: "img", "aria-label": "Tratten" }), top = Math.max(1, acc, num(marks.onb_health) + num(goneMarks.onb_health));
-    items.forEach(function (it, i) {
-      var yy = i * row + 2, w = Math.max(it.value ? 2 : 0, it.value / top * (W - 230));
-      var t = sv("text", { x: 164, y: yy + 11, "text-anchor": "end" }); t.textContent = it.label; svg.appendChild(t);
-      if (w) svg.appendChild(sv("rect", { x: 170, y: yy, width: w, height: 14, rx: 3, fill: STARTED[it.key] ? css("--s3") : tabColor(tab), "fill-opacity": OLD_WAY[it.key] ? 0.4 : 1, class: "bar" }));
-      var v = sv("text", { x: 176 + w, y: yy + 11 }); v.textContent = f0(it.value) + (i && acc ? " · " + pct(it.value / acc) : ""); svg.appendChild(v);
-    });
-    f.appendChild(svg);
-    note(f, "Varje steg första gången det nåddes de senaste 30 dagarna; andel av nya konton." + (fun.deleted ? " Konton som raderats räknas med, vid de steg de nådde, även de som kom med en kod" + (goneN >= 3 ? " (" + f0(goneN) + " av de nya kontona)" : "") + "." : "") + " Stegen står i den ordning löparen möter dem. Coachen läser (ny väg) och Om dig (efter kontot, äldre väg) är samma plats på två vägar. Grönt är Mila Coach startad och det som följer; starten sker vid erbjudandet, före väntan på första veckan, och en kod kan lösas in före introduktionen. En ny installation tar sedan bygge 45 Apple Hälsa, klocka och mål före kontot: de räknas då anonymt (morgonrapportens Före kontot), inte här, så de bleka stegen sist gäller bara dem som loggade in först. Installationer finns bara i App Store Connect.");
+    trattCard(tratt);
     var k = card("Kohorter", "tillbaka dag 1, 7 och 30", 1), rows = (g.cohorts || []).slice().reverse().map(function (x) {
       var cell = function (v) { if (!has(v)) return { t: "–" }; var p = ratio(v, x.n); return { t: pct(p), cls: "heat", bg: "color-mix(in srgb, " + tabColor(tab) + " " + Math.round((p || 0) * 70) + "%, transparent)" }; };
       return [x.w, f0(x.n), cell(x.d1), cell(x.d7), cell(x.d30)];

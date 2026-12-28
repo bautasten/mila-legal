@@ -27,6 +27,9 @@
 // host answers "not found" with no name (GitHub Pages cannot send 410 Gone; a proxy in front could), and its name and slug leave the
 // slug map, which keeps only a hash of each slug (retired) so a later race never takes the address. A run that would drop many races at
 // once (a broken feed) stops without writing.
+// Which pages search engines are offered (seo-urval, 2026-12-28): a race in English and its own country's languages (raceIndexLangs), a hub
+// as hubIndexLangs says. Every page is still written, linked and readable in every language; the others say noindex, stand in no hreflang
+// and are listed in lopp/sitemap-ovriga.xml (no search engine is pointed to it: the visit counter reads it, besok/index.ts) instead of sitemap.xml.
 // Files are only written when their content changes (the countdown is coarse and refined in the browser), so the hourly job seldom commits.
 //
 // The course description (b40-lopptext, 2026-11-21): every page shows the coach's own text in its language (races.page_texts, written in
@@ -1426,7 +1429,10 @@ type Frame = {
   langJs?: boolean;
   /** site-film: the site has this language's race-day film (FILM_FILES): the page closes with it (filmSection, outside <main>). */
   film?: boolean;
-  alternates?: Partial<Record<Lang, string>> | null; noindex?: boolean; og?: { image: string; alt: string; large: boolean }; ld?: object[]; script?: string; module?: string;
+  alternates?: Partial<Record<Lang, string>> | null; noindex?: boolean;
+  /** seo-urval: the languages search engines are offered this page in (all of `alternates` when left out); a page in another language says
+   *  noindex, and hreflang names only these. The language switch still lists every language the page has. */
+  indexed?: Lang[]; og?: { image: string; alt: string; large: boolean }; ld?: object[]; script?: string; module?: string;
   crumbs: { name: string; path?: string }[];
   /** The app's App Store id: Apple's Smart App Banner on the page (seo; off while it is not set). */
   appId?: string | null;
@@ -1435,7 +1441,8 @@ function frame(f: Frame): string {
   const t = T[f.lang], c = L[f.lang], root = rel(f.path, "");
   // the languages the page has (a guide may lack one); x-default the English page, else the first there is
   const langs = f.alternates ? LANGS.filter((l) => f.alternates![l]) : [], xDefault = f.alternates ? f.alternates.en ?? f.alternates[langs[0]] : undefined;
-  const alt = f.alternates && langs.length > 1 ? langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(abs(f.alternates![l]!))}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${esc(abs(xDefault!))}">` : "";
+  const offered = f.indexed ? langs.filter((l) => f.indexed!.includes(l)) : langs, noindex = f.noindex || (!!f.indexed && !f.indexed.includes(f.lang));
+  const alt = f.alternates && offered.length > 1 && !noindex ? offered.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(abs(f.alternates![l]!))}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${esc(abs(xDefault!))}">` : "";
   const og = f.og ? `<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(BRAND[f.lang])}"><meta property="og:title" content="${esc(f.title)}"><meta property="og:description" content="${esc(f.description)}"><meta property="og:url" content="${esc(abs(f.path))}"><meta property="og:image" content="${esc(f.og.image)}">${f.og.large ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : ""}<meta property="og:image:alt" content="${esc(f.og.alt)}"><meta property="og:locale" content="${OG_LOCALE[f.lang]}">${langs.filter((l) => l !== f.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("")}
 <meta name="twitter:card" content="${f.og.large ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${esc(f.title)}"><meta name="twitter:description" content="${esc(f.description)}"><meta name="twitter:image" content="${esc(f.og.image)}"><meta name="twitter:image:alt" content="${esc(f.og.alt)}">` : "";
   // the switch shows the page's own language and lists every language the page has (site_csp.ts langSwitch); none for a one-language page
@@ -1446,7 +1453,7 @@ function frame(f: Frame): string {
   // the policy is unchanged); both outside <main>, so no page's lastmod moves for them
   const security = securityMeta([f.script, f.module].filter((x): x is string => !!x));
   return `<!doctype html><html lang="${f.lang}"><head><meta charset="utf-8">${security}<meta name="viewport" content="width=device-width,initial-scale=1">${smartBannerMeta(f.appId)}
-<title>${esc(f.title)}</title><meta name="description" content="${esc(f.description)}">${f.noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="${esc(abs(f.path))}">`}${alt}
+<title>${esc(f.title)}</title><meta name="description" content="${esc(f.description)}">${noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="${esc(abs(f.path))}">`}${alt}
 ${og}<meta name="theme-color" content="#FBF9F5"><link rel="icon" href="${root}favicon.ico?v=37" sizes="32x32"><link rel="icon" href="${root}apple-touch-icon.png?v=37" type="image/png" sizes="180x180"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=37"><link rel="preload" href="${root}fonts/BarlowCondensed-Bold-latin.woff2" as="font" type="font/woff2" crossorigin><style>${f.css}</style>${(f.ld ?? []).map(jsonLd).join("")}</head><body>
 <a class="skip" href="#main">${esc(t.skip)}</a><div class="wrap"><header><a class="brand" href="${root}${c.home}"><img src="${root}logo-80.png?v=37" alt="" width="40" height="40">MILA</a>${switcher}</header>
 ${crumbs}
@@ -1666,7 +1673,7 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
       ...(eventOffer(r, today) ? { offers: eventOffer(r, today) } : {}),
     });
   }
-  return frame({ lang, path, title: pageTitle(r, lang, !!ctx.titleClash?.has(r.id), today), description, css: ctx.css, today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, film: ctx.film?.has(lang), og: { ...og, alt: bare ? t.ogAltNoCourse(title) : t.ogAlt(title) }, ld,
+  return frame({ lang, path, title: pageTitle(r, lang, !!ctx.titleClash?.has(r.id), today), description, css: ctx.css, today, alternates, indexed: raceIndexLangs(r), appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, film: ctx.film?.has(lang), og: { ...og, alt: bare ? t.ogAltNoCourse(title) : t.ogAlt(title) }, ld,
     // site-calm: the profile right under the facts, before the call to action (in the HTML, so the reading order is the visual one)
     body: `<article>${hero}${sections[0]?.startsWith('<section aria-labelledby="h-profile"') ? sections.shift() + cta : cta}${sections.join("\n")}</article>`, script: r.next_date && r.next_date >= today ? cdScript(lang) : undefined,
     crumbs: [{ name: t.home, path: L[lang].home }, { name: t.races, path: indexPath(lang) }, { name: title }] });
@@ -2129,6 +2136,34 @@ const HUB_HELD: Record<Lang, (m: string) => string> = {
   es: (m) => `Estas carreras se celebraron en ${m}. Cada página de carrera muestra la próxima edición cuando el organizador fija la fecha.`,
 };
 
+/** seo-urval (2026-12-28): the languages, besides English, that search engines are offered a country's races in: the site's languages
+ *  that are official there (Switzerland, Belgium and Luxembourg have more than one; territories with a code of their own, as Réunion and
+ *  Åland, stand here too), and Swedish for the Nordic neighbours, whose races Swedish runners look up. A country that is not here has
+ *  English alone; a race whose country the register does not know has Swedish too, as the register is Swedish first, and the run logs it. Search Console, 10 to 24 November 2026: pages in
+ *  any other language were most of the site's race pages and got 5 of its race pages' 30 clicks; the same facts in eight languages for every race made
+ *  4 611 addresses of a register of 457 races, more than the site carries. */
+export const COUNTRY_LANGS: Record<string, Lang[]> = {
+  SE: ["sv"], NO: ["nb", "sv"], DK: ["da", "sv"], FI: ["fi", "sv"], DE: ["de"], AT: ["de"], CH: ["de", "fr"], LI: ["de"], LU: ["fr", "de"],
+  BE: ["fr", "de"], FR: ["fr"], MC: ["fr"], CA: ["fr"], ES: ["es"], AD: ["es", "fr"], MX: ["es"], AR: ["es"], CL: ["es"], CO: ["es"], PE: ["es"],
+  UY: ["es"], EC: ["es"], CR: ["es"], GT: ["es"], PA: ["es"], DO: ["es"], CU: ["es"], BO: ["es"], PY: ["es"], VE: ["es"], HN: ["es"], NI: ["es"],
+  SV: ["es"], PR: ["es"], AX: ["sv"], SJ: ["nb", "sv"], GL: ["da"], FO: ["da"], RE: ["fr"], GP: ["fr"], MQ: ["fr"], GF: ["fr"], YT: ["fr"], PF: ["fr"], NC: ["fr"],
+};
+const indexLangs = (code: string | null): Lang[] => LANGS.filter((l) => l === "en" || (code ? COUNTRY_LANGS[code] ?? [] : ["sv"]).includes(l));
+/** The languages a race's page is offered to search engines in; a country written with a note in brackets by its name
+ *  ("Réunion (Frankrike)" is RE), else by the country in the brackets ("Kanarieöarna (Spanien)" is ES). */
+const indexCountry = (r: Pick<Race, "country_code"> & Partial<Pick<Race, "country">>) => r.country_code
+  ?? countryCodeOf(r.country?.replace(/\s*\(.*$/, "") ?? null) ?? countryCodeOf(/\(([^)]+)\)/.exec(r.country ?? "")?.[1].trim() ?? null);
+export const raceIndexLangs = (r: Parameters<typeof indexCountry>[0]): Lang[] => indexLangs(indexCountry(r));
+/** A place's hub is offered from this many races: below it the page repeats two or three race pages and says little of its own. */
+export const CITY_INDEX_MIN = 5;
+/** The languages a hub is offered in: a distance in all (one list for the whole register), a country as its races, a place as its
+ *  country's when it has CITY_INDEX_MIN races, a month in none (the index by date, cut in pieces that go out of date by themselves). */
+export function hubIndexLangs(h: Pick<Hub, "kind" | "races">): Lang[] {
+  if (h.kind === "distance") return LANGS;
+  if (h.kind === "month" || (h.kind === "city" && h.races.length < CITY_INDEX_MIN)) return [];
+  return h.races.length ? raceIndexLangs(h.races[0]) : [];
+}
+
 /** The hubs as links, grouped by kind (the index's "Hitta lopp", a hub's "Fler sätt att hitta lopp"); `skip` leaves one hub out. */
 function hubNav(hubs: Hub[], lang: Lang, from: string, title: string, skip?: Hub): string {
   // b40-seo-fixar (review): of the months gone by only the latest NAV_PAST_MONTHS are listed; the older archives keep their pages (the
@@ -2156,7 +2191,7 @@ export function hubPage(h: Hub, lang: Lang, ctx: Ctx): string {
   const ld = [crumbsLd([{ name: t.home, path: L[lang].home }, { name: t.races, path: indexPath(lang) }, { name: h.name[lang], path }]),
     { "@context": "https://schema.org", "@type": "ItemList", name: h.name[lang], numberOfItems: rs.length,
       itemListElement: rs.slice(0, 100).map((r, i) => ({ "@type": "ListItem", position: i + 1, url: abs(racePath(lang, ctx.slugs.get(r.id)!)), name: raceTitle(r, lang) })) }];
-  return frame({ lang, path, title: `${h.name[lang]} – ${s.hubTail} | Mila`, description: s.hubDesc(h.name[lang], rs.length), css: ctx.css, today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "hub" : null,
+  return frame({ lang, path, title: `${h.name[lang]} – ${s.hubTail} | Mila`, description: s.hubDesc(h.name[lang], rs.length), css: ctx.css, today, alternates, indexed: hubIndexLangs(h), appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "hub" : null,
     og: { ...ctx.ogImage(null, lang), alt: h.name[lang] }, ld, body: `${hero}${list}${more}${back}`,
     crumbs: [{ name: t.home, path: L[lang].home }, { name: t.races, path: indexPath(lang) }, { name: h.name[lang] }] });
 }
@@ -2289,6 +2324,8 @@ export function sitemapXml(entries: SitemapEntry[]): string {
   const x = (e: SitemapEntry) => `<url><loc>${esc(e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}${Object.entries(e.alternates ?? {}).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join("")}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.map(x).join("\n")}\n</urlset>\n`;
 }
+/** seo-urval: the published pages search engines are not offered (noindex), so the visit counter still knows them; robots.txt never names it. */
+export const OTHER_SITEMAP = "lopp/sitemap-ovriga.xml";
 export const ROBOTS = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
 // ------------------------------------------------------------------------------------------------------------- the run
@@ -2463,22 +2500,27 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
 
   // 4. the race pages, and the pages of races that left; every indexed page's lastmod moves only when its content does
   const pages: State["pages"] = {};
-  const track = async (path: string, html: string) => {
+  // seo-urval: a page search engines are not offered (`offered` false) keeps its lastmod, which the page itself shows, but is not sent to IndexNow
+  const track = async (path: string, html: string, offered = true) => {
     // #234: lastmod follows `stable` (h2); a page with no h2 yet is compared the old way once, so the change of rule moves no lastmod by itself.
     // `hash` stays stableV1's, so a generator from before #234 (a rollback, a publish from an older tree) still reads this map as before
     const h1 = await sha(stableV1(html)), h2 = await sha(stable(html)), was = state.pages[path];
     const same = !!was && (was.h2 ? was.h2 === h2 : was.hash === h1);
     pages[path] = { hash: h1, h2, lastmod: same ? was!.lastmod : today };
-    if (!same) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
+    if (!same && offered) report.changed.push(path.startsWith("/") ? staticUrl(path.slice(1)) : abs(path));
     return pages[path].lastmod;
   };
-  const raceEntries: SitemapEntry[] = [];
+  const raceEntries: SitemapEntry[] = [], otherEntries: SitemapEntry[] = [];
+  const noCountry = active.filter((r) => !indexCountry(r)).map((r) => slugs.get(r.id)!).sort();
+  if (noCountry.length) log(`no country code (offered in Swedish and English only): ${noCountry.join(", ").slice(0, 600)}`);
+  // the sitemap's alternates: the offered languages only, as the pages' own hreflang; none for a page offered in one language
+  const offeredAlt = (langs: Lang[], path: (l: Lang) => string) => langs.length > 1 ? Object.fromEntries([...langs.map((l) => [l, abs(path(l))]), ["x-default", abs(path("en"))]]) : undefined;
   for (const r of [...active].sort((a, b) => slugs.get(a.id)!.localeCompare(slugs.get(b.id)!))) {
-    const slug = slugs.get(r.id)!, alt = Object.fromEntries([...LANGS.map((l) => [l, abs(racePath(l, slug))]), ["x-default", abs(racePath("en", slug))]]);
+    const slug = slugs.get(r.id)!, langs = raceIndexLangs(r), alt = offeredAlt(langs, (l) => racePath(l, slug));
     for (const lang of LANGS) {
-      const html = racePage(r, lang, ctx), path = racePath(lang, slug), lastmod = await track(path, html);
+      const html = racePage(r, lang, ctx), path = racePath(lang, slug), offered = langs.includes(lang), lastmod = await track(path, html, offered);
       await put(`${path}index.html`, withUpdated(html, lastmod, lang));
-      raceEntries.push({ loc: abs(path), lastmod, alternates: alt });
+      if (offered) raceEntries.push({ loc: abs(path), lastmod, alternates: alt }); else otherEntries.push({ loc: abs(path), lastmod });
     }
   }
   // a race's old addresses send the reader on (their share image and course map go); the pages of races that left are deleted, every language and
@@ -2499,12 +2541,13 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   // races) is never deleted: it sends the reader on (below)
   const hubEntries: SitemapEntry[] = [], keepHub = new Set<string>();
   for (const h of hubs) {
-    const alt = Object.fromEntries([...LANGS.map((l) => [l, abs(hubPath(l, h))]), ["x-default", abs(hubPath("en", h))]]);
+    const langs = hubIndexLangs(h), alt = offeredAlt(langs, (l) => hubPath(l, h));
     for (const lang of LANGS) {
-      const html = hubPage(h, lang, ctx), path = hubPath(lang, h);
+      const html = hubPage(h, lang, ctx), path = hubPath(lang, h), offered = langs.includes(lang);
       keepHub.add(path);
       await put(`${path}index.html`, html);
-      hubEntries.push({ loc: abs(path), lastmod: await track(path, html), alternates: alt });
+      const lastmod = await track(path, html, offered);
+      if (offered) hubEntries.push({ loc: abs(path), lastmod, alternates: alt }); else otherEntries.push({ loc: abs(path), lastmod });
     }
   }
   report.hubs = hubs.length;
@@ -2597,7 +2640,8 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
       for await (const e of Deno.readDir(dir)) if (e.isDirectory && /^\d+$/.test(e.name) && (Number(e.name) > count || Number(e.name) < 2)) { await Deno.remove(`${dir}/${e.name}`, { recursive: true }); written++; }
     } catch (e) { if (!(e instanceof Deno.errors.NotFound)) throw e; }
   }
-  // 6. the sitemap: the site's own pages (with their languages), the indexes and every race page; robots.txt points to it
+  // 6. the sitemap: the site's own pages (with their languages), the indexes and every race page search engines are offered; robots.txt
+  //    points to it. The pages they are not offered go in lopp/sitemap-ovriga.xml, for the visit counter (seo-urval)
   const roots: string[] = [], staticEntries: SitemapEntry[] = [];
   for await (const e of Deno.readDir(out)) if (e.isFile && e.name.endsWith(".html")) roots.push(e.name);
   for (const file of roots.sort()) {
@@ -2608,6 +2652,7 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
     staticEntries.push({ loc: staticUrl(file), lastmod: await track(`/${file}`, html), alternates: alt });
   }
   await put("sitemap.xml", sitemapXml([...staticEntries, ...indexEntries, ...hubEntries, ...guideEntries, ...raceEntries]));
+  await put(OTHER_SITEMAP, sitemapXml(otherEntries));
   await put("robots.txt", ROBOTS);
   // seo: IndexNow's key file at the root (the key is public by design)
   if (isIndexNowKey(o.indexNowKey)) await put(`${o.indexNowKey}.txt`, o.indexNowKey);

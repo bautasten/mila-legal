@@ -3,7 +3,7 @@
 // refresh token kept on this device under one key, the access token in memory, renewed before it runs out; a network error never logs out,
 // it shows "Offline" and retries), then the function `dashboard` answers aggregates only (_shared/dashboard.ts). Everything is drawn with the
 // DOM's own text nodes and hand-made SVG: never markup from strings, no script from anywhere else. Five tabs (dash-flikar): Produktion,
-// TestFlight, Morgonrapport, Övrigt and Grind, and Kod (b41-kod-dash) right after Produktion when the server sends it (grind-flik: the gate followed live, polled on its own while shown); the last one chosen is remembered in this tab only (sessionStorage), the mail's link (#dag=) opens
+// TestFlight, Morgonrapport, Övrigt, Vägar (#503: the anonymous paths, visits and never runners) and Grind, and Kod (b41-kod-dash) right after Produktion when the server sends it (grind-flik: the gate followed live, polled on its own while shown); the last one chosen is remembered in this tab only (sessionStorage), the mail's link (#dag=) opens
 // the Morgonrapport.
 (function () {
   "use strict";
@@ -183,7 +183,7 @@
     support_mail_cap: "Supportmejlens tak", support_reserved_mail: "Reserverade mejl", billing_iap_key: "Betalning: nyckel", billing_iap_auth: "Betalning: inloggning", billing_notify_sig: "Betalning: signatur",
     production: "Produktion", development: "Utveckling", queued: "I kö", submitting: "Skickas", submitted: "Skickade", collecting: "Hämtas", done: "Klara", failed: "Misslyckade",
     new: "Nya", skipped: "Hoppade över", pending: "Väntar", course: "Bana", url: "Länk", asking: "Frågar", open: "Öppna",
-    health: "Hälsodata", ai: "Coachen", social: "Kompisregler", okand: "Okänd", "övriga": "Övriga"
+    health: "Hälsodata", ai: "Coachen", social: "Kompisregler", statistik: "Anonym statistik", okand: "Okänd", "övriga": "Övriga"
   };
   var nm = function (k) { return NAMES[k] || String(k).replace(/_/g, " "); };
   // tratt-konton (#577, Patrik 2026-12-26, decisions/2026-12-26-tratten-raknar-konton.md): Första veckan's steps, in the order a runner
@@ -200,14 +200,14 @@
   // ---- the tabs (dash-flikar, Patrik 2026-10-19): Produktion (the App Store's runners), TestFlight (the testers'), Morgonrapport (the
   // daily report, both builds side by side) and Övrigt (App Review's likely accounts and the unknown build). Every per-runner number on a
   // tab is that tab's builds' only (the server asks per build); what has no runner behind it is shown once per tab under "Gemensamt".
-  var TABS = [["as", "Produktion", "App Store"], ["kod", "Kod", "Kod"], ["tf", "TestFlight", "TestFlight"], ["rapport", "Morgonrapport", ""], ["ovr", "Övrigt", "Granskning och okänd"], ["gate", "Grind", ""]];
+  var TABS = [["as", "Produktion", "App Store"], ["kod", "Kod", "Kod"], ["tf", "TestFlight", "TestFlight"], ["rapport", "Morgonrapport", ""], ["ovr", "Övrigt", "Granskning och okänd"], ["vagar", "Vägar", ""], ["gate", "Grind", ""]];
   var TABKEY = "mila-dash-tab";
   function tabColor(t) { return css(t === "tf" ? "--s2" : t === "ovr" || t === "kod" ? "--s4" : "--s1"); }
   // the Kod tab exists only when the server sends envs.kod
   function shownTabs() { var k = !!(data && data.envs && data.envs.kod); return TABS.filter(function (x) { return x[0] !== "kod" || k; }); }
   function savedTab() { try { var t = sessionStorage.getItem(TABKEY); return TABS.some(function (x) { return x[0] === t; }) ? t : null; } catch (e) { return null; } }
   // a link may name the tab (#flik=tf); the mail's #dag= opens the report; else the last one chosen, else Produktion
-  var hashTab = /[#&]flik=(as|kod|tf|rapport|ovr|gate)\b/.exec(location.hash);
+  var hashTab = /[#&]flik=(as|kod|tf|rapport|ovr|vagar|gate)\b/.exec(location.hash);
   var tab = hashTab ? hashTab[1] : /#dag=/.test(location.hash) ? "rapport" : savedTab() || "as";
   function setTab(t) {
     tab = t; try { sessionStorage.setItem(TABKEY, t); } catch (e) { /* memory only */ }
@@ -224,10 +224,10 @@
       nav.appendChild(b);
     });
   }
-  // keys 1–6 switch tabs (not while typing)
+  // keys 1–7 switch tabs (not while typing)
   addEventListener("keydown", function (ev) {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || !data || /input|textarea/i.test((ev.target && ev.target.tagName) || "")) return;
-    var st = shownTabs(), i = "12345".indexOf(ev.key); if (i < 0 && ev.key === "6") i = 5; if (i >= 0 && i < st.length) setTab(st[i][0]);
+    var st = shownTabs(), i = "1234567".indexOf(ev.key); if (i >= 0 && i < st.length) setTab(st[i][0]);
   });
 
   /** A section: its heading, then its own grid (so dense packing never pulls a card above its heading). */
@@ -246,6 +246,7 @@
     if (tab === "kod" && !envs.kod) tab = "as";
     drawTabs();
     if (tab === "rapport") return reportTab(d.reports);
+    if (tab === "vagar") return vagarTab(d.vagar);
     if (tab === "gate") { gateTab(d.gate); return gatePollSoon(); }
     var e = envs[tab] || {}, name = TABS.filter(function (t) { return t[0] === tab; })[0][2];
     if (tab === "ovr") {
@@ -427,13 +428,14 @@
     tiles(c, [{ v: f0(sum(g.accounts)), l: "Konton totalt", d: split ? envSplit(g.accounts) : "" }, { v: f0(sum(g.new_1d)), l: "Nya, 24 h", d: "7 d: " + f0(sum(g.new_7d)) },
       { v: f0(dau), l: "Aktiva 1 d (DAU)", d: split ? envSplit(g.active_1d) : "" }, { v: f0(wau), l: "Aktiva 7 d (WAU)" },
       { v: f0(mau), l: "Aktiva 30 d (MAU)" }, { v: pct(ratio(dau, mau)), l: "DAU / MAU", d: "WAU/MAU " + pct(ratio(wau, mau)) }]);
-    note(c, "Aktiv = något på servern från kontot (coachtext, avbockat pass, samtycke, support, notisregistrering) från och med dagen kontot kom förbi betalväggen: gratisveckan eller köpet startade, även om det sedan gått ut. Konton som inte startat gratisvecka eller köp räknas inte. Konton totalt och Nya räknar alla konton.");
+    var since = g.active_from ? " Öppnandet räknas från " + g.active_from + " (app 1.8 och senare). Före det, och för äldre appar, räknas bara den som gjorde något i Mila, så de siffrorna är minst så många." : " Appar äldre än 1.8 säger inte när de öppnas; där räknas bara den som gjorde något i Mila.";
+    note(c, "Aktiv = löparen öppnade Mila eller gjorde något i den (frågade coachen, bockade av ett pass, svarade på ett samtycke, skrev till supporten). En telefon som väcks i bakgrunden räknas inte." + since + " Räknas från och med dagen kontot kom förbi betalväggen: gratisveckan eller köpet startade, även om det sedan gått ut. Konton som inte startat gratisvecka eller köp räknas inte. Konton totalt och Nya räknar alla konton.");
     var days = g.daily || [], xs = days.map(function (x) { return x.d; });
     var n = card("Nya konton per dag", xs.length + " dagar", 2), ns = envSeries(days, "new");
     n.appendChild(legend(ns)); n.appendChild(chart(xs, ns, { label: "Nya konton per dag" }));
     var a = card("Aktiva löpare per dag (förbi betalväggen)", xs.length + " dagar", 2), as = envSeries(days, "dau");
     a.appendChild(legend(as, true)); a.appendChild(chart(xs, as, { kind: "line", label: "Aktiva löpare per dag, förbi betalväggen" }));
-    note(a, "Räknar bara konton som startat gratisvecka eller prenumeration den dagen eller tidigare, även om den sedan gått ut. Aktivitet före betalväggen (samtycke, notisregistrering) räknas inte; siffran är samma regel som Aktiva 1 d ovan. Äldre dagar räknas lägre: liggaren sparas 9 dagar, därefter syns bara texter, avbockningar, samtycken och support.");
+    note(a, "Räknar bara konton som startat gratisvecka eller prenumeration den dagen eller tidigare, även om den sedan gått ut. Det löparen gör före betalväggen räknas inte; siffran är samma regel som Aktiva 1 d ovan." + (g.active_from ? " Dagarna före " + g.active_from + " är minst så många." : ""));
     var co = card("Land", "App Store-land, minst 3 per land", 1);
     co.appendChild(hbars((g.countries || []).map(function (x) { return { label: nm(x.c), value: x.n }; }), { label: "Konton per land", lw: 80, color: tabColor(tab) }));
     note(co, "Landet från App Store-kontot vid senaste samtycket, för den här flikens konton. Länder med färre än 3 konton här ligger i Övriga, som bara visas när de är minst 3.");
@@ -443,7 +445,7 @@
       return [x.w, f0(x.n), cell(x.d1), cell(x.d7), cell(x.d30)];
     });
     if (rows.length) table(k, ["Vecka", "Startade", "Dag 1", "Dag 7", "Dag 30"], rows); else k.appendChild(el("p", "empty", "Inga kohorter än."));
-    note(k, "Kontots startvecka; andel med något på servern just den dagen (all aktivitet, även före betalväggen). – = kohorten är inte gammal nog.");
+    note(k, "Kontots startvecka; andel som öppnade Mila eller gjorde något i den just den dagen (även före betalväggen). – = kohorten är inte gammal nog.");
   }
 
   function moneyPanels(m, est) {
@@ -725,6 +727,109 @@
       { v: slots.length ? slots.join(", ") : "Inga", l: "Byggplatser tagna", d: "av 1–4" }, { v: l.ci_wait ? "Ja" : "Nej", l: "ci.wait", d: l.ci_wait ? "grinden väntar på platser" : "" }]);
     note(c, "Läses av grinden själv vid start och var 30:e sekund medan den kör; mellan körningarna visas det senaste den såg.");
   }
+  // ---- Vägar (#503, bygge 49, 2026-12-22, design/anonyma-vagar/README.md): which pages a visit went through, counted without account or id
+  // for runners who said yes, per four weeks and version. Visits, never runners; a number under 5 never reaches the page (null)
+  var PAGES = { "idag": "Idag", "traning-vecka": "Träning: Vecka", "traning-manad": "Träning: Månad", "traning-alla": "Träning: Alla pass", "traning-fasta": "Träning: Fasta pass",
+    "analys-prestation": "Analys: Prestation", "analys-belastning": "Analys: Belastning", "analys-aterhamtning": "Analys: Återhämtning", "analys-kropp": "Analys: Kropp",
+    "lopp": "Lopp", "du": "Du", "du-installningar": "Inställningar och hjälp", "coachen": "Säg till coachen", "pass-planerat": "Planerat pass", "pass-gjort": "Pass i efterhand",
+    "pass-jamfor": "Jämför pass", "styrkeguide": "Styrkeguiden", "lopbandsguide": "Löpbandsguiden", "pass-lagg-till": "Lägg till pass", "rundor": "Rundor", "lopp-sida": "Ett lopps sida",
+    "lopp-register": "Loppregistret", "lopp-lagg-till": "Lägg till lopp", "resultat": "Mina resultat", "milstolpar": "Milstolpar", "mat": "Mat", "mat-veckan": "Veckans mat", "mat-recept": "Ett recept",
+    "skor": "Skor", "lopteknik": "Löpteknik", "kompis": "Löparkompis", "grupp": "Löpargrupp", "om-dig": "Om dig och ditt mål", "minne": "Coachens minne", "prenumeration": "Prenumeration",
+    "kop": "Erbjudandet", "konto": "Konto", "kopplingar": "Klockor och appar", "notiser": "Notiser", "uppfoljningar": "Uppföljningar", "utseende": "Utseende", "enheter": "Enheter", "hjalp": "Hjälp",
+    "support": "Support", "onska": "Önska något", "om": "Om Mila", "annat": "Sida från en nyare app", "ovrigt": "Övrigt", "slut": "Besöket slutade" };
+  var ENTRY = { ikonen: "Från ikonen", notis: "Från en notis", widget: "Widget eller låsskärm", annat: "Annat sätt" };
+  var pg = function (k) { return PAGES[k] || String(k); }, few = function (x) { return x === null ? "färre än 5" : f0(x); };
+  var vagWeeks = 4, vagVer = ["all", ""], vagPage = "idag";
+  function pick(label, options, value, set) {
+    var l = el("label", "pick"), s = el("select"); l.appendChild(el("span", null, label));
+    options.forEach(function (o) { var x = el("option", null, o[1]); x.value = o[0]; if (o[0] === value) x.selected = true; s.appendChild(x); });
+    s.addEventListener("change", function () { set(s.value); render(); }); l.appendChild(s); return l;
+  }
+  function vagarTab(v) {
+    if (!v) return missing(card("Vägar", null, 2));
+    var span = (v.spans || []).filter(function (s) { return num(s.weeks) === vagWeeks; })[0] || {}, versions = span.versions || [];
+    var name = function (k) { return k === "all" ? "Alla versioner" : "Version " + String(k).slice(2); };
+    var shown = vagVer.filter(function (k) { return k === "all" || versions.some(function (x) { return x.v === k; }); });
+    if (!shown.length) shown = ["all"];
+    section("Vägar i appen", "besök, aldrig löpare"); board.classList.add("pair");
+    var c = card("Vad som visas", span.from ? "från " + span.from : "", 4), row = el("div", "picks"), opts = [["all", "Alla versioner"]].concat(versions.map(function (x) { return [x.v, name(x.v)]; }));
+    row.appendChild(pick("Period", [["4", "4 veckor"], ["8", "8 veckor"], ["12", "12 veckor"]], String(vagWeeks), function (x) { vagWeeks = Number(x); }));
+    row.appendChild(pick("Version", opts, shown[0], function (x) { vagVer[0] = x; }));
+    row.appendChild(pick("Bredvid", [["", "Ingen"]].concat(opts), shown[1] || "", function (x) { vagVer[1] = x; }));
+    c.appendChild(row);
+    if (!v.open) c.appendChild(el("p", "warnline", "Räkningen börjar när fler löpare har sagt ja."));
+    note(c, "Bara löpare som sagt ja till Anonym statistik, bara App Store. Räknas per fyra veckor, den pågående perioden med. En version får egna tal först när nog många som sagt ja har den; före det räknas dess besök bara i Alla versioner, och inte alls när versionerna utan egna tal tillsammans har för få. Därför kan talen sjunka en tid när en ny version kommer, utan att Mila används mindre. Talen är besök och ungefärliga: funktionen är öppen, talen är avrundade till närmaste femtal, och antal under 5 visas som färre än 5 och slås ihop med Övrigt.");
+    var sets = shown.map(function (k) { return { name: name(k), d: (k === "all" ? span.all : versions.filter(function (x) { return x.v === k; })[0]) || {} }; }), w = sets.length === 1 ? 4 : 1;
+    if (!sets.some(function (s) { return s.d.visits === null || num(s.d.visits) > 0; })) return;
+    sets.forEach(function (s) {
+      var f = card("Flödet från start", s.name, w);
+      // under 100 the server says only that (visits null)
+      tiles(f, [{ v: s.d.visits === null ? "färre än 100" : f0(s.d.visits), l: "Besök" }]);
+      if (s.d.visits === null) { f.appendChild(el("p", "warnline", "För få besök för att dra slutsatser.")); return; }
+      f.appendChild(flow(s.d.start || []));
+      note(f, "Hur besöket började och de första fyra sidorna. Bredden är antal besök; slut är hur många av dem som slutade vid sidan.");
+    });
+    sets = sets.filter(function (s) { return s.d.visits !== null; });
+    sets.forEach(function (s) {
+      var p = card("Sidorna", s.name, w), steps = s.d.steps || [];
+      var near = function (k, from, to) { var x = steps.filter(function (q) { return q[from] === k && has(q.n) && q[to] !== "ovrigt" && q[to] !== "slut"; })[0]; return x ? pg(x[to]) : "–"; };
+      table(p, ["Sida", "Visningar", "Slutade här", "Under 5 s", "5–30 s", "30 s–2 min", "Över 2 min", "Oftast före", "Oftast efter"], (s.d.pages || []).map(function (x) {
+        return [pg(x.p), few(x.n), x.end === null ? "färre än 5" : f0(x.end) + (has(x.n) && num(x.n) ? " · " + pct(x.end / x.n) : ""), few(x.t1), few(x.t2), few(x.t3), few(x.t4), near(x.p, "b", "a"), near(x.p, "a", "b")]; }));
+    });
+    var names = {}; sets.forEach(function (s) { (s.d.pages || []).forEach(function (x) { if (x.p !== "ovrigt") names[x.p] = 1; }); });
+    var keys = Object.keys(names); if (!keys.length) return; if (!names[vagPage]) vagPage = keys[0];
+    var q = card("Stegen till och från en sida", "", 4), r2 = el("div", "picks");
+    r2.appendChild(pick("Sida", keys.map(function (k) { return [k, pg(k)]; }), vagPage, function (x) { vagPage = x; })); q.appendChild(r2);
+    [["Hit från", "b", "a"], ["Härifrån till", "a", "b"]].forEach(function (d) { sets.forEach(function (s) {
+      var bars = (s.d.steps || []).filter(function (x) { return x[d[1]] === vagPage; }).map(function (x) { return { label: pg(x[d[2]]), value: num(x.n) }; });
+      var a = card(d[0], pg(vagPage) + " · " + s.name, 1); a.appendChild(hbars(bars, { label: d[0], lw: 170, unit: "Steg" }));
+    }); });
+  }
+  /** The visits from how they began through their first four pages: a column per step, a band per way, as wide as its visits. */
+  function flow(rows) {
+    var cols = [{}, {}, {}, {}, {}], links = {}, W = Math.max(940, cardW), top = 26, bar = 10, gap = 8, H = 340;
+    rows = rows.filter(function (r) { return num(r.n) > 0; });
+    if (!rows.length) return el("p", "empty", "Inget än.");
+    var paths = rows.map(function (r) { var p = [r.i, r.s1, r.s2, r.s3, r.s4].filter(Boolean); return { p: p, n: num(r.n), cut: p[p.length - 1] === "ovrigt" }; });
+    // the largest seven of a column by name, the rest together
+    for (var i = 1; i < 5; i++) {
+      var tot = {}; paths.forEach(function (x) { if (x.p[i]) tot[x.p[i]] = (tot[x.p[i]] || 0) + x.n; });
+      var keep = Object.keys(tot).filter(function (k) { return k !== "ovrigt"; }).sort(function (a, b) { return tot[b] - tot[a]; }).slice(0, 7);
+      paths.forEach(function (x) { if (x.p[i] && keep.indexOf(x.p[i]) < 0) x.p[i] = "ovrigt"; });
+    }
+    paths.forEach(function (x) {
+      x.p.forEach(function (k, j) {
+        var n = cols[j][k] = cols[j][k] || { k: k, n: 0, end: 0, i: 0, o: 0 }; n.n += x.n;
+        // a way of fewer than four pages ended on its last one; past the fourth nobody can say here
+        // (rows put together as Övrigt have lost their pages: where they ended is not known)
+        if (j === x.p.length - 1 && j > 0 && j < 4 && !x.cut) n.end += x.n;
+        if (j) { var l = j + "|" + x.p[j - 1] + "|" + k; links[l] = links[l] || { c: j, a: x.p[j - 1], b: k, n: 0 }; links[l].n += x.n; }
+      });
+    });
+    var all = paths.reduce(function (a, x) { return a + x.n; }, 0), most = Math.max.apply(null, cols.map(function (c) { return Object.keys(c).length; }));
+    var scale = (H - top - most * gap) / all, colW = (W - 150) / 4;
+    cols.forEach(function (c, j) {
+      var yy = top; Object.keys(c).map(function (k) { return c[k]; }).sort(function (a, b) { return (a.k === "ovrigt") - (b.k === "ovrigt") || b.n - a.n; })
+        .forEach(function (n) { n.x = j * colW; n.y = yy; n.h = Math.max(2, n.n * scale); yy += n.h + Math.max(gap, 13 - n.h); });
+    });
+    var low = Math.max.apply(null, cols.map(function (c) { return Math.max.apply(null, [0].concat(Object.keys(c).map(function (k) { return c[k].y + Math.max(c[k].h, 13); }))); }));
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + (low + 6), class: "chart", role: "img", "aria-label": "Flödet från start" });
+    ["Start", "Första sidan", "Andra", "Tredje", "Fjärde"].forEach(function (h, j) { var t = sv("text", { x: j * colW, y: 12 }); t.textContent = h; svg.appendChild(t); });
+    Object.keys(links).map(function (k) { return links[k]; }).sort(function (a, b) { return cols[a.c - 1][a.a].y - cols[b.c - 1][b.a].y || cols[a.c][a.b].y - cols[b.c][b.b].y; }).forEach(function (l) {
+      var a = cols[l.c - 1][l.a], b = cols[l.c][l.b], h = Math.max(1, l.n * scale), x0 = a.x + bar, x1 = b.x, y0 = a.y + a.o, y1 = b.y + b.i, m = (x0 + x1) / 2;
+      a.o += h; b.i += h;
+      var path = sv("path", { d: "M" + x0 + " " + y0 + "C" + m + " " + y0 + " " + m + " " + y1 + " " + x1 + " " + y1 + "V" + (y1 + h) + "C" + m + " " + (y1 + h) + " " + m + " " + (y0 + h) + " " + x0 + " " + (y0 + h) + "Z", fill: css("--s1"), "fill-opacity": 0.22, class: "bar" });
+      path.addEventListener("pointermove", function (ev) { showTip(ev, (l.c === 1 ? ENTRY[l.a] || l.a : pg(l.a)) + " till " + pg(l.b), [{ label: "Besök", value: f0(l.n) }]); });
+      path.addEventListener("pointerleave", hideTip); svg.appendChild(path);
+    });
+    cols.forEach(function (c, j) { Object.keys(c).forEach(function (k) {
+      var n = c[k]; svg.appendChild(sv("rect", { x: n.x, y: n.y, width: bar, height: n.h, rx: 2, fill: css(k === "ovrigt" ? "--s4" : "--s1") }));
+      var t = sv("text", { x: n.x + bar + 4, y: n.y + Math.min(n.h / 2 + 4, 11) }); t.textContent = (j ? pg(k) : ENTRY[k] || k) + " " + f0(n.n) + (n.end ? " · slut " + f0(n.end) : ""); t.style.fill = css("--ink"); svg.appendChild(t);
+    }); });
+    // narrower than the names need: scrolled sideways, never squeezed
+    var wrap = el("div", "tw"); if (W > cardW) svg.style.width = W + "px"; wrap.appendChild(svg); return wrap;
+  }
+
   function gateTab(g) {
     if (!g) return missing(card("Grind", null, 2));
     var runs = g.runs || [], live = runs.filter(function (r) { return r.status === "running" && !stale(r); }), silent = runs.filter(stale);

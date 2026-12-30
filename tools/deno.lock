@@ -9,6 +9,7 @@
     "npm:@anthropic-ai/sdk@0.80.0": "0.80.0",
     "npm:@electric-sql/pglite@0.2.17": "0.2.17",
     "npm:@mapbox/vector-tile@1.3.1": "1.3.1",
+    "npm:@noble/curves@2.4.0": "2.4.0",
     "npm:@resvg/resvg-wasm@2.6.2": "2.6.2",
     "npm:@supabase/supabase-js@2.117.3": "2.117.3",
     "npm:pbf@3.3.0": "3.3.0",
@@ -53,6 +54,15 @@
       "dependencies": [
         "@mapbox/point-geometry"
       ]
+    },
+    "@noble/curves@2.4.0": {
+      "integrity": "sha512-P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==",
+      "dependencies": [
+        "@noble/hashes"
+      ]
+    },
+    "@noble/hashes@2.4.0": {
+      "integrity": "sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA=="
     },
     "@resvg/resvg-wasm@2.6.2": {
       "integrity": "sha512-FqALmHI8D4o6lk/LRWDnhw95z5eO+eAa6ORjVg09YRR7BkcM6oPHU9uyC0gtQG5vpFLvgpeU4+zEAz2H8APHNw=="

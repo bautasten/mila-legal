@@ -1782,7 +1782,7 @@ const S = {
     hubTail: "banor, datum och höjdprofiler", hubIntro: (n: number) => `${n} lopp ur Milas loppregister. Varje lopp har en egen sida med datum och fakta från arrangören, och bana och höjdprofil när arrangören publicerar dem.`,
     hubNext: (d: string, n: string) => `Närmast på tur: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Höjdmetrarna varierar från ${lo} till ${hi}.`,
     hubMore: "Fler sätt att hitta lopp", hubDesc: (name: string, n: number) => `${name}: ${n} lopp med datum, distans och arrangörens fakta, och bana och höjdprofil där de finns. Få din tempoplan i Mila.`,
-    guidesCrumb: "Guider",
+    guidesCrumb: "Guider", guideEyebrow: "Guide", guideShort: "Kort svar", guidesMore: "Fler guider",
   },
   en: {
     indexDesc: "The races in Mila's race register: date, distance and the organizer's facts, plus course and elevation profile where published. Get your pace plan in Mila.",
@@ -1813,7 +1813,7 @@ const S = {
     hubTail: "courses, dates and elevation profiles", hubIntro: (n: number) => `${n} ${n === 1 ? "race" : "races"} from Mila's race register. Every race has its own page with the date and the organizer's facts, plus the course and elevation profile where the organizer publishes them.`,
     hubNext: (d: string, n: string) => `Next up: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Elevation gain ranges from ${lo} to ${hi} m.`,
     hubMore: "More ways to find races", hubDesc: (name: string, n: number) => `${name}: ${n} races with date, distance and the organizer's facts, plus course and elevation profile where published. Get your pace plan in Mila.`,
-    guidesCrumb: "Guides",
+    guidesCrumb: "Guides", guideEyebrow: "Guide", guideShort: "Short answer", guidesMore: "More guides",
   },
   de: {
     indexDesc: "Die Läufe in Milas Laufregister: Termin, Distanz und Angaben des Veranstalters, dazu Strecke und Höhenprofil, wo vorhanden. Dein Pace-Plan in Mila.",
@@ -1844,7 +1844,7 @@ const S = {
     hubTail: "Strecken, Termine und Höhenprofile", hubIntro: (n: number) => `${n} ${n === 1 ? "Lauf" : "Läufe"} aus Milas Laufregister. Jeder Lauf hat eine eigene Seite mit Termin und Angaben des Veranstalters, dazu Strecke und Höhenprofil, wenn der Veranstalter sie veröffentlicht.`,
     hubNext: (d: string, n: string) => `Als Nächstes: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Die Höhenmeter reichen von ${lo} bis ${hi}.`,
     hubMore: "Weitere Wege zu deinem Lauf", hubDesc: (name: string, n: number) => `${name}: ${n} Läufe mit Termin, Distanz und Angaben des Veranstalters, dazu Strecke und Höhenprofil, wo vorhanden. Dein Pace-Plan in Mila.`,
-    guidesCrumb: "Ratgeber",
+    guidesCrumb: "Ratgeber", guideEyebrow: "Ratgeber", guideShort: "Kurz gesagt", guidesMore: "Weitere Ratgeber",
   },
   nb: {
     indexDesc: "Løpene i Milas løpsregister: dato, distanse og arrangørens fakta, og løype og høydeprofil der de finnes. Velg løpet ditt og få tempoplanen din i Mila.",
@@ -1875,7 +1875,7 @@ const S = {
     hubTail: "løyper, datoer og høydeprofiler", hubIntro: (n: number) => `${n} løp fra Milas løpsregister. Hvert løp har en egen side med dato og fakta fra arrangøren, og løype og høydeprofil når arrangøren publiserer dem.`,
     hubNext: (d: string, n: string) => `Nærmest for tur: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Høydemeterne varierer fra ${lo} til ${hi}.`,
     hubMore: "Flere måter å finne løp på", hubDesc: (name: string, n: number) => `${name}: ${n} løp med dato, distanse og arrangørens fakta, og løype og høydeprofil der de finnes. Få tempoplanen din i Mila.`,
-    guidesCrumb: "Guider",
+    guidesCrumb: "Guider", guideEyebrow: "Guide", guideShort: "Kort svar", guidesMore: "Flere guider",
   },
   da: {
     indexDesc: "Løbene i Milas løbskalender: dato, distance og arrangørens fakta, og rute og højdeprofil, hvor de findes. Vælg dit løb, og få din tempoplan i Mila.",
@@ -1906,7 +1906,7 @@ const S = {
     hubTail: "ruter, datoer og højdeprofiler", hubIntro: (n: number) => `${n} løb fra Milas løbskalender. Hvert løb har sin egen side med dato og fakta fra arrangøren, og rute og højdeprofil, når arrangøren offentliggør dem.`,
     hubNext: (d: string, n: string) => `Næste løb: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Højdemeterne går fra ${lo} til ${hi}.`,
     hubMore: "Flere måder at finde løb på", hubDesc: (name: string, n: number) => `${name}: ${n} løb med dato, distance og arrangørens fakta, og rute og højdeprofil, hvor de findes. Få din tempoplan i Mila.`,
-    guidesCrumb: "Guides",
+    guidesCrumb: "Guides", guideEyebrow: "Guide", guideShort: "Kort svar", guidesMore: "Flere guides",
   },
   fi: {
     indexDesc: "Milan kisakalenterin kisat: päivä, matka ja järjestäjän tiedot sekä reitti ja korkeusprofiili, kun ne ovat saatavilla. Hae vauhtisuunnitelmasi Milasta.",
@@ -1937,7 +1937,7 @@ const S = {
     hubTail: "reitit, päivät ja korkeusprofiilit", hubIntro: (n: number) => `${n} ${n === 1 ? "kisa" : "kisaa"} Milan kisakalenterista. Jokaisella kisalla on oma sivu, jossa on päivä ja järjestäjän tiedot sekä reitti ja korkeusprofiili, kun järjestäjä julkaisee ne.`,
     hubNext: (d: string, n: string) => `Seuraavana vuorossa: ${n}, ${d}.`, hubClimb: (lo: string, hi: string) => `Nousua on ${lo}–${hi} m.`,
     hubMore: "Lisää tapoja löytää kisoja", hubDesc: (name: string, n: number) => `${name}: ${n} kisaa – päivä, matka ja järjestäjän tiedot sekä reitti ja korkeusprofiili, kun ne ovat saatavilla. Hae vauhtisuunnitelmasi Milasta.`,
-    guidesCrumb: "Oppaat",
+    guidesCrumb: "Oppaat", guideEyebrow: "Opas", guideShort: "Lyhyt vastaus", guidesMore: "Lisää oppaita",
   },
   fr: {
     indexDesc: "Les courses du calendrier de Mila : date, distance et infos de l’organisateur, avec parcours et profil d’altitude s’ils existent. Ton plan d’allure dans Mila.",
@@ -1968,7 +1968,7 @@ const S = {
     hubTail: "parcours, dates et profils d’altitude", hubIntro: (n: number) => `${n} ${n === 1 ? "course" : "courses"} du calendrier de Mila. Chaque course a sa propre page avec la date et les informations de l’organisateur, ainsi que le parcours et le profil d’altitude quand l’organisateur les publie.`,
     hubNext: (d: string, n: string) => `Prochaine course : ${n}, le ${d}.`, hubClimb: (lo: string, hi: string) => `Le dénivelé positif va de ${lo} à ${hi} m.`,
     hubMore: "D’autres façons de trouver une course", hubDesc: (name: string, n: number) => `${name} : ${n} courses avec date, distance et infos de l’organisateur, avec parcours et profil d’altitude s’ils existent. Ton plan d’allure dans Mila.`,
-    guidesCrumb: "Guides",
+    guidesCrumb: "Guides", guideEyebrow: "Guide", guideShort: "En bref", guidesMore: "D’autres guides",
   },
   es: {
     indexDesc: "Las carreras del calendario de Mila: fecha, distancia y datos del organizador, y recorrido y perfil de altitud si existen. Tu plan de ritmo en Mila.",
@@ -1999,7 +1999,7 @@ const S = {
     hubTail: "recorridos, fechas y perfiles de altitud", hubIntro: (n: number) => `${n} ${n === 1 ? "carrera" : "carreras"} del calendario de Mila. Cada carrera tiene su propia página con la fecha y los datos del organizador, y el recorrido y el perfil de altitud cuando el organizador los publica.`,
     hubNext: (d: string, n: string) => `La próxima: ${n}, el ${d}.`, hubClimb: (lo: string, hi: string) => `El desnivel positivo va de ${lo} a ${hi} m.`,
     hubMore: "Más formas de buscar carreras", hubDesc: (name: string, n: number) => `${name}: ${n} carreras con fecha, distancia y datos del organizador, y recorrido y perfil de altitud si existen. Tu plan de ritmo en Mila.`,
-    guidesCrumb: "Guías",
+    guidesCrumb: "Guías", guideEyebrow: "Guía", guideShort: "Respuesta breve", guidesMore: "Más guías",
   },
 };
 
@@ -2270,9 +2270,11 @@ export function faqSection(r: Race, lang: Lang, today: string): { html: string; 
 
 // ---- guides (drafts until Patrik approves them: only entries with "approved": true are ever rendered)
 
-export type GuideBlock = { h?: string; p?: string; ul?: string[] };
-export type GuideText = { title: string; description: string; blocks: GuideBlock[] };
-export type Guide = { approved: boolean; slug: Partial<Record<Lang, string>>; updated?: string } & Partial<Record<Lang, GuideText>>;
+/** One part of a guide. A plain guide has headings, paragraphs and lists of strings; the rest is the illustrated guides' (guider-sex). */
+export type GuideBlock = { h?: string; p?: string; ul?: (string | GuideItem)[]; steps?: (string | GuideItem)[]; cards?: GuideItem[]; care?: GuideCare[]; fig?: GuideFig; links?: GuideLink[] };
+/** `short`: the short answer an illustrated guide opens with. */
+export type GuideText = { title: string; description: string; short?: string; blocks: GuideBlock[] };
+export type Guide = { approved: boolean; art?: GuideArt; slug: Partial<Record<Lang, string>>; updated?: string } & Partial<Record<Lang, GuideText>>;
 const GUIDE_DIR: Record<Lang, string> = { sv: "guider", en: "en/guides", de: "de/ratgeber", nb: "nb/guider", da: "da/guides", fi: "fi/oppaat", fr: "fr/guides", es: "es/guias" };
 export const guidePath = (lang: Lang, slug: string) => `${GUIDE_DIR[lang]}/${slug}/`;
 /** The languages a guide can be published in: approved, with a text and a valid slug. */
@@ -2281,16 +2283,149 @@ export const guideLangs = (g: Guide): Lang[] => (g.approved === true ? LANGS.fil
 export function guidePage(g: Guide, lang: Lang, ctx: Ctx): string {
   const t = T[lang], doc = g[lang]!, path = guidePath(lang, g.slug[lang]!), langs = guideLangs(g);
   const alternates = Object.fromEntries(langs.map((l) => [l, guidePath(l, g.slug[l]!)])) as Partial<Record<Lang, string>>;
-  const body = doc.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${b.p ? `<p>${esc(b.p)}</p>` : ""}${b.ul?.length ? `<ul>${b.ul.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`).join("");
+  const body = doc.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${b.p ? `<p>${esc(b.p)}</p>` : ""}${b.ul?.length ? `<ul>${b.ul.map((x) => `<li>${esc(typeof x === "string" ? x : `${x.b} ${x.t}`)}</li>`).join("")}</ul>` : ""}`).join("");
   const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p>${storeCta(path, lang, ctx, "guide")}<p class="brandline">${esc(t.brandLine)}</p></div>`;
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: doc.title, description: doc.description, inLanguage: lang, url: abs(path),
     ...(g.updated && isDay(g.updated) ? { dateModified: g.updated } : {}), image: [ctx.ogImage(null, lang).image],
     author: { "@type": "Organization", name: "Mila", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "Mila", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } } },
     crumbsLd([{ name: t.home, path: L[lang].home }, { name: S[lang].guidesCrumb, path }, { name: doc.title, path }])];
-  return frame({ lang, path, title: `${doc.title} | Mila`, description: doc.description, css: ctx.css, today: ctx.today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "guide" : null,
-    og: { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: `<article class="prose"><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}${body}</article>${cta}`,
+  const drawn = g.art && GUIDE_ARTS.includes(g.art) ? illustratedGuide(g as Guide & { art: GuideArt }, lang, ctx, path) : null;
+  return frame({ lang, path, title: `${doc.title} | Mila`, description: doc.description, css: ctx.css + (drawn ? minCss(GUIDE_CSS) : ""), today: ctx.today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "guide" : null,
+    og: { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: drawn ? `${drawn}${cta}` : `<article class="prose"><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}${body}</article>${cta}`,
     crumbs: [{ name: t.home, path: L[lang].home }, { name: doc.title }] });
 }
+
+// ---- guider-sex (2026-12-29, #648): the illustrated guides. The owner read six new guides and asked for "snygga sidor med grafik" in every
+// language. A guide with an `art` gets a page of its own kind: a drawn scene in the backdrops' dawn, the short answer first, and figures that
+// show what the text says. Every word a reader meets comes from the guide's own text in race_pages_guides.json; the code draws, never tells.
+// Session colours are the app's (easy navy, long teal, quality ember). A guide without `art` renders exactly as before.
+
+export const GUIDE_ARTS = ["knee", "back", "missed", "sleep", "work", "easy"] as const;
+export type GuideArt = typeof GUIDE_ARTS[number];
+/** A line with its own bold lead; `c` a session colour, `i` a small icon. */
+export type GuideItem = { b: string; t: string; c?: "easy" | "long" | "quality" | "rest"; i?: GuideIcon };
+/** Where to turn, calmest first in `lvl`: 1 when it does not pass, 2 soon, 3 at once. */
+export type GuideCare = { b: string; t?: string; ul?: string[]; lvl: 1 | 2 | 3 };
+/** One day of a drawn week: easy, quality, long, rest, missed, busy (work), the same made too long (+), moved here (*). */
+export type GuideDay = "e" | "q" | "l" | "r" | "m" | "b" | "l+" | "e+" | "q*" | "l*" | "e*" | "r*";
+/** `alt`: a drawing's spoken words. Bars and speech bubbles are real text on the page and need none. */
+export type GuideFig = { cap?: string } & (
+  | { k: "knee"; alt: string; items: GuideItem[] }
+  | { k: "pain"; alt: string; lo: string; hi: string; mark: string; items: GuideItem[] }
+  | { k: "bars"; max: number; rows: { l: string; v: string; a: number; b?: number; c?: GuideItem["c"] }[] }
+  | { k: "weeks"; alt: string; rows: { b: string; t: string; days: GuideDay[] }[]; legend: { d: GuideDay; t: string }[] }
+  | { k: "talk"; items: { q: string; b: string; t: string }[] });
+export type GuideLink = { t: string; u: string };
+
+const n1 = (x: number) => String(Math.round(x * 10) / 10);
+/** A spruce, as in the backdrops: four soft tiers on a short trunk. */
+function spruce(x: number, y: number, h: number, fill: string): string {
+  const w = h * 0.36, tier = (top: number, bottom: number, half: number) => `M${n1(x)} ${n1(y - h * top)}L${n1(x + w * half)} ${n1(y - h * bottom)}Q${n1(x)} ${n1(y - h * bottom - h * 0.05)} ${n1(x - w * half)} ${n1(y - h * bottom)}Z`;
+  return `<path fill="${fill}" d="${tier(1, 0.62, 0.26)}${tier(0.8, 0.4, 0.36)}${tier(0.6, 0.2, 0.44)}${tier(0.42, 0.04, 0.5)}M${n1(x - h * 0.02)} ${n1(y - h * 0.06)}h${n1(h * 0.04)}v${n1(h * 0.08)}h${n1(-h * 0.04)}Z"/>`;
+}
+/** A runner in one colour, drawn with round strokes, feet at (x, y); `s` is the height in px. */
+function runner(x: number, y: number, s: number, ink: string, accent: string, jog = false): string {
+  return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s / 100})" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="8" d="${jog ? "M-1-49L-7-26L-27-19M-27-19l-3 7" : "M-3-49L-15-28L-37-31M-37-31l-4 6"}"/><path stroke-width="6.5" d="M5-77L-8-63L-14-74"/>
+<path stroke-width="15" stroke="${accent}" d="M5-75L${jog ? 2 : 0}-53"/><path stroke-width="8.5" d="${jog ? "M2-48L14-30L8-4M8-4l10 0" : "M0-48L19-38L13-10M13-10l9 1"}"/><path stroke-width="6.5" d="M7-75L15-58L29-65"/><circle cx="11" cy="-92" r="8.5" fill="${ink}" stroke="none"/></g>`;
+}
+/** The scene of a guide: the backdrops' dawn (their colours, drawn), with one motif that says what the guide is about. Decorative. */
+export function guideScene(art: GuideArt, id: string = art): string {
+  const night = art === "sleep";
+  const sky = night ? [["0", "#16243C"], [".5", "#3A4470"], [".78", "#A07C94"], ["1", "#F0B48E"]] : [["0", "#8F8FB4"], [".42", "#D9A9A4"], ["1", "#FBD3A6"]];
+  const far = night ? ["#5C608F", "#454D7C"] : ["#9193BE", "#7179AC"], wood = night ? ["#2C3E5C", "#1D2F47", "#14263A"] : ["#4C6876", "#33525A", "#25424A"], ground = night ? ["#33475A", "#1B2E3E"] : ["#7D8F63", "#4A654F"];
+  const sun = { knee: [560, 214], back: [452, 236], missed: [360, 214], sleep: [0, 0], work: [570, 200], easy: [170, 220] }[art];
+  const trees = (list: number[][], c: string) => list.map(([x, y, h]) => spruce(x, y, h, c)).join("");
+  const star = [[80, 70, 2.4], [170, 130, 1.8], [250, 56, 2], [330, 120, 2.6], [410, 60, 1.8], [470, 160, 2], [120, 210, 1.8], [290, 210, 1.7], [620, 220, 2], [680, 70, 2.4], [40, 160, 1.7]];
+  const light = night ? `${star.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FBEFD9" opacity=".85"/>`).join("")}<circle cx="560" cy="118" r="92" fill="#FBEFD9" opacity=".07"/><circle cx="560" cy="118" r="66" fill="#FBEFD9" opacity=".08"/><path fill="#FBEFD9" d="M574 74a46 46 0 1 0 28 66a38 38 0 1 1-28-66Z"/>`
+    : `<circle cx="${sun[0]}" cy="${sun[1]}" r="120" fill="#FFF1D2" opacity=".16"/><circle cx="${sun[0]}" cy="${sun[1]}" r="74" fill="#FFF1D2" opacity=".24"/><circle cx="${sun[0]}" cy="${sun[1]}" r="36" fill="#FFF3D8"/>`;
+  const path = `<path fill="url(#${id}-p)" d="M352 352C330 372 420 392 404 424C384 464 250 480 214 560H470C474 500 520 458 500 414C486 384 380 378 372 352Z"/>`;
+  const motif: Record<GuideArt, string> = {
+    // the bent leg of a runner, light around the knee
+    knee: `<g><path fill="#1F3A52" d="M150 0H338C356 84 398 176 430 236C446 268 440 300 420 326C392 366 352 420 326 474L276 456C290 404 312 350 326 304C268 226 190 116 150 0Z"/><path fill="#C2410C" d="M116-4H350C354 26 362 58 372 88C318 118 246 134 186 126C158 86 132 42 116-4Z"/><path fill="#F7EFE4" d="M271 446L333 468L326 492L262 470Z"/><path fill="#C2410C" d="M262 468L328 491C346 506 376 512 404 522C420 528 418 546 402 546H262C246 546 238 532 243 516Z"/><path fill="#F7EFE4" d="M240 534H416C414 548 408 552 398 552H262C248 552 241 546 240 534Z"/></g>
+<g fill="none" stroke="#FFF3D8"><circle cx="396" cy="272" r="34" stroke-width="5"/><circle cx="396" cy="272" r="62" stroke-width="3.4" opacity=".7"/><circle cx="396" cy="272" r="94" stroke-width="2.4" opacity=".42"/></g><circle cx="396" cy="272" r="12" fill="#FFF3D8"/>`,
+    // steps that grow along the path towards the sun
+    back: `${[[288, 520, 4], [330, 478, 6], [386, 444, 8.5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF3D8" opacity=".95"/>`).join("")}${runner(438, 446, 176, "#1F3A52", "#C2410C", true)}`,
+    // a week of seven stones, one of them only an outline
+    missed: `<path d="M56 470C190 404 530 404 664 470" fill="none" stroke="#FFF3D8" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round" opacity=".8"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => { const x = 72 + i * 96, y = 462 - Math.sin((i / 6) * Math.PI) * 44; return i === 2 ? `<circle cx="${n1(x)}" cy="${n1(y)}" r="29" fill="#4A654F" stroke="#FFF3D8" stroke-width="4" stroke-dasharray="9 8"/>` : `<circle cx="${n1(x)}" cy="${n1(y)}" r="${i === 6 ? 36 : 29}" fill="${i === 6 ? "#0E9384" : i === 4 ? "#7A3312" : "#1F3A52"}" stroke="#FFF3D8" stroke-width="4"/>${i < 2 ? `<path d="M${n1(x - 11)} ${n1(y + 1)}l8 8l15-17" fill="none" stroke="#FFF3D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ""}`; }).join("")}`,
+    // a lit window in the night
+    sleep: `<g><path fill="#101E30" d="M112 470V352L206 286L300 352V470Z"/><path fill="#1F3A52" d="M94 362L206 276L318 362L308 374L206 296L104 374Z"/><rect x="172" y="368" width="68" height="62" rx="5" fill="#F6C177"/><path d="M206 368v62M172 399h68" stroke="#101E30" stroke-width="5"/><path fill="#F6C177" opacity=".14" d="M172 430H240L300 540H112Z"/></g>`,
+    // a calendar where one day's run moves over
+    work: `<g><rect x="170" y="118" width="380" height="316" rx="26" fill="#FFFDF9"/><path fill="#1F3A52" d="M196 118H524A26 26 0 0 1 550 144V186H170V144A26 26 0 0 1 196 118Z"/><g fill="#FFF3D8"><rect x="236" y="96" width="14" height="46" rx="7"/><rect x="470" y="96" width="14" height="46" rx="7"/></g>
+${[0, 1, 2, 3].map((c) => [0, 1, 2].map((r) => `<rect x="${196 + c * 86}" y="${210 + r * 70}" width="70" height="54" rx="12" fill="#F3EDE7"/>`).join("")).join("")}<rect x="196" y="210" width="70" height="54" rx="12" fill="#1F3A52"/><rect x="368" y="210" width="70" height="54" rx="12" fill="#7A3312"/><rect x="282" y="280" width="70" height="54" rx="12" fill="none" stroke="#0E9384" stroke-width="4" stroke-dasharray="8 7"/><rect x="454" y="350" width="70" height="54" rx="12" fill="#0E9384"/><path d="M330 300C400 262 470 284 487 336" fill="none" stroke="#0E9384" stroke-width="5" stroke-linecap="round"/><path d="M474 326l14 13l9-17" fill="none" stroke="#0E9384" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    // two who can still talk
+    easy: `${runner(300, 474, 178, "#1F3A52", "#C2410C", true)}${runner(432, 486, 186, "#25424A", "#0E9384", true)}<path fill="#FFFDF9" d="M372 110H598A26 26 0 0 1 624 136V206A26 26 0 0 1 598 232H498L462 268L464 232H372A26 26 0 0 1 346 206V136A26 26 0 0 1 372 110Z"/><path d="M380 150H586M380 176H590M380 202H508" stroke="#C2410C" stroke-width="9" stroke-linecap="round" opacity=".85"/>`,
+  };
+  return `<svg class="gscene" viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${sky.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${ground[0]}"/><stop offset="1" stop-color="${ground[1]}"/></linearGradient><linearGradient id="${id}-p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${night ? "#8C7B86" : "#E8C6A4"}"/><stop offset="1" stop-color="${night ? "#4C5566" : "#B98D70"}"/></linearGradient><linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FBE7D3" stop-opacity="0"/><stop offset=".6" stop-color="#FBE7D3" stop-opacity="${night ? ".16" : ".5"}"/><stop offset="1" stop-color="#FBE7D3" stop-opacity="0"/></linearGradient></defs>
+<rect width="720" height="560" fill="url(#${id}-s)"/>${light}
+<path fill="${far[0]}" d="M0 250C90 214 170 232 250 252C330 224 440 212 530 238C600 218 670 224 720 214V400H0Z"/><path fill="${far[1]}" d="M0 296C110 262 210 282 320 294C430 262 560 276 720 262V400H0Z"/>
+${trees([[24, 372, 120], [70, 370, 92], [118, 374, 128], [168, 368, 84], [222, 372, 108], [276, 368, 76], [330, 366, 66], [398, 366, 72], [446, 370, 98], [500, 372, 120], [548, 368, 88], [600, 374, 132], [650, 370, 104], [700, 374, 140]], wood[0])}
+<rect y="290" width="720" height="130" fill="url(#${id}-f)"/><path fill="url(#${id}-g)" d="M0 372C140 346 280 348 366 354C470 344 600 352 720 366V560H0Z"/>${path}
+${trees([[36, 446, 236], [676, 440, 224]], wood[1])}${trees([[-10, 520, 260], [732, 516, 250]], wood[2])}${motif[art]}</svg>`;
+}
+
+export const GUIDE_ICONS = { sun: `<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>`, hill: `<path d="M2 19L9 7l4 6l3-4l6 10Z"/>`,
+  wind: `<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>`, ground: `<path d="M3 15c3-3 5 0 8-2s6 1 10-2M3 20c3-3 5 0 8-2s6 1 10-2"/><path d="M8 8v2M13 6v2M17 7v1"/>`, moon: `<path d="M19 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9 10.5Z"/>`,
+  way: `<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>`, clock: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>`, shirt: `<path d="M8 4L3 7l2 4l2-1v10h10V10l2 1l2-4l-5-3a4 4 0 0 1-8 0Z"/>`,
+  dist: `<path d="M3 12h18M3 8v8M21 8v8M9 10.5v3M15 10.5v3"/>`, bed: `<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.5 12.5h.01"/>` } as const;
+export type GuideIcon = keyof typeof GUIDE_ICONS;
+const guideIcon = (i: GuideIcon) => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${GUIDE_ICONS[i]}</svg>`;
+
+/** The knee from the front (the runner's right leg, so its outer side is to the left): 1 at the kneecap, 2 on the outer side. */
+const KNEE_SVG = `<svg viewBox="0 0 260 320" aria-hidden="true" focusable="false"><defs><clipPath id="gk"><rect width="260" height="320" rx="14"/></clipPath></defs><g clip-path="url(#gk)"><rect width="260" height="320" fill="#F3EDE7"/><path fill="#E3C3A8" d="M66-6H196C196 50 186 96 184 128C194 150 194 178 184 198C188 240 178 290 174 326H92C86 290 74 240 80 198C68 178 68 150 78 128C74 96 66 50 66-6Z"/><path fill="#1F3A52" d="M56-6H206C205 14 203 30 201 44C158 56 102 56 61 44C58 30 56 14 56-6Z"/>
+<ellipse cx="131" cy="160" rx="27" ry="32" fill="#F3DDC9" stroke="#C99F80" stroke-width="2.5"/><path d="M116 194C119 214 121 226 122 244M146 194C143 214 141 226 140 244" stroke="#C99F80" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M83 60C84 96 86 130 82 160C80 182 84 200 92 214" stroke="#C2410C" stroke-width="9" fill="none" stroke-linecap="round" opacity=".45"/></g>
+<circle cx="131" cy="160" r="46" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="5 6"/>${[[131, 160, 1], [80, 164, 2]].map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="15" fill="#C2410C" stroke="#FBF9F5" stroke-width="3"/><text x="${x}" y="${Number(y) + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif">${n}</text>`).join("")}</svg>`;
+
+const DAY_KIND = { e: "easy", q: "quality", l: "long", r: "rest", m: "missed", b: "busy" } as const;
+const dayMark = (d: GuideDay) => `<i class="gd ${DAY_KIND[d[0] as keyof typeof DAY_KIND]}${d[1] === "+" ? " more" : d[1] === "*" ? " moved" : ""}"></i>`;
+/** Monday to Sunday, as short as the language writes it. */
+const weekDays = (lang: Lang) => [1, 2, 3, 4, 5, 6, 7].map((d) => new Date(Date.UTC(2024, 0, d)).toLocaleDateString(LOCALE[lang], { weekday: "short", timeZone: "UTC" }).replace(/\.$/, ""));
+export function guideFigure(f: GuideFig, lang: Lang): string {
+  const item = (x: { b: string; t: string }) => `<b>${esc(x.b)}</b>${x.t ? `<span>${esc(x.t)}</span>` : ""}`;
+  const cap = f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : "", draw = (cls: string, alt: string, html: string) => `<div class="${cls}" role="img" aria-label="${esc(alt)}">${html}</div>`;
+  let body = "";
+  if (f.k === "knee") body = `<div class="gkn">${draw("gknee", f.alt, KNEE_SVG)}<ol>${f.items.map((x) => `<li>${item(x)}</li>`).join("")}</ol></div>`;
+  if (f.k === "pain") body = `${draw("gpain", f.alt, `<div class="gscale">${Array.from({ length: 11 }, (_, i) => `<i${i <= 2 ? ' class="ok"' : ""}>${i}</i>`).join("")}</div><p><span>${esc(f.lo)}</span><b>${esc(f.mark)}</b><span>${esc(f.hi)}</span></p>`)}<ol class="gthree">${f.items.map((x) => `<li>${item(x)}</li>`).join("")}</ol>`;
+  if (f.k === "bars") body = `<dl class="gbars">${f.rows.map((r) => `<div><dt>${esc(r.l)}</dt><dd><span class="gbar"><i class="${r.c ?? "easy"}" style="width:${n1((r.a / f.max) * 100)}%"></i>${r.b ? `<i class="${r.c ?? "easy"} to" style="width:${n1(((r.b - r.a) / f.max) * 100)}%"></i>` : ""}</span><b>${esc(r.v)}</b></dd></div>`).join("")}</dl>`;
+  if (f.k === "weeks") body = `${f.rows.map((r) => `<div class="gweek"><p>${item(r)}</p><div class="gdays" aria-hidden="true">${r.days.map((d, i) => `<span>${dayMark(d)}<small>${esc(weekDays(lang)[i])}</small></span>`).join("")}</div></div>`).join("")}<p class="sr">${esc(f.alt)}</p><ul class="gleg">${f.legend.map((x) => `<li>${dayMark(x.d)}${esc(x.t)}</li>`).join("")}</ul>`;
+  if (f.k === "talk") body = `<ol class="gtalk">${f.items.map((x) => `<li><q>${esc(x.q)}</q><p>${item(x)}</p></li>`).join("")}</ol>`;
+  return `<figure class="gf ${f.k}">${body}${cap}</figure>`;
+}
+/** One part of an illustrated guide under its heading: words, cards, steps, a figure, where to turn, the sources. */
+function guidePart(b: GuideBlock, lang: Lang): string {
+  const lead = (x: string | GuideItem) => typeof x === "string" ? esc(x) : `<b>${esc(x.b)}</b> ${esc(x.t)}`;
+  return `${b.p ? `<p>${esc(b.p)}</p>` : ""}${b.fig ? guideFigure(b.fig, lang) : ""}${b.ul?.length ? `<ul>${b.ul.map((x) => `<li>${lead(x)}</li>`).join("")}</ul>` : ""}${b.steps?.length ? `<ol class="gsteps">${b.steps.map((x) => `<li>${lead(x)}</li>`).join("")}</ol>` : ""}${
+    b.cards?.length ? `<ul class="gcards">${b.cards.map((x) => `<li${x.c ? ` class="${x.c}"` : ""}>${x.i ? guideIcon(x.i) : ""}<b>${esc(x.b)}</b>${x.t ? `<span>${esc(x.t)}</span>` : ""}</li>`).join("")}</ul>` : ""}${
+    b.care?.length ? `<div class="gcare">${b.care.map((x) => `<div class="l${x.lvl}"><h3>${esc(x.b)}</h3>${x.t ? `<p>${esc(x.t)}</p>` : ""}${x.ul?.length ? `<ul>${x.ul.map((y) => `<li>${esc(y)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>` : ""}${
+    b.links?.length ? `<ul class="gsrc">${b.links.map((x) => `<li><a href="${esc(x.u)}" rel="noopener">${esc(x.t)}</a></li>`).join("")}</ul>` : ""}`;
+}
+/** The illustrated guide's article: scene and title, the short answer, one section per heading, then the other illustrated guides. */
+function illustratedGuide(g: Guide & { art: GuideArt }, lang: Lang, ctx: Ctx, path: string): string {
+  const doc = g[lang]!, s = S[lang], parts: { h?: string; html: string }[] = [];
+  for (const b of doc.blocks) { if (b.h || !parts.length) parts.push({ h: b.h, html: "" }); parts.at(-1)!.html += guidePart(b, lang); }
+  const others = (ctx.guides ?? []).filter((x): x is Guide & { art: GuideArt } => !!x.art && x !== g && x.slug[lang] !== g.slug[lang] && guideLangs(x).includes(lang));
+  return `<article class="guide"><div class="ghero"><div class="gtop"><p class="eyebrow">${esc(s.guideEyebrow)}</p><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}</div><div class="gpic">${guideScene(g.art)}</div>${doc.short ? `<div class="gshort"><h2>${esc(s.guideShort)}</h2><p>${esc(doc.short)}</p></div>` : ""}</div>${
+    parts.map((x) => `<section>${x.h ? `<h2>${esc(x.h)}</h2>` : ""}<div class="gbody">${x.html}</div></section>`).join("")}</article>${
+    others.length ? `<section class="gmore" aria-labelledby="h-more"><h2 id="h-more">${esc(s.guidesMore)}</h2><ul>${others.map((x) => `<li><a href="${esc(rel(path, guidePath(lang, x.slug[lang]!)))}">${guideScene(x.art, `m-${x.art}`)}<span>${esc(x[lang]!.title)}</span></a></li>`).join("")}</ul></section>` : ""}`;
+}
+/** The illustrated guides' own look (inlined after the race pages' rules, in those pages only). */
+export const GUIDE_CSS = `.ghero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px) clamp(28px,4vw,64px);padding:clamp(20px,3vw,44px) 0 clamp(40px,5vw,72px)}.gtop{align-self:end}.gtop h1{font-size:clamp(42px,5.6vw,74px);line-height:.96;margin:16px 0 10px;hyphens:manual}.gpic{grid-row:1/span 2;grid-column:2;align-self:center}
+.gscene{display:block;width:100%;height:auto;aspect-ratio:9/7;border-radius:var(--radius)}.gshort{align-self:start;background:var(--tile);border-radius:var(--radius);padding:clamp(20px,2.4vw,30px)}.gshort h2{font-size:24px;margin:0 0 8px}.gshort p{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--ink)}
+.guide>section{display:grid;grid-template-columns:4fr 8fr;gap:18px clamp(28px,4vw,64px);padding:clamp(36px,4.6vw,64px) 0}.guide>section>h2{font-size:clamp(30px,3.2vw,42px);line-height:1.02;margin:0}.gbody{min-width:0}.gbody>:first-child{margin-top:0}.gbody>:last-child{margin-bottom:0}.gbody>p{max-width:40em;color:var(--ink2);margin:0 0 18px}.gbody>ul:not([class]){max-width:40em;margin:0 0 18px;padding-left:1.2em}.gbody>ul:not([class]) li{margin:0 0 8px}.gbody b{color:var(--ink)}
+.gf{margin:6px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.4vw,32px)}.gf ol,.gsteps,.gcards,.gsrc,.gleg,.gmore ul{list-style:none;margin:0;padding:0}.gf figcaption{margin-top:18px}.gf li b,.gcards b,.gweek b{display:block;font-family:var(--display);font-weight:700;font-size:23px;line-height:1.12;color:var(--ink)}.gf li span,.gcards span,.gweek span{display:block;margin-top:4px;color:var(--ink2);font-size:16px;line-height:1.5}
+.gkn{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:clamp(20px,3vw,40px);align-items:center}.gknee svg{display:block;width:100%;height:auto}.gkn ol,.gsteps{counter-reset:n}.gkn li{counter-increment:n;position:relative;padding-left:44px}.gkn li+li{margin-top:24px}.gkn li::before,.gsteps li::before{content:counter(n);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font:700 18px/30px var(--display);text-align:center}
+.gscale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.gscale i{font:700 clamp(17px,2.2vw,24px)/1 var(--display);text-align:center;padding:14px 0;border-radius:8px;background:var(--tile);color:var(--muted)}.gscale .ok{background:var(--accent);color:#fff}.gpain p{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;font-size:14px;color:var(--muted)}.gpain p b{order:-1;color:var(--accent)}.gpain p span:first-child{display:none}.gthree{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px!important}.gthree li{border-top:3px solid var(--accent);padding-top:12px}
+.gbars{margin:0;display:grid;gap:18px}.gbars dt{color:var(--ink2);font-size:16px;margin-bottom:6px}.gbars dd{margin:0;display:flex;align-items:center;gap:14px}.gbars dd b{flex:0 0 5.2em;font:700 26px/1 var(--display);white-space:nowrap}.gbar{flex:1;display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--tile)}.gbar i{display:block;height:100%}.easy{--k:#1F3A52}.long{--k:#0E9384}.quality{--k:#7A3312}.rest{--k:#8C8578}.gbar i{background:var(--k)}.gbar .to{opacity:.45}
+.gweek{display:grid;grid-template-columns:minmax(0,5fr) 7fr;gap:12px 28px;align-items:center}.gweek+.gweek{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}.gweek p{margin:0}.gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,.7vw,8px);align-items:end}.gdays span{margin:0;text-align:center}.gdays small{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+.gd{display:block;border-radius:8px;height:34px;background:var(--k)}.gd.quality{height:48px}.gd.long{height:66px}.gd.long.more{height:104px}.gd.easy.more{height:66px}.gd.rest{--k:var(--tile);height:10px}.gd.missed{background:none;border:2px dashed var(--field)}.gd.busy{height:34px;background:repeating-linear-gradient(135deg,var(--tile) 0 6px,#D9D0C6 6px 12px)}.gd.moved{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--orange)}.gleg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px!important;font-size:14px;color:var(--ink2)}.gleg li{display:flex;align-items:center;gap:8px}.gleg .gd{width:18px;height:18px!important;border-radius:5px}
+.gtalk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gtalk li{display:flex;flex-direction:column}.gtalk q{flex:1;position:relative;quotes:none;background:var(--accent);color:#fff;border-radius:var(--radius);padding:18px 18px 20px;font-size:17px;line-height:1.45;margin-bottom:22px}.gtalk q::after{content:"";position:absolute;left:26px;bottom:-13px;border:7px solid transparent;border-top-color:inherit;border-left-color:inherit;color:var(--accent);border-top-color:currentColor;border-left-color:currentColor}.gtalk li:nth-child(2) q{background:#4F6B80}.gtalk li:nth-child(2) q::after{color:#4F6B80}.gtalk li:nth-child(3) q{background:#7A3312}.gtalk li:nth-child(3) q::after{color:#7A3312}.gtalk p{margin:0}
+.gsteps{margin:4px 0 22px!important;max-width:42em}.gsteps li{counter-increment:n;position:relative;padding:0 0 22px 50px;color:var(--ink2)}.gsteps li::before{background:var(--accent)}.gsteps li::after{content:"";position:absolute;left:14px;top:34px;bottom:5px;width:2px;background:var(--line)}.gsteps li:last-child{padding-bottom:0}.gsteps li:last-child::after{display:none}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:4px 0 22px!important}.gcards:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}.gcards li{background:var(--surface);border:1px solid var(--line);border-radius:var(--inner);padding:18px 20px 20px}.gcards li[class]{border-top:5px solid var(--k)}.gi{display:block;width:30px;height:30px;margin-bottom:12px;fill:none;stroke:var(--orange);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gcare{display:grid;gap:14px}.gcare>div{border-radius:var(--inner);padding:20px 24px;background:var(--surface);border:1px solid var(--line)}.gcare>.l2{background:var(--tile);border-color:transparent}.gcare>.l3{background:var(--orange);border-color:transparent;color:#fff}.gcare>.l3 p{color:#fff}.gcare h3{margin:0 0 6px;font-size:25px}.gcare p{margin:0;color:var(--ink2)}.gcare ul{margin:8px 0 0;padding-left:1.2em}.gcare p+ul{margin-top:6px}.gsrc li{border-bottom:1px solid var(--line)}.gsrc a{display:block;padding:12px 0;font-size:16px;text-decoration:none}.gsrc a:hover{text-decoration:underline}
+main>.gmore{padding:clamp(40px,5vw,72px) 0}.gmore h2{font-size:clamp(32px,4vw,44px)}.gmore ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,22px)}.gmore a{display:block;text-decoration:none;color:var(--ink)}.gmore .gscene{aspect-ratio:4/3;border-radius:var(--inner)}.gmore span{display:block;margin-top:12px;font:600 21px/1.15 var(--display)}.gmore a:hover span{color:var(--accent)}
+@media (max-width:900px){.ghero{grid-template-columns:1fr}.gpic{grid-row:auto;grid-column:auto;order:-1}.gpic .gscene{aspect-ratio:16/11}.guide>section{grid-template-columns:1fr}.gmore ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.gcards:has(>li:nth-child(4):last-child){grid-template-columns:1fr}.gthree,.gtalk,.gweek{grid-template-columns:1fr}.gkn{grid-template-columns:1fr}.gknee svg{max-width:210px;margin:0 auto}.gscale{gap:3px}.gscale i{padding:11px 0;border-radius:6px}.gbars dd b{flex-basis:4.4em;font-size:22px}}`;
+
 
 // ---- IndexNow: the key is public by design (the file at the root proves the site owns it); only changed addresses are sent
 

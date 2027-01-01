@@ -1543,7 +1543,9 @@ type Ctx = { today: string; css: string; appStore: string;
    *  titles say the place too, so every title on the site is its own). */
   appId?: string | null; hubs?: Hub[]; titleClash?: Set<string>;
   /** seo round 2, 2026-11-02: the approved guides, linked quietly from the race index in the languages they have. */
-  guides?: Guide[] };
+  guides?: Guide[];
+  /** seo-guider: the guides' scenes the site has as picture files (GUIDE_PICTURES, every size). */
+  guidePics?: Set<GuideArt> };
 
 /** The course drawing, over its map when the race has one (site-calm): the map as the site's own WebP in the same frame, lazy (it is
  *  below the first screen), with the drawing on top; without the image the drawing stands as before. */
@@ -1643,6 +1645,10 @@ export function racePage(r: Race, lang: Lang, ctx: Ctx): string {
   sections.push(faq.html);
   const mine = (ctx.hubs ?? []).filter((h) => h.races.some((x) => x.id === r.id));
   if (mine.length) sections.push(`<section aria-labelledby="h-hubs"><h2 id="h-hubs">${esc(S[lang].seeAlso)}</h2><ul class="hubs">${mine.map((h) => `<li><a href="${esc(rel(path, hubPath(lang, h)))}">${esc(h.name[lang])}</a></li>`).join("")}</ul></section>`);
+  // seo-guider: the guides that suit the race's length (Guide.race), in the languages they have; navigation, so it moves no
+  // lastmod (joined to the section before it: a line break of its own would outlive stripNav and move every race page's)
+  const read = (ctx.guides ?? []).filter((g) => g.race && r.km >= g.race[0] && r.km <= g.race[1] && guideLangs(g).includes(lang));
+  if (read.length) sections[sections.length - 1] += `<section aria-labelledby="h-race-guides"><h2 id="h-race-guides">${esc(S[lang].guidesCrumb)}</h2><ul class="hubs">${read.map((g) => `<li><a href="${esc(rel(path, guidePath(lang, g.slug[lang]!)))}">${esc(g[lang]!.title)}</a></li>`).join("")}</ul></section>`;
   const near = nearby(r, ctx.active, today);
   if (near.length) sections.push(`<section aria-labelledby="h-nearby"><h2 id="h-nearby">${esc(t.nearbyH)}</h2><ul class="list">${near.map((x) => `<li><a href="${esc(rel(path, racePath(lang, ctx.slugs.get(x.id)!)))}">${esc(raceTitle(x, lang))}</a><span>${esc([comingDate(x, today) ? dateShort(x.next_date!, lang) : t.noDateGroup, whereText(x, lang)].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul></section>`);
   const rights = `${L[lang].support}?topic=rights&ref=${encodeURIComponent(abs(path))}#kontakt`;
@@ -2273,8 +2279,11 @@ export function faqSection(r: Race, lang: Lang, today: string): { html: string; 
 /** One part of a guide. A plain guide has headings, paragraphs and lists of strings; the rest is the illustrated guides' (guider-sex). */
 export type GuideBlock = { h?: string; p?: string; ul?: (string | GuideItem)[]; steps?: (string | GuideItem)[]; cards?: GuideItem[]; care?: GuideCare[]; fig?: GuideFig; links?: GuideLink[] };
 /** `short`: the short answer an illustrated guide opens with. */
-export type GuideText = { title: string; description: string; short?: string; blocks: GuideBlock[] };
-export type Guide = { approved: boolean; art?: GuideArt; slug: Partial<Record<Lang, string>>; updated?: string } & Partial<Record<Lang, GuideText>>;
+export type GuideText = { title: string; description: string; short?: string;
+  /** What the guide's picture shows, in words (its alt text, on the page and when it is shared). */
+  alt?: string; blocks: GuideBlock[] };
+/** `race`: the race lengths in km (from, to) whose pages link the guide; left out, no race page does. */
+export type Guide = { approved: boolean; art?: GuideArt; race?: [number, number]; slug: Partial<Record<Lang, string>>; updated?: string } & Partial<Record<Lang, GuideText>>;
 const GUIDE_DIR: Record<Lang, string> = { sv: "guider", en: "en/guides", de: "de/ratgeber", nb: "nb/guider", da: "da/guides", fi: "fi/oppaat", fr: "fr/guides", es: "es/guias" };
 export const guidePath = (lang: Lang, slug: string) => `${GUIDE_DIR[lang]}/${slug}/`;
 /** The languages a guide can be published in: approved, with a text and a valid slug. */
@@ -2285,13 +2294,15 @@ export function guidePage(g: Guide, lang: Lang, ctx: Ctx): string {
   const alternates = Object.fromEntries(langs.map((l) => [l, guidePath(l, g.slug[l]!)])) as Partial<Record<Lang, string>>;
   const body = doc.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${b.p ? `<p>${esc(b.p)}</p>` : ""}${b.ul?.length ? `<ul>${b.ul.map((x) => `<li>${esc(typeof x === "string" ? x : `${x.b} ${x.t}`)}</li>`).join("")}</ul>` : ""}`).join("");
   const cta = `<div class="ctabox"><h2>${esc(t.ctaH)}</h2><p class="sub">${esc(t.ctaText)}</p>${storeCta(path, lang, ctx, "guide")}<p class="brandline">${esc(t.brandLine)}</p></div>`;
+  // the guide's own picture when the site has it, else the one every page shares
+  const pic = g.art && ctx.guidePics?.has(g.art) ? g.art : null;
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: doc.title, description: doc.description, inLanguage: lang, url: abs(path),
-    ...(g.updated && isDay(g.updated) ? { dateModified: g.updated } : {}), image: [ctx.ogImage(null, lang).image],
+    ...(g.updated && isDay(g.updated) ? { dateModified: g.updated } : {}), image: [pic ? abs(guidePicture(pic, "1200.jpg")) : ctx.ogImage(null, lang).image],
     author: { "@type": "Organization", name: "Mila", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "Mila", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } } },
     crumbsLd([{ name: t.home, path: L[lang].home }, { name: S[lang].guidesCrumb, path }, { name: doc.title, path }])];
   const drawn = g.art && GUIDE_ARTS.includes(g.art) ? illustratedGuide(g as Guide & { art: GuideArt }, lang, ctx, path) : null;
   return frame({ lang, path, title: `${doc.title} | Mila`, description: doc.description, css: ctx.css + (drawn ? minCss(GUIDE_CSS) : ""), today: ctx.today, alternates, appId: ctx.appId, motion: ctx.motionJs, besok: ctx.besokJs, langJs: ctx.langJs, band: ctx.pictures ? "guide" : null,
-    og: { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: drawn ? `${drawn}${cta}` : `<article class="prose"><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}${body}</article>${cta}`,
+    og: pic ? { image: abs(guidePicture(pic, "og.jpg")), large: true, alt: doc.alt ?? doc.title } : { ...ctx.ogImage(null, lang), alt: doc.title }, ld, body: drawn ? `${drawn}${cta}` : `<article class="prose"><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}${body}</article>${cta}`,
     crumbs: [{ name: t.home, path: L[lang].home }, { name: doc.title }] });
 }
 
@@ -2300,7 +2311,7 @@ export function guidePage(g: Guide, lang: Lang, ctx: Ctx): string {
 // show what the text says. Every word a reader meets comes from the guide's own text in race_pages_guides.json; the code draws, never tells.
 // Session colours are the app's (easy navy, long teal, quality ember). A guide without `art` renders exactly as before.
 
-export const GUIDE_ARTS = ["knee", "back", "missed", "sleep", "work", "easy"] as const;
+export const GUIDE_ARTS = ["shoes", "food", "carbs", "form", "race", "cold", "knee", "back", "missed", "sleep", "work", "easy"] as const;
 export type GuideArt = typeof GUIDE_ARTS[number];
 /** A line with its own bold lead; `c` a session colour, `i` a small icon. */
 export type GuideItem = { b: string; t: string; c?: "easy" | "long" | "quality" | "rest"; i?: GuideIcon };
@@ -2324,23 +2335,45 @@ function spruce(x: number, y: number, h: number, fill: string): string {
   return `<path fill="${fill}" d="${tier(1, 0.62, 0.26)}${tier(0.8, 0.4, 0.36)}${tier(0.6, 0.2, 0.44)}${tier(0.42, 0.04, 0.5)}M${n1(x - h * 0.02)} ${n1(y - h * 0.06)}h${n1(h * 0.04)}v${n1(h * 0.08)}h${n1(-h * 0.04)}Z"/>`;
 }
 /** A runner in one colour, drawn with round strokes, feet at (x, y); `s` is the height in px. */
-function runner(x: number, y: number, s: number, ink: string, accent: string, jog = false): string {
+function runner(x: number, y: number, s: number, ink: string, accent: string, jog = false, hat = ""): string {
   return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s / 100})" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
 <path stroke-width="8" d="${jog ? "M-1-49L-7-26L-27-19M-27-19l-3 7" : "M-3-49L-15-28L-37-31M-37-31l-4 6"}"/><path stroke-width="6.5" d="M5-77L-8-63L-14-74"/>
-<path stroke-width="15" stroke="${accent}" d="M5-75L${jog ? 2 : 0}-53"/><path stroke-width="8.5" d="${jog ? "M2-48L14-30L8-4M8-4l10 0" : "M0-48L19-38L13-10M13-10l9 1"}"/><path stroke-width="6.5" d="M7-75L15-58L29-65"/><circle cx="11" cy="-92" r="8.5" fill="${ink}" stroke="none"/></g>`;
+<path stroke-width="15" stroke="${accent}" d="M5-75L${jog ? 2 : 0}-53"/><path stroke-width="8.5" d="${jog ? "M2-48L14-30L8-4M8-4l10 0" : "M0-48L19-38L13-10M13-10l9 1"}"/><path stroke-width="6.5" d="M7-75L15-58L29-65"/><circle cx="11" cy="-92" r="8.5" fill="${ink}" stroke="none"/>${hat ? `<path d="M1.5-93.5A9.6 9.6 0 0 1 20.5-93.5Z" fill="${hat}" stroke="${hat}" stroke-width="2.4"/><circle cx="11" cy="-105" r="3" fill="${hat}" stroke="none"/>` : ""}</g>`;
+}
+/** A running shoe from the side, its heel at (x, y) and its toe to the right; `worn` a flattened sole with creases and a tired upper. */
+function shoe(x: number, y: number, k: number, upper: string, trim: string, worn = false): string {
+  return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${k})"><path fill="${upper}" d="M4-20C2-44 4-62 10-74C24-66 40-66 52-76C64-58 86-46 112-40C134-35 146-28 146-16L4-14Z"/><path fill="none" stroke="${trim}" stroke-width="5" stroke-linecap="round" d="M58-64l-12 10M70-55l-12 11M83-48l-11 11"/><path fill="none" stroke="${trim}" stroke-width="6" stroke-linecap="round" d="M20-26C44-30 62-28 92-24"/>
+${worn ? `<path fill="#D9CDBD" d="M2-18H148C150-8 146 0 136 0H30C14 0 4-6 2-18Z"/><path fill="none" stroke="#9A8B78" stroke-width="2.4" stroke-linecap="round" d="M14-12l9 4M30-13l8 5M48-13l7 5M104-12l8 4"/>` : `<path fill="#FFFDF9" d="M0-20H148C154-8 148 4 134 4H14C2 4-4-8 0-20Z"/><path fill="#C2410C" d="M2-2C6 4 10 6 16 6H134C142 6 148 2 150-4Z"/>`}</g>`;
 }
 /** The scene of a guide: the backdrops' dawn (their colours, drawn), with one motif that says what the guide is about. Decorative. */
 export function guideScene(art: GuideArt, id: string = art): string {
-  const night = art === "sleep";
-  const sky = night ? [["0", "#16243C"], [".5", "#3A4470"], [".78", "#A07C94"], ["1", "#F0B48E"]] : [["0", "#8F8FB4"], [".42", "#D9A9A4"], ["1", "#FBD3A6"]];
-  const far = night ? ["#5C608F", "#454D7C"] : ["#9193BE", "#7179AC"], wood = night ? ["#2C3E5C", "#1D2F47", "#14263A"] : ["#4C6876", "#33525A", "#25424A"], ground = night ? ["#33475A", "#1B2E3E"] : ["#7D8F63", "#4A654F"];
-  const sun = { knee: [560, 214], back: [452, 236], missed: [360, 214], sleep: [0, 0], work: [570, 200], easy: [170, 220] }[art];
+  const night = art === "sleep", snow = art === "cold";
+  const sky = snow ? [["0", "#7F8DAA"], [".5", "#B7BCCB"], ["1", "#EBD9CC"]] : night ? [["0", "#16243C"], [".5", "#3A4470"], [".78", "#A07C94"], ["1", "#F0B48E"]] : [["0", "#8F8FB4"], [".42", "#D9A9A4"], ["1", "#FBD3A6"]];
+  const far = night ? ["#5C608F", "#454D7C"] : ["#9193BE", "#7179AC"], wood = night ? ["#2C3E5C", "#1D2F47", "#14263A"] : ["#4C6876", "#33525A", "#25424A"], ground = snow ? ["#F4F1EE", "#CBD5E0"] : night ? ["#33475A", "#1B2E3E"] : ["#7D8F63", "#4A654F"];
+  const sun = { shoes: [360, 206], food: [548, 150], carbs: [150, 190], form: [360, 206], race: [360, 250], cold: [560, 170], knee: [560, 214], back: [452, 236], missed: [360, 214], sleep: [0, 0], work: [570, 200], easy: [170, 220] }[art];
   const trees = (list: number[][], c: string) => list.map(([x, y, h]) => spruce(x, y, h, c)).join("");
   const star = [[80, 70, 2.4], [170, 130, 1.8], [250, 56, 2], [330, 120, 2.6], [410, 60, 1.8], [470, 160, 2], [120, 210, 1.8], [290, 210, 1.7], [620, 220, 2], [680, 70, 2.4], [40, 160, 1.7]];
   const light = night ? `${star.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FBEFD9" opacity=".85"/>`).join("")}<circle cx="560" cy="118" r="92" fill="#FBEFD9" opacity=".07"/><circle cx="560" cy="118" r="66" fill="#FBEFD9" opacity=".08"/><path fill="#FBEFD9" d="M574 74a46 46 0 1 0 28 66a38 38 0 1 1-28-66Z"/>`
     : `<circle cx="${sun[0]}" cy="${sun[1]}" r="120" fill="#FFF1D2" opacity=".16"/><circle cx="${sun[0]}" cy="${sun[1]}" r="74" fill="#FFF1D2" opacity=".24"/><circle cx="${sun[0]}" cy="${sun[1]}" r="36" fill="#FFF3D8"/>`;
-  const path = `<path fill="url(#${id}-p)" d="M352 352C330 372 420 392 404 424C384 464 250 480 214 560H470C474 500 520 458 500 414C486 384 380 378 372 352Z"/>`;
+  // the first-race path runs straight to the arch; the one of "train by how you feel" splits in two
+  const way = art === "race" ? "M330 352L120 560H600L390 352Z" : art === "form" ? "M130 372C190 380 300 410 306 470C306 510 262 530 250 560H470C458 530 414 510 414 470C420 410 530 380 590 372L560 364C470 372 388 396 360 440C332 396 250 372 160 364Z" : "M352 352C330 372 420 392 404 424C384 464 250 480 214 560H470C474 500 520 458 500 414C486 384 380 378 372 352Z";
+  const path = `<path fill="url(#${id}-p)" d="${way}"/>`;
+  const cup = (x: number, y: number) => `<path fill="#FFFDF9" d="M${x} ${y}h26l-4 32h-18Z"/><path fill="#C2410C" d="M${x + 1.4} ${y + 10}h23.2l-1.2 9h-20.8Z"/>`;
   const motif: Record<GuideArt, string> = {
+    // one worn, one new, side by side on the path
+    shoes: `<ellipse cx="232" cy="478" rx="136" ry="13" fill="#25424A" opacity=".28"/><ellipse cx="500" cy="506" rx="146" ry="14" fill="#25424A" opacity=".28"/>${shoe(112, 474, 1.62, "#6E7F8C", "#A9B3BA", true)}${shoe(372, 496, 1.72, "#1F3A52", "#F6C177")}`,
+    // breakfast: a bowl and a banana on a table, the forest behind
+    food: `<path fill="#8A5A3C" d="M0 440H720V560H0Z"/><path fill="#A97350" d="M0 428H720V452H0Z"/><ellipse cx="316" cy="446" rx="176" ry="14" fill="#5E3A25" opacity=".4"/><path fill="#FFFDF9" d="M152 318H480C478 388 424 442 360 446H272C208 442 154 388 152 318Z"/><path fill="#1F3A52" d="M158 352C262 364 370 364 474 352L470 372C368 384 264 384 162 372Z"/><ellipse cx="316" cy="318" rx="164" ry="30" fill="#F3E3CB"/><ellipse cx="316" cy="320" rx="146" ry="23" fill="#E2C59B"/>${[[240, 314], [286, 322], [334, 313], [382, 321]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="23" ry="11" fill="#FBEFC9" stroke="#D9B45F" stroke-width="3"/>`).join("")}
+<g fill="none" stroke="#FFF3D8" stroke-width="7" stroke-linecap="round" opacity=".75"><path d="M262 264C248 240 278 224 262 196"/><path d="M322 256C308 230 338 212 322 182"/><path d="M382 264C368 240 398 224 382 196"/></g><path fill="#F2C14E" d="M514 410C560 428 624 410 650 350L664 354C660 424 590 468 520 438C510 432 506 418 514 410Z"/><path fill="#6B4A22" d="M648 352l4-16l12 2l2 18Z"/>`,
+    // an aid station: cups on a table, a runner on the way in
+    carbs: `${runner(190, 486, 196, "#1F3A52", "#C2410C")}<g><path fill="#25424A" d="M404 420h12v110h-12ZM652 420h12v110h-12Z"/><path fill="#FFFDF9" d="M376 384H692V408H376Z"/><path fill="#0E9384" d="M384 408H684L676 470H392Z"/>${[396, 436, 476, 516, 556, 596, 636].map((x) => cup(x, 352)).join("")}${[416, 456, 496].map((x) => cup(x, 318)).join("")}<path fill="#F2C14E" d="M566 342C586 350 614 342 624 318L631 320C630 350 598 368 568 354Z"/></g>`,
+    // the trail splits; today decides which way
+    form: `${runner(352, 520, 168, "#1F3A52", "#C2410C", true)}<g><path fill="#5E3A25" d="M566 300h12v170h-12Z"/><path fill="#FFFDF9" d="M524 306H628L650 326L628 346H524Z"/><path fill="#F6C177" d="M620 358H516L494 378L516 398H620Z"/><path d="M544 326h66M600 316l12 10l-12 10" fill="none" stroke="#7A3312" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M602 378h-66M546 368l-12 10l12 10" fill="none" stroke="#1F3A52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    // the finish arch, with runners on the way in
+    race: `<g><path fill="none" stroke="#C2410C" stroke-width="30" d="M196 436V250C196 190 250 168 360 168S524 190 524 250V436"/><path fill="#FFFDF9" d="M236 176H484V232H236Z"/>${Array.from({ length: 16 }, (_, i) => `<path fill="${(i + (i >> 3)) % 2 ? "#FFFDF9" : "#1F3A52"}" d="M${244 + (i % 8) * 29} ${180 + (i >> 3) * 24}h29v24h-29Z"/>`).join("")}</g>
+<path d="M10 196C70 250 130 262 186 246M534 246C590 262 650 250 710 196" fill="none" stroke="#FFF3D8" stroke-width="3"/>${[[40, 222, 0], [82, 243, 1], [126, 252, 2], [560, 252, 1], [604, 250, 0], [648, 234, 2]].map(([x, y, c]) => `<path fill="${["#0E9384", "#F6C177", "#C2410C"][c]}" d="M${x} ${y}h28l-14 30Z"/>`).join("")}${runner(338, 448, 118, "#25424A", "#0E9384")}${runner(246, 498, 158, "#1F3A52", "#F6C177")}${runner(438, 528, 182, "#1F3A52", "#C2410C")}`,
+    // a hat, a jacket, snow on the ground and wet in the air
+    cold: `${[[90, 110], [170, 200], [250, 90], [330, 160], [420, 70], [470, 190], [600, 90], [660, 190], [540, 250], [130, 300], [230, 260], [620, 320], [60, 390], [560, 430], [180, 440], [500, 340]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${[5, 3.6, 4.4][i % 3]}" fill="#FFFFFF" opacity=".95"/>`).join("")}<g stroke="#5D6F8C" stroke-width="3.4" stroke-linecap="round" opacity=".6">${[[130, 130], [210, 150], [300, 60], [380, 130], [510, 120], [570, 190], [640, 130], [100, 240], [290, 220], [640, 260], [40, 300]].map(([x, y]) => `<path d="M${x} ${y}l-9 26"/>`).join("")}</g>${runner(366, 494, 226, "#1F3A52", "#C2410C", false, "#F6C177")}`,
     // the bent leg of a runner, light around the knee
     knee: `<g><path fill="#1F3A52" d="M150 0H338C356 84 398 176 430 236C446 268 440 300 420 326C392 366 352 420 326 474L276 456C290 404 312 350 326 304C268 226 190 116 150 0Z"/><path fill="#C2410C" d="M116-4H350C354 26 362 58 372 88C318 118 246 134 186 126C158 86 132 42 116-4Z"/><path fill="#F7EFE4" d="M271 446L333 468L326 492L262 470Z"/><path fill="#C2410C" d="M262 468L328 491C346 506 376 512 404 522C420 528 418 546 402 546H262C246 546 238 532 243 516Z"/><path fill="#F7EFE4" d="M240 534H416C414 548 408 552 398 552H262C248 552 241 546 240 534Z"/></g>
 <g fill="none" stroke="#FFF3D8"><circle cx="396" cy="272" r="34" stroke-width="5"/><circle cx="396" cy="272" r="62" stroke-width="3.4" opacity=".7"/><circle cx="396" cy="272" r="94" stroke-width="2.4" opacity=".42"/></g><circle cx="396" cy="272" r="12" fill="#FFF3D8"/>`,
@@ -2356,7 +2389,7 @@ ${[0, 1, 2, 3].map((c) => [0, 1, 2].map((r) => `<rect x="${196 + c * 86}" y="${2
     // two who can still talk
     easy: `${runner(300, 474, 178, "#1F3A52", "#C2410C", true)}${runner(432, 486, 186, "#25424A", "#0E9384", true)}<path fill="#FFFDF9" d="M372 110H598A26 26 0 0 1 624 136V206A26 26 0 0 1 598 232H498L462 268L464 232H372A26 26 0 0 1 346 206V136A26 26 0 0 1 372 110Z"/><path d="M380 150H586M380 176H590M380 202H508" stroke="#C2410C" stroke-width="9" stroke-linecap="round" opacity=".85"/>`,
   };
-  return `<svg class="gscene" viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${sky.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${ground[0]}"/><stop offset="1" stop-color="${ground[1]}"/></linearGradient><linearGradient id="${id}-p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${night ? "#8C7B86" : "#E8C6A4"}"/><stop offset="1" stop-color="${night ? "#4C5566" : "#B98D70"}"/></linearGradient><linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FBE7D3" stop-opacity="0"/><stop offset=".6" stop-color="#FBE7D3" stop-opacity="${night ? ".16" : ".5"}"/><stop offset="1" stop-color="#FBE7D3" stop-opacity="0"/></linearGradient></defs>
+  return `<svg class="gscene" viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${sky.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${ground[0]}"/><stop offset="1" stop-color="${ground[1]}"/></linearGradient><linearGradient id="${id}-p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${snow ? "#DDE3EA" : night ? "#8C7B86" : "#E8C6A4"}"/><stop offset="1" stop-color="${snow ? "#AFBCCB" : night ? "#4C5566" : "#B98D70"}"/></linearGradient><linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FBE7D3" stop-opacity="0"/><stop offset=".6" stop-color="#FBE7D3" stop-opacity="${night ? ".16" : ".5"}"/><stop offset="1" stop-color="#FBE7D3" stop-opacity="0"/></linearGradient></defs>
 <rect width="720" height="560" fill="url(#${id}-s)"/>${light}
 <path fill="${far[0]}" d="M0 250C90 214 170 232 250 252C330 224 440 212 530 238C600 218 670 224 720 214V400H0Z"/><path fill="${far[1]}" d="M0 296C110 262 210 282 320 294C430 262 560 276 720 262V400H0Z"/>
 ${trees([[24, 372, 120], [70, 370, 92], [118, 374, 128], [168, 368, 84], [222, 372, 108], [276, 368, 76], [330, 366, 66], [398, 366, 72], [446, 370, 98], [500, 372, 120], [548, 368, 88], [600, 374, 132], [650, 370, 104], [700, 374, 140]], wood[0])}
@@ -2399,18 +2432,35 @@ function guidePart(b: GuideBlock, lang: Lang): string {
     b.care?.length ? `<div class="gcare">${b.care.map((x) => `<div class="l${x.lvl}"><h3>${esc(x.b)}</h3>${x.t ? `<p>${esc(x.t)}</p>` : ""}${x.ul?.length ? `<ul>${x.ul.map((y) => `<li>${esc(y)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>` : ""}${
     b.links?.length ? `<ul class="gsrc">${b.links.map((x) => `<li><a href="${esc(x.u)}" rel="noopener">${esc(x.t)}</a></li>`).join("")}</ul>` : ""}`;
 }
+/** seo-guider (2027-01-01, #680): each guide's scene as picture files too, so a search engine can show the guide with its own picture, and a
+ *  shared link does too: the page's `<img>` with words for what it shows, the article's `image` and the share image. Drawn once from
+ *  guideScene by backend/guide_pictures.mjs into marketing-site/pictures/; a changed scene means running it again (seo_test.ts compares). */
+export const GUIDE_PICTURES = ["360.webp", "720.webp", "1440.webp", "1200.jpg", "og.jpg"] as const;
+/** A scene's fingerprint, kept beside the pictures drawn from it (tests/fixtures/guide_scenes.json). */
+export const sceneHash = (art: GuideArt) => sha(guideScene(art));
+export const guidePicture = (art: GuideArt, kind: typeof GUIDE_PICTURES[number]) => `pictures/guide-${art}-${kind}`;
+/** The scene on a page: the picture files when the site has them all, else the drawing itself (decorative, no words). `lead`: the guide's
+ *  own picture, loaded at once with its words; the small ones beside the other guides' names load late and say nothing twice. */
+function guideImage(art: GuideArt, ctx: Ctx, root: string, lead?: string): string {
+  if (!ctx.guidePics?.has(art)) return guideScene(art, lead === undefined ? `m-${art}` : art);
+  const src = (k: typeof GUIDE_PICTURES[number]) => `${root}${guidePicture(art, k)}`;
+  return lead === undefined ? `<img class="gscene" src="${src("360.webp")}" alt="" width="360" height="280" loading="lazy" decoding="async">`
+    : `<picture><source type="image/webp" srcset="${src("720.webp")} 720w, ${src("1440.webp")} 1440w" sizes="(max-width:900px) 100vw, 540px"><img class="gscene" src="${src("1200.jpg")}" alt="${esc(lead)}" width="1200" height="933" fetchpriority="high"></picture>`;
+}
 /** The illustrated guide's article: scene and title, the short answer, one section per heading, then the other illustrated guides. */
 function illustratedGuide(g: Guide & { art: GuideArt }, lang: Lang, ctx: Ctx, path: string): string {
-  const doc = g[lang]!, s = S[lang], parts: { h?: string; html: string }[] = [];
-  for (const b of doc.blocks) { if (b.h || !parts.length) parts.push({ h: b.h, html: "" }); parts.at(-1)!.html += guidePart(b, lang); }
+  const doc = g[lang]!, s = S[lang], root = rel(path, ""), parts: { h?: string; html: string }[] = [];
+  // a guide without a short answer opens with its first words beside the picture
+  const lead = !doc.short && !doc.blocks[0].h ? doc.blocks[0].p : undefined;
+  for (const b of lead ? doc.blocks.slice(1) : doc.blocks) { if (b.h || !parts.length) parts.push({ h: b.h, html: "" }); parts.at(-1)!.html += guidePart(b, lang); }
   const others = (ctx.guides ?? []).filter((x): x is Guide & { art: GuideArt } => !!x.art && x !== g && x.slug[lang] !== g.slug[lang] && guideLangs(x).includes(lang));
-  return `<article class="guide"><div class="ghero"><div class="gtop"><p class="eyebrow">${esc(s.guideEyebrow)}</p><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}</div><div class="gpic">${guideScene(g.art)}</div>${doc.short ? `<div class="gshort"><h2>${esc(s.guideShort)}</h2><p>${esc(doc.short)}</p></div>` : ""}</div>${
+  return `<article class="guide"><div class="ghero"><div class="gtop"><p class="eyebrow">${esc(s.guideEyebrow)}</p><h1>${esc(doc.title)}</h1>${g.updated && isDay(g.updated) ? updatedLine(g.updated, lang) : ""}</div><div class="gpic">${guideImage(g.art, ctx, root, doc.alt ?? "")}</div>${doc.short ? `<div class="gshort"><h2>${esc(s.guideShort)}</h2><p>${esc(doc.short)}</p></div>` : lead ? `<p class="glead">${esc(lead)}</p>` : ""}</div>${
     parts.map((x) => `<section>${x.h ? `<h2>${esc(x.h)}</h2>` : ""}<div class="gbody">${x.html}</div></section>`).join("")}</article>${
-    others.length ? `<section class="gmore" aria-labelledby="h-more"><h2 id="h-more">${esc(s.guidesMore)}</h2><ul>${others.map((x) => `<li><a href="${esc(rel(path, guidePath(lang, x.slug[lang]!)))}">${guideScene(x.art, `m-${x.art}`)}<span>${esc(x[lang]!.title)}</span></a></li>`).join("")}</ul></section>` : ""}`;
+    others.length ? `<section class="gmore" aria-labelledby="h-more"><h2 id="h-more">${esc(s.guidesMore)}</h2><ul${others.length > 5 ? ' class="many"' : ""}>${others.map((x) => `<li><a href="${esc(rel(path, guidePath(lang, x.slug[lang]!)))}">${guideImage(x.art, ctx, root)}<span>${esc(x[lang]!.title)}</span></a></li>`).join("")}</ul></section>` : ""}`;
 }
 /** The illustrated guides' own look (inlined after the race pages' rules, in those pages only). */
 export const GUIDE_CSS = `.ghero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px) clamp(28px,4vw,64px);padding:clamp(20px,3vw,44px) 0 clamp(40px,5vw,72px)}.gtop{align-self:end}.gtop h1{font-size:clamp(42px,5.6vw,74px);line-height:.96;margin:16px 0 10px;hyphens:manual}.gpic{grid-row:1/span 2;grid-column:2;align-self:center}
-.gscene{display:block;width:100%;height:auto;aspect-ratio:9/7;border-radius:var(--radius)}.gshort{align-self:start;background:var(--tile);border-radius:var(--radius);padding:clamp(20px,2.4vw,30px)}.gshort h2{font-size:24px;margin:0 0 8px}.gshort p{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--ink)}
+.gscene{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:9/7;border-radius:var(--radius)}.gshort{align-self:start;background:var(--tile);border-radius:var(--radius);padding:clamp(20px,2.4vw,30px)}.gshort h2{font-size:24px;margin:0 0 8px}.glead{align-self:start;margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.55;color:var(--ink2)}.gshort p{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--ink)}
 .guide>section{display:grid;grid-template-columns:4fr 8fr;gap:18px clamp(28px,4vw,64px);padding:clamp(36px,4.6vw,64px) 0}.guide>section>h2{font-size:clamp(30px,3.2vw,42px);line-height:1.02;margin:0}.gbody{min-width:0}.gbody>:first-child{margin-top:0}.gbody>:last-child{margin-bottom:0}.gbody>p{max-width:40em;color:var(--ink2);margin:0 0 18px}.gbody>ul:not([class]){max-width:40em;margin:0 0 18px;padding-left:1.2em}.gbody>ul:not([class]) li{margin:0 0 8px}.gbody b{color:var(--ink)}
 .gf{margin:6px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.4vw,32px)}.gf ol,.gsteps,.gcards,.gsrc,.gleg,.gmore ul{list-style:none;margin:0;padding:0}.gf figcaption{margin-top:18px}.gf li b,.gcards b,.gweek b{display:block;font-family:var(--display);font-weight:700;font-size:23px;line-height:1.12;color:var(--ink)}.gf li span,.gcards span,.gweek span{display:block;margin-top:4px;color:var(--ink2);font-size:16px;line-height:1.5}
 .gkn{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:clamp(20px,3vw,40px);align-items:center}.gknee svg{display:block;width:100%;height:auto}.gkn ol,.gsteps{counter-reset:n}.gkn li{counter-increment:n;position:relative;padding-left:44px}.gkn li+li{margin-top:24px}.gkn li::before,.gsteps li::before{content:counter(n);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font:700 18px/30px var(--display);text-align:center}
@@ -2422,8 +2472,8 @@ export const GUIDE_CSS = `.ghero{display:grid;grid-template-columns:1fr 1fr;gap:
 .gsteps{margin:4px 0 22px!important;max-width:42em}.gsteps li{counter-increment:n;position:relative;padding:0 0 22px 50px;color:var(--ink2)}.gsteps li::before{background:var(--accent)}.gsteps li::after{content:"";position:absolute;left:14px;top:34px;bottom:5px;width:2px;background:var(--line)}.gsteps li:last-child{padding-bottom:0}.gsteps li:last-child::after{display:none}
 .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:4px 0 22px!important}.gcards:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}.gcards li{background:var(--surface);border:1px solid var(--line);border-radius:var(--inner);padding:18px 20px 20px}.gcards li[class]{border-top:5px solid var(--k)}.gi{display:block;width:30px;height:30px;margin-bottom:12px;fill:none;stroke:var(--orange);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .gcare{display:grid;gap:14px}.gcare>div{border-radius:var(--inner);padding:20px 24px;background:var(--surface);border:1px solid var(--line)}.gcare>.l2{background:var(--tile);border-color:transparent}.gcare>.l3{background:var(--orange);border-color:transparent;color:#fff}.gcare>.l3 p{color:#fff}.gcare h3{margin:0 0 6px;font-size:25px}.gcare p{margin:0;color:var(--ink2)}.gcare ul{margin:8px 0 0;padding-left:1.2em}.gcare p+ul{margin-top:6px}.gsrc li{border-bottom:1px solid var(--line)}.gsrc a{display:block;padding:12px 0;font-size:16px;text-decoration:none}.gsrc a:hover{text-decoration:underline}
-main>.gmore{padding:clamp(40px,5vw,72px) 0}.gmore h2{font-size:clamp(32px,4vw,44px)}.gmore ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,22px)}.gmore a{display:block;text-decoration:none;color:var(--ink)}.gmore .gscene{aspect-ratio:4/3;border-radius:var(--inner)}.gmore span{display:block;margin-top:12px;font:600 21px/1.15 var(--display)}.gmore a:hover span{color:var(--accent)}
-@media (max-width:900px){.ghero{grid-template-columns:1fr}.gpic{grid-row:auto;grid-column:auto;order:-1}.gpic .gscene{aspect-ratio:16/11}.guide>section{grid-template-columns:1fr}.gmore ul{grid-template-columns:repeat(2,1fr)}}
+main>.gmore{padding:clamp(40px,5vw,72px) 0}.gmore h2{font-size:clamp(32px,4vw,44px)}.gmore ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,22px)}.gmore a{display:block;text-decoration:none;color:var(--ink)}.gmore .gscene{aspect-ratio:4/3;border-radius:var(--inner)}.gmore span{display:block;margin-top:12px;font:600 21px/1.15 var(--display)}.gmore a:hover span{color:var(--accent)}.gmore .many{grid-template-columns:repeat(6,1fr)}.gmore .many span{font-size:19px}
+@media (max-width:900px){.ghero{grid-template-columns:1fr}.gpic{grid-row:auto;grid-column:auto;order:-1}.gpic .gscene{aspect-ratio:16/11}.guide>section{grid-template-columns:1fr}.gmore ul,.gmore .many{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.gcards:has(>li:nth-child(4):last-child){grid-template-columns:1fr}.gthree,.gtalk,.gweek{grid-template-columns:1fr}.gkn{grid-template-columns:1fr}.gknee svg{max-width:210px;margin:0 auto}.gscale{gap:3px}.gscale i{padding:11px 0;border-radius:6px}.gbars dd b{flex-basis:4.4em;font-size:22px}}`;
 
 
@@ -2484,7 +2534,7 @@ export const stable = (html: string) => stripNav(stableV1(html));
  *  "more races nearby" and "more races like this", a hub's "other ways to your race" with its counts) and the hero's scene spec (data-scene,
  *  a drawing's input). They moved every page's lastmod whenever a race came, went or passed (1 336 addresses on 2026-12-03 alone), so the
  *  sitemap's lastmod said little; now a page's lastmod moves only when its own facts or texts do. */
-const NAV_SECTIONS = ["h-nearby", "h-hubs", "h-browse"];
+const NAV_SECTIONS = ["h-nearby", "h-hubs", "h-browse", "h-race-guides"];
 const stripNav = (s: string) => NAV_SECTIONS.reduce((x, id) => x.replace(new RegExp(`<section aria-labelledby="${id}"[^>]*>[\\s\\S]*?</section>`, "g"), ""), s)
   .replace(/ data-scene="[^"]*"/g, "");
 /** The page hash before #234: still stored as State.pages' `hash` (older generators read it), and compared for a page without `h2`. */
@@ -2631,7 +2681,8 @@ export async function generate(o: { out: string; races: Race[]; ids?: Set<string
   for (const r of active) { const k = pageTitle(r, "sv", false, today); titles.set(k, [...(titles.get(k) ?? []), r.id]); }
   const titleClash = new Set([...titles.values()].filter((ids) => ids.length > 1).flat());
   const ctx: Ctx = { today, css, appStore, appStorePt, active, slugs, ogImage, hasMap, sceneJs: await exists("scene.js"), motionJs: await exists("motion.js"), besokJs: await exists("besok.js"), langJs: await exists("lang.js"), pictures: (await Promise.all(BAND_FILES.map((f) => exists(f)))).every(Boolean),
-    film: new Set((await Promise.all(LANGS.map(async (l) => (await Promise.all(FILM_FILES(l).map((f) => exists(f)))).every(Boolean) ? [l] : []))).flat()), appId: smartBannerMeta(o.appStoreId) ? o.appStoreId : null, hubs, titleClash, guides: o.guides };
+    film: new Set((await Promise.all(LANGS.map(async (l) => (await Promise.all(FILM_FILES(l).map((f) => exists(f)))).every(Boolean) ? [l] : []))).flat()), appId: smartBannerMeta(o.appStoreId) ? o.appStoreId : null, hubs, titleClash, guides: o.guides,
+    guidePics: new Set((await Promise.all(GUIDE_ARTS.map(async (a) => (await Promise.all(GUIDE_PICTURES.map((k) => exists(guidePicture(a, k))))).every(Boolean) ? [a] : []))).flat()) };
 
   // 4. the race pages, and the pages of races that left; every indexed page's lastmod moves only when its content does
   const pages: State["pages"] = {};

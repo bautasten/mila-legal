@@ -1,397 +1,325 @@
 [
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "byta-loparskor", "en": "when-to-replace-running-shoes", "de": "laufschuhe-wechseln" },
+    "approved": true, "art": "shoes", "updated": "2027-01-01", "race": [0, 1000],
+    "slug": {"sv": "byta-loparskor", "en": "when-to-replace-running-shoes", "de": "laufschuhe-wechseln"},
     "sv": {
       "title": "När ska jag byta löparskor?",
-      "description": "När har löparskorna gjort sitt? Kilometer, känsla och slitage – så vet du när det är dags för ett nytt par, och hur du får skorna att räcka längre.",
+      "description": "När har löparskorna gjort sitt? Vad studier säger om kilometer, känsla och slitage, och hur du får skorna att räcka längre.",
+      "alt": "Tecknad bild: ett par löparskor på en stig i gryningen, det ena slitet och det andra nytt.",
       "blocks": [
-        { "p": "Det finns ingen siffra som gäller för alla. En lätt löpare som springer på asfalt i jämnt tempo sliter på ett annat sätt än en tyngre löpare som springer mycket i backar eller på grus. Därför är kilometer en bra startpunkt, men inte hela svaret." },
-        { "h": "Kilometer som riktmärke", "p": "Många löparskor brukar hålla ungefär 500–800 km innan dämpningen känns tydligt sämre. Lätta tävlingsskor håller ofta kortare, robusta träningsskor längre. Räkna med att skon förändras gradvis, inte en viss dag." },
-        { "h": "Känslan säger mest", "p": "Tecken på att ett par börjar ta slut:", "ul": [
-          "Skon känns plattare och hårdare än förut, särskilt på slutet av längre pass.",
-          "Benen känns mer slitna efter vanliga pass i just det paret, men inte i ett annat.",
-          "Du får skavsår eller ömhet på nya ställen trots att inget annat har ändrats."
-        ] },
-        { "h": "Titta på skon", "p": "Mellansulan kan få veck och sprickor på sidan, och slitbanan blir blank eller sned. Ett enkelt test: ställ skorna på ett bord och se om de lutar åt något håll." },
-        { "h": "Få skorna att räcka längre", "ul": [
-          "Växla mellan två par om du springer ofta. Dämpningen hinner återhämta sig mellan passen, och du märker tydligare när ett par skiljer sig från det andra.",
-          "Spring inte i löparskorna i vardagen.",
-          "Låt blöta skor torka i rumstemperatur, med tidningspapper i, aldrig på ett element."
-        ] },
-        { "h": "Byt hellre lite för tidigt än för sent", "p": "Inför ett lopp: ett nytt par behöver några pass för att kännas som ditt, så byt minst ett par veckor före start." },
-        { "h": "Så hjälper Mila", "p": "Mila håller ordning på dina skor och kilometer, och coachen säger till när det är dags att börja titta efter ett nytt par. Du kan föra in din skologg från en bild eller en CSV-fil." }
+        {"p": "Det finns ingen siffra som gäller för alla. Hur fort en sko slits beror på skon, underlaget och dig som springer. Kilometer är en bra startpunkt, men inte hela svaret."},
+        {"h": "Kilometer som riktmärke", "p": "Löparskor brukar sägas hålla i 300 till 1 000 km. Spannet är brett, och dämpningen försvinner inte en viss dag. I en studie på 15 motionärer var hälens dämpning mellan 16 och 33 procent sämre efter 480 km."},
+        {"h": "Känslan märker inte allt", "p": "Löparna i samma studie märkte knappt att skorna hade blivit hårdare. Gå därför på både kilometer och känsla, och titta på skon. Det här kan vara tecken på att ett par börjar ta slut:", "ul": ["Skon känns plattare eller hårdare än förut.", "Benen känns mer slitna efter vanliga pass i just det paret, men inte i ett annat.", "Du får skavsår eller ömhet på nya ställen trots att inget annat har ändrats."]},
+        {"h": "Titta på skon", "p": "Mellansulan kan få veck och sprickor på sidan, och slitbanan kan bli blank eller sned. Ställ skorna på ett bord och se om de lutar åt något håll."},
+        {"h": "Växla mellan två par", "p": "En studie följde 264 motionärer i 22 veckor. De som växlade mellan flera par skadade sig mer sällan. Studien visar ett samband och ingen säker orsak. Med två par märker du också lättare när det ena börjar kännas annorlunda."},
+        {"h": "Ta hand om skorna", "ul": ["Spara löparskorna till löpningen och ta andra skor i vardagen.", "Låt blöta skor torka i rumstemperatur med tidningspapper i, aldrig på ett element."]},
+        {"h": "Inför ett lopp", "p": "Ett nytt par behöver några pass för att kännas som ditt. Byt hellre ett par veckor före start än i sista stund."},
+        {"h": "Så hjälper Mila", "p": "Mila håller ordning på dina skor och kilometer, och coachen säger till när det är dags att börja titta efter ett nytt par. Du kan föra in din skologg från en bild eller en CSV-fil."},
+        {"h": "Källor", "links": [{"t": "Cornwall och McPoil 2017: löparskors dämpning efter 480 km", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534152"}, {"t": "Escamilla-Martínez m.fl. 2020: löparskor och trycket under foten", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084282"}, {"t": "Malisoux m.fl. 2015: flera par skor och löparskador", "u": "https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/"}]}
       ]
     },
     "en": {
       "title": "When should I replace my running shoes?",
-      "description": "How do you know your running shoes are done? Mileage, feel and wear – when it's time for a new pair, and how to make your shoes last longer.",
+      "description": "How do you know your running shoes are done? What studies say about mileage, feel and wear, and how to make your shoes last longer.",
+      "alt": "Illustration: a pair of running shoes on a trail at dawn, one worn and one new.",
       "blocks": [
-        { "p": "There's no single number that fits everyone. A light runner who runs at an even pace on pavement wears shoes down differently from a heavier runner who does a lot of hills or gravel. That's why kilometers are a good starting point, but not the whole answer." },
-        { "h": "Kilometers as a guide", "p": "Most running shoes last roughly 500–800 km before the cushioning feels noticeably flatter. Lightweight racing shoes often wear out sooner, sturdy trainers later. Expect the shoe to change gradually, not on one particular day." },
-        { "h": "How they feel tells you the most", "p": "Signs that a pair is wearing out:", "ul": [
-          "The shoe feels flatter and harder than before, especially late in longer runs.",
-          "Your legs feel more beat up after normal runs in that pair, but not in another.",
-          "You get blisters or soreness in new places even though nothing else has changed."
-        ] },
-        { "h": "Take a look at the shoe", "p": "The midsole can develop creases and cracks along the side, and the outsole turns smooth or wears unevenly. A simple test: put the shoes on a table and see if they tilt to one side." },
-        { "h": "Make your shoes last longer", "ul": [
-          "Rotate two pairs if you run often. The cushioning gets time to recover between runs, and you notice more clearly when one pair starts to feel different from the other.",
-          "Don't wear your running shoes for everyday use.",
-          "Let wet shoes dry at room temperature with newspaper stuffed inside, never on a radiator."
-        ] },
-        { "h": "Better a little early than too late", "p": "Before a race: a new pair needs a few runs to feel like yours, so make the switch at least a couple of weeks before race day." },
-        { "h": "How Mila helps", "p": "Mila keeps track of your shoes and kilometers, and the coach lets you know when it's time to start looking for a new pair. You can bring in your shoe log from a photo or a CSV file." }
+        {"p": "There's no single number that fits everyone. How fast a shoe wears out depends on the shoe, the surface and you. Kilometers are a good starting point, but not the whole answer."},
+        {"h": "Kilometers as a guide", "p": "Running shoes are often said to last 300 to 1,000 km. That's a wide range, and the cushioning doesn't disappear on one particular day. In a study of 15 recreational runners, heel cushioning was 16 to 33 percent worse after 480 km."},
+        {"h": "You won't feel everything", "p": "The runners in that study barely noticed that their shoes had become harder. So go by both kilometers and feel, and take a look at the shoe. These can be signs that a pair is wearing out:", "ul": ["The shoe feels flatter or harder than before.", "Your legs feel more beat up after normal runs in that pair, but not in another.", "You get blisters or soreness in new places even though nothing else has changed."]},
+        {"h": "Take a look at the shoe", "p": "The midsole can develop creases and cracks along the side, and the outsole can turn smooth or wear unevenly. Put the shoes on a table and see if they tilt to one side."},
+        {"h": "Rotate two pairs", "p": "One study followed 264 recreational runners for 22 weeks. Those who switched between several pairs got injured less often. The study shows a link, not a proven cause. With two pairs you'll also notice more easily when one starts to feel different."},
+        {"h": "Look after your shoes", "ul": ["Save your running shoes for running and wear others day to day.", "Let wet shoes dry at room temperature with newspaper stuffed inside, never on a radiator."]},
+        {"h": "Before a race", "p": "A new pair needs a few runs to feel like yours. Make the switch a couple of weeks before race day, not at the last minute."},
+        {"h": "How Mila helps", "p": "Mila keeps track of your shoes and kilometers, and the coach lets you know when it's time to start looking for a new pair. You can bring in your shoe log from a photo or a CSV file."},
+        {"h": "Sources", "links": [{"t": "Cornwall and McPoil 2017: running shoe cushioning after 480 km", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534152"}, {"t": "Escamilla-Martínez et al. 2020: running shoes and pressure under the foot", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084282"}, {"t": "Malisoux et al. 2015: several pairs of shoes and running injuries", "u": "https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/"}]}
       ]
     },
     "de": {
       "title": "Wann solltest du deine Laufschuhe wechseln?",
-      "description": "Wann haben deine Laufschuhe ausgedient? Kilometer, Gefühl und Abnutzung – so erkennst du, wann ein neues Paar fällig ist, und wie Schuhe länger halten.",
+      "description": "Wann haben deine Laufschuhe ausgedient? Was Studien über Kilometer, Gefühl und Abnutzung sagen, und wie deine Schuhe länger halten.",
+      "alt": "Zeichnung: ein Paar Laufschuhe auf einem Weg im Morgenlicht, einer abgelaufen und einer neu.",
       "blocks": [
-        { "p": "Es gibt keine Zahl, die für alle gilt. Eine leichte Läuferin, die im gleichmäßigen Tempo auf Asphalt läuft, nutzt ihre Schuhe anders ab als ein schwererer Läufer, der viel bergauf oder auf Schotter unterwegs ist. Kilometer sind deshalb ein guter Ausgangspunkt, aber nicht die ganze Antwort." },
-        { "h": "Kilometer als Richtwert", "p": "Viele Laufschuhe halten etwa 500–800 km, bevor sich die Dämpfung deutlich schlechter anfühlt. Leichte Wettkampfschuhe halten oft kürzer, robuste Trainingsschuhe länger. Rechne damit, dass sich der Schuh nach und nach verändert, nicht an einem bestimmten Tag." },
-        { "h": "Das Gefühl sagt am meisten", "p": "Anzeichen dafür, dass ein Paar am Ende ist:", "ul": [
-          "Der Schuh fühlt sich flacher und härter an als früher, vor allem gegen Ende längerer Läufe.",
-          "Deine Beine fühlen sich nach normalen Läufen in genau diesem Paar müder an, in einem anderen aber nicht.",
-          "Du bekommst Blasen oder Schmerzen an neuen Stellen, obwohl sich sonst nichts geändert hat."
-        ] },
-        { "h": "Schau dir den Schuh an", "p": "Die Zwischensohle kann seitlich Falten und Risse bekommen, und die Laufsohle wird glatt oder schief abgelaufen. Ein einfacher Test: Stell die Schuhe auf einen Tisch und schau, ob sie zu einer Seite kippen." },
-        { "h": "So halten deine Schuhe länger", "ul": [
-          "Wechsle zwischen zwei Paaren, wenn du oft läufst. Die Dämpfung kann sich zwischen den Läufen erholen, und du merkst deutlicher, wenn sich ein Paar anders anfühlt als das andere.",
-          "Trag deine Laufschuhe nicht im Alltag.",
-          "Lass nasse Schuhe bei Zimmertemperatur mit Zeitungspapier darin trocknen, niemals auf der Heizung."
-        ] },
-        { "h": "Lieber etwas zu früh als zu spät", "p": "Vor einem Wettkampf: Ein neues Paar braucht ein paar Läufe, bis es sich wie deins anfühlt. Wechsle also mindestens ein paar Wochen vor dem Start." },
-        { "h": "So hilft Mila", "p": "Mila behält deine Schuhe und Kilometer im Blick, und der Coach sagt dir, wann es Zeit wird, nach einem neuen Paar zu schauen. Dein Schuh-Logbuch kannst du aus einem Foto oder einer CSV-Datei übernehmen." }
+        {"p": "Es gibt keine Zahl, die für alle gilt. Wie schnell sich ein Schuh abnutzt, hängt vom Schuh, vom Untergrund und von dir ab. Kilometer sind ein guter Ausgangspunkt, aber nicht die ganze Antwort."},
+        {"h": "Kilometer als Richtwert", "p": "Laufschuhe halten nach gängigen Angaben 300 bis 1.000 km. Die Spanne ist groß, und die Dämpfung verschwindet nicht an einem bestimmten Tag. In einer Studie mit 15 Freizeitläufern war die Dämpfung an der Ferse nach 480 km um 16 bis 33 Prozent schlechter."},
+        {"h": "Du spürst nicht alles", "p": "Die Läufer in dieser Studie merkten kaum, dass ihre Schuhe härter geworden waren. Achte deshalb auf Kilometer und Gefühl, und schau dir den Schuh an. Das können Anzeichen dafür sein, dass ein Paar am Ende ist:", "ul": ["Der Schuh fühlt sich flacher oder härter an als früher.", "Deine Beine fühlen sich nach normalen Läufen in genau diesem Paar müder an, in einem anderen aber nicht.", "Du bekommst Blasen oder Schmerzen an neuen Stellen, obwohl sich sonst nichts geändert hat."]},
+        {"h": "Schau dir den Schuh an", "p": "Die Zwischensohle kann seitlich Falten und Risse bekommen, und die Laufsohle kann glatt oder schief werden. Stell die Schuhe auf einen Tisch und schau, ob sie zu einer Seite kippen."},
+        {"h": "Wechsle zwischen zwei Paaren", "p": "Eine Studie begleitete 264 Freizeitläufer 22 Wochen lang. Wer zwischen mehreren Paaren wechselte, verletzte sich seltener. Die Studie zeigt einen Zusammenhang, keine gesicherte Ursache. Mit zwei Paaren merkst du auch leichter, wenn sich eines anders anfühlt."},
+        {"h": "Pfleg deine Schuhe", "ul": ["Nimm deine Laufschuhe nur zum Laufen und trag im Alltag andere.", "Lass nasse Schuhe bei Zimmertemperatur mit Zeitungspapier darin trocknen, niemals auf der Heizung."]},
+        {"h": "Vor einem Wettkampf", "p": "Ein neues Paar braucht ein paar Läufe, bis es sich wie deins anfühlt. Wechsle lieber ein paar Wochen vor dem Start als im letzten Moment."},
+        {"h": "So hilft Mila", "p": "Mila behält deine Schuhe und Kilometer im Blick, und der Coach sagt dir, wann es Zeit wird, nach einem neuen Paar zu schauen. Dein Schuh-Logbuch kannst du aus einem Foto oder einer CSV-Datei übernehmen."},
+        {"h": "Quellen", "links": [{"t": "Cornwall und McPoil 2017: Dämpfung von Laufschuhen nach 480 km (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534152"}, {"t": "Escamilla-Martínez et al. 2020: Laufschuhe und Druck unter dem Fuß (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084282"}, {"t": "Malisoux et al. 2015: mehrere Paar Schuhe und Laufverletzungen (englisch)", "u": "https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/"}]}
       ]
     }
   },
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "mat-fore-langpass", "en": "what-to-eat-before-a-long-run", "de": "essen-vor-dem-langen-lauf" },
+    "approved": true, "art": "food", "updated": "2027-01-01", "race": [20, 1000],
+    "slug": {"sv": "mat-fore-langpass", "en": "what-to-eat-before-a-long-run", "de": "essen-vor-dem-langen-lauf"},
     "sv": {
       "title": "Vad ska jag äta före ett långpass?",
-      "description": "Vad du äter före ett långpass avgör hur passet känns. Så lägger du upp måltiden kvällen före, frukosten och det sista mellanmålet.",
+      "description": "Maten före ett långpass kan avgöra hur det känns. Så lägger du upp middagen kvällen före, frukosten och det sista mellanmålet.",
+      "alt": "Tecknad bild: en skål gröt med banan på ett bord i morgonljus, med skogen bakom.",
       "blocks": [
-        { "p": "Ett långpass är ett pass där energin i kroppen faktiskt spelar roll. Du behöver inte göra det krångligt, men det lönar sig att tänka ett steg före." },
-        { "h": "Kvällen före", "p": "Ät en vanlig, rejäl middag med en bra portion kolhydrater – pasta, ris, potatis eller bröd – och något protein. Det handlar inte om att äta dubbelt, utan om att inte skära ned. Undvik att testa nya, kryddstarka eller väldigt fiberrika rätter just den kvällen." },
-        { "h": "Frukosten", "p": "Ät gärna 2–3 timmar före passet, så hinner magen jobba klart. Bra exempel:", "ul": [
-          "Gröt med banan och lite honung.",
-          "Ljust bröd eller knäckebröd med pålägg, och en frukt.",
-          "Yoghurt med müsli, om magen tål det."
-        ] },
-        { "p": "Drick ett par glas vatten till frukosten." },
-        { "h": "Om du springer tidigt", "p": "Har du inte tid för en hel frukost räcker ofta något lättsmält 30–60 minuter före: en banan, en skiva bröd med sylt eller en sportdryck." },
-        { "h": "Under passet", "p": "Är passet längre än ungefär 75–90 minuter kan det hjälpa att ta med energi, till exempel sportdryck, gel eller russin. Långpassen är det bästa tillfället att öva på det du tänker använda i ett lopp." },
-        { "h": "Efter passet", "p": "Ät en måltid med kolhydrater och protein inom någon timme, och drick." },
-        { "h": "Testa dig fram", "p": "Magar är olika. Det som fungerar för en kompis kanske inte fungerar för dig, så pröva på långpassen – aldrig för första gången på tävlingsdagen. Har du en sjukdom, en ätstörning eller särskilda behov kring mat bör du prata med vården eller en dietist." },
-        { "h": "Så hjälper Mila", "p": "I Mila kan du fota eller beskriva en måltid, och coachen uppskattar den och kopplar den till din träning. Lägger du till ett lopp får du dessutom en energiplan för banan." }
+        {"p": "Under ett långpass spelar energin i kroppen stor roll. Det behöver inte vara krångligt, men det lönar sig att tänka ett steg före."},
+        {"h": "Kvällen före", "p": "Ät en vanlig, rejäl middag med en bra portion kolhydrater, som pasta, ris, potatis eller bröd, och något protein. Du behöver inte äta dubbelt, men skär inte ned. Undvik rätter som är nya för dig, starkt kryddade eller väldigt fiberrika just den kvällen."},
+        {"h": "Frukosten", "p": "Ät gärna 2 till 3 timmar före passet, så hinner magen jobba undan. Har du lätt för att få ont i magen håller du nere fett och fibrer. Några exempel:", "ul": ["Gröt med banan och lite honung.", "Ljust bröd med pålägg, och en frukt.", "Yoghurt med müsli, om magen tål det."]},
+        {"p": "Drick ett par glas vatten till frukosten."},
+        {"h": "Om du springer tidigt", "p": "Hinner du inte med en hel frukost kan något lättsmält 30 till 60 minuter före räcka: en banan, en skiva bröd med sylt eller en sportdryck."},
+        {"h": "Under passet", "p": "För hårda pass som är längre än en timme är riktmärket 30 till 60 gram kolhydrater i timmen, till exempel från sportdryck, gel eller russin. Springer du lugnare behöver du mindre. Långpassen är det bästa tillfället att öva på det du tänker använda i ett lopp."},
+        {"h": "Efter passet", "p": "Ät en måltid med kolhydrater och protein, gärna inom ett par timmar, och drick."},
+        {"h": "Testa dig fram", "p": "Magar är olika. Det som fungerar för en kompis kanske inte fungerar för dig, så prova på långpassen och aldrig för första gången på tävlingsdagen. Har du en sjukdom, en ätstörning eller särskilda behov kring mat bör du prata med vården eller en dietist."},
+        {"h": "Så hjälper Mila", "p": "I Mila kan du fota eller beskriva en måltid, och coachen uppskattar den och kopplar den till din träning. Lägger du till ett lopp får du dessutom en energiplan för banan."},
+        {"h": "Källor", "links": [{"t": "Internationella sällskapet för idrottsnutrition 2017: när du äter runt träningen", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471"}, {"t": "Oliveira m.fl. 2014: magbesvär under träning", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}, {"t": "Techniker Krankenkasse: kolhydrater före och under träning (tyska)", "u": "https://www.tk.de/techniker/magazin/sport/basics/kohlenhydrate-sporternaehrung-energiequelle-2004660"}]}
       ]
     },
     "en": {
       "title": "What should I eat before a long run?",
-      "description": "What you eat before a long run shapes how it feels. How to plan dinner the night before, breakfast and that last snack.",
+      "description": "What you eat before a long run can shape how it feels. How to plan dinner the night before, breakfast and that last snack.",
+      "alt": "Illustration: a bowl of oatmeal with banana on a table in morning light, with the forest behind.",
       "blocks": [
-        { "p": "A long run is one where the fuel in your body really matters. You don't need to overcomplicate it, but it pays to think one step ahead." },
-        { "h": "The night before", "p": "Have a normal, hearty dinner with a good portion of carbs – pasta, rice, potatoes or bread – plus some protein. The point isn't to eat twice as much, just not to cut back. Skip new, spicy or very high-fiber dishes that evening." },
-        { "h": "Breakfast", "p": "Ideally eat 2–3 hours before your run so your stomach has time to settle. Good options:", "ul": [
-          "Oatmeal with banana and a little honey.",
-          "White bread or crispbread with a topping, plus a piece of fruit.",
-          "Yogurt with granola, if your stomach handles it."
-        ] },
-        { "p": "Drink a couple of glasses of water with breakfast." },
-        { "h": "If you run early", "p": "No time for a full breakfast? Something easy to digest 30–60 minutes before is often enough: a banana, a slice of bread with jam or a sports drink." },
-        { "h": "During the run", "p": "If the run lasts longer than about 75–90 minutes, it can help to bring fuel, such as a sports drink, gels or raisins. Long runs are the best chance to practice with whatever you plan to use in a race." },
-        { "h": "After the run", "p": "Eat a meal with carbs and protein within an hour or so, and drink." },
-        { "h": "Find what works for you", "p": "Every stomach is different. What works for a friend may not work for you, so experiment on your long runs – never for the first time on race day. If you have an illness, an eating disorder or special dietary needs, talk to a healthcare professional or a dietitian." },
-        { "h": "How Mila helps", "p": "In Mila you can snap a photo of a meal or describe it, and the coach estimates it and connects it to your training. Add a race and you also get a fueling plan for the course." }
+        {"p": "On a long run, the fuel in your body really matters. It doesn't have to be complicated, but it pays to think one step ahead."},
+        {"h": "The night before", "p": "Have a normal, hearty dinner with a good portion of carbs, such as pasta, rice, potatoes or bread, plus some protein. You don't need to eat twice as much, but don't cut back. Skip dishes that are new to you, very spicy or very high in fiber that evening."},
+        {"h": "Breakfast", "p": "Ideally eat 2 to 3 hours before your run so your stomach has time to settle. If your stomach is easily upset, go easy on fat and fiber. A few examples:", "ul": ["Oatmeal with banana and a little honey.", "White bread with a topping, plus a piece of fruit.", "Yogurt with granola, if your stomach handles it."]},
+        {"p": "Drink a couple of glasses of water with breakfast."},
+        {"h": "If you run early", "p": "No time for a full breakfast? Something easy to digest 30 to 60 minutes before can be enough: a banana, a slice of bread with jam or a sports drink."},
+        {"h": "During the run", "p": "For hard runs longer than an hour, the guideline is 30 to 60 grams of carbs per hour, for example from a sports drink, gels or raisins. If you run easier, you need less. Long runs are the best chance to practice with whatever you plan to use in a race."},
+        {"h": "After the run", "p": "Eat a meal with carbs and protein, ideally within a couple of hours, and drink."},
+        {"h": "Find what works for you", "p": "Every stomach is different. What works for a friend may not work for you, so experiment on your long runs and never for the first time on race day. If you have an illness, an eating disorder or special dietary needs, talk to a healthcare professional or a dietitian."},
+        {"h": "How Mila helps", "p": "In Mila you can snap a photo of a meal or describe it, and the coach estimates it and connects it to your training. Add a race and you also get a fueling plan for the course."},
+        {"h": "Sources", "links": [{"t": "International Society of Sports Nutrition 2017: when to eat around training", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471"}, {"t": "Oliveira et al. 2014: stomach trouble during exercise", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}, {"t": "Techniker Krankenkasse: carbs before and during exercise (in German)", "u": "https://www.tk.de/techniker/magazin/sport/basics/kohlenhydrate-sporternaehrung-energiequelle-2004660"}]}
       ]
     },
     "de": {
       "title": "Was solltest du vor einem langen Lauf essen?",
-      "description": "Was du vor einem langen Lauf isst, entscheidet, wie er sich anfühlt. So planst du das Abendessen am Vortag, das Frühstück und den letzten Snack.",
+      "description": "Was du vor einem langen Lauf isst, kann entscheiden, wie er sich anfühlt. So planst du Abendessen, Frühstück und den letzten Snack.",
+      "alt": "Zeichnung: eine Schale Haferbrei mit Banane auf einem Tisch im Morgenlicht, dahinter der Wald.",
       "blocks": [
-        { "p": "Bei einem langen Lauf spielt die Energie in deinem Körper wirklich eine Rolle. Du musst es nicht kompliziert machen, aber es lohnt sich, einen Schritt vorauszudenken." },
-        { "h": "Am Abend vorher", "p": "Iss ein normales, sättigendes Abendessen mit einer ordentlichen Portion Kohlenhydrate – Nudeln, Reis, Kartoffeln oder Brot – und etwas Eiweiß. Es geht nicht darum, doppelt so viel zu essen, sondern darum, nicht zu sparen. Probier an diesem Abend keine neuen, scharfen oder sehr ballaststoffreichen Gerichte aus." },
-        { "h": "Das Frühstück", "p": "Iss am besten 2–3 Stunden vor dem Lauf, dann hat dein Magen Zeit, fertig zu werden. Gute Beispiele:", "ul": [
-          "Haferbrei mit Banane und etwas Honig.",
-          "Helles Brot oder Knäckebrot mit Belag und dazu ein Stück Obst.",
-          "Joghurt mit Müsli, wenn dein Magen das verträgt."
-        ] },
-        { "p": "Trink zum Frühstück ein paar Gläser Wasser." },
-        { "h": "Wenn du früh läufst", "p": "Keine Zeit für ein ganzes Frühstück? Dann reicht oft etwas leicht Verdauliches 30–60 Minuten vorher: eine Banane, eine Scheibe Brot mit Marmelade oder ein Sportgetränk." },
-        { "h": "Während des Laufs", "p": "Dauert der Lauf länger als etwa 75–90 Minuten, kann es helfen, Energie mitzunehmen, zum Beispiel ein Sportgetränk, Gels oder Rosinen. Lange Läufe sind die beste Gelegenheit, das zu üben, was du im Wettkampf verwenden willst." },
-        { "h": "Nach dem Lauf", "p": "Iss innerhalb von etwa einer Stunde eine Mahlzeit mit Kohlenhydraten und Eiweiß, und trink etwas." },
-        { "h": "Probier aus, was zu dir passt", "p": "Jeder Magen ist anders. Was bei einem Freund funktioniert, klappt bei dir vielleicht nicht. Probier es deshalb bei langen Läufen aus – nie zum ersten Mal am Wettkampftag. Wenn du eine Erkrankung, eine Essstörung oder besondere Bedürfnisse bei der Ernährung hast, sprich mit deiner Ärztin, deinem Arzt oder einer Ernährungsfachkraft." },
-        { "h": "So hilft Mila", "p": "In Mila kannst du eine Mahlzeit fotografieren oder beschreiben, und der Coach schätzt sie ein und verknüpft sie mit deinem Training. Fügst du einen Wettkampf hinzu, bekommst du außerdem einen Verpflegungsplan für die Strecke." }
+        {"p": "Bei einem langen Lauf spielt die Energie in deinem Körper eine große Rolle. Es muss nicht kompliziert sein, aber es lohnt sich, einen Schritt vorauszudenken."},
+        {"h": "Am Abend vorher", "p": "Iss ein normales, sättigendes Abendessen mit einer ordentlichen Portion Kohlenhydrate, etwa Nudeln, Reis, Kartoffeln oder Brot, und etwas Eiweiß. Du musst nicht doppelt so viel essen, aber spar auch nicht. Lass an diesem Abend Gerichte weg, die neu für dich, sehr scharf oder sehr ballaststoffreich sind."},
+        {"h": "Das Frühstück", "p": "Iss am besten 2 bis 3 Stunden vor dem Lauf, dann hat dein Magen Zeit, fertig zu werden. Ist dein Magen empfindlich, iss wenig Fett und Ballaststoffe. Ein paar Beispiele:", "ul": ["Haferbrei mit Banane und etwas Honig.", "Helles Brot mit Belag und dazu ein Stück Obst.", "Joghurt mit Müsli, wenn dein Magen das verträgt."]},
+        {"p": "Trink zum Frühstück ein paar Gläser Wasser."},
+        {"h": "Wenn du früh läufst", "p": "Keine Zeit für ein ganzes Frühstück? Dann kann etwas leicht Verdauliches 30 bis 60 Minuten vorher reichen: eine Banane, eine Scheibe Brot mit Marmelade oder ein Sportgetränk."},
+        {"h": "Während des Laufs", "p": "Bei harten Läufen, die länger als eine Stunde dauern, sind 30 bis 60 Gramm Kohlenhydrate pro Stunde der Richtwert, zum Beispiel aus Sportgetränk, Gels oder Rosinen. Läufst du ruhiger, brauchst du weniger. Lange Läufe sind die beste Gelegenheit, das zu üben, was du im Wettkampf verwenden willst."},
+        {"h": "Nach dem Lauf", "p": "Iss eine Mahlzeit mit Kohlenhydraten und Eiweiß, am besten innerhalb von ein paar Stunden, und trink etwas."},
+        {"h": "Probier aus, was zu dir passt", "p": "Jeder Magen ist anders. Was bei anderen funktioniert, klappt bei dir vielleicht nicht. Probier es deshalb bei langen Läufen aus und nie zum ersten Mal am Wettkampftag. Wenn du eine Erkrankung, eine Essstörung oder besondere Bedürfnisse bei der Ernährung hast, sprich mit deiner Ärztin, deinem Arzt oder einer Ernährungsfachkraft."},
+        {"h": "So hilft Mila", "p": "In Mila kannst du eine Mahlzeit fotografieren oder beschreiben, und der Coach schätzt sie ein und verknüpft sie mit deinem Training. Fügst du einen Wettkampf hinzu, bekommst du außerdem einen Verpflegungsplan für die Strecke."},
+        {"h": "Quellen", "links": [{"t": "Techniker Krankenkasse: Kohlenhydrate vor und beim Sport", "u": "https://www.tk.de/techniker/magazin/sport/basics/kohlenhydrate-sporternaehrung-energiequelle-2004660"}, {"t": "Internationale Gesellschaft für Sporternährung 2017: wann du rund ums Training isst (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471"}, {"t": "Oliveira et al. 2014: Magenprobleme beim Sport (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}]}
       ]
     }
   },
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "kolhydrater-under-lopp", "en": "carbs-during-half-marathon-and-marathon", "de": "kohlenhydrate-halbmarathon-marathon" },
+    "approved": true, "art": "carbs", "updated": "2027-01-01", "race": [20, 43.5],
+    "slug": {"sv": "kolhydrater-under-lopp", "en": "carbs-during-half-marathon-and-marathon", "de": "kohlenhydrate-halbmarathon-marathon"},
     "sv": {
       "title": "Kolhydrater under halvmaraton och maraton",
       "description": "Behöver du gel på ett halvmaraton? Hur mycket kolhydrater tar löpare under ett maraton? En praktisk guide till energi och dryck under loppet.",
+      "alt": "Tecknad bild: en vätskekontroll längs banan med muggar på ett bord och en löpare på väg fram.",
       "blocks": [
-        { "p": "Kroppen har ett begränsat förråd av kolhydrater. På ett halvmaraton räcker det för de flesta en bra bit, på ett maraton gör det sällan det hela vägen. Därför är energi under loppet en del av förberedelsen, inte en detalj." },
-        { "h": "Halvmaraton", "p": "Springer du under ungefär 1,5 timme klarar många sig på vatten och kanske lite sportdryck. Är du ute längre kan en gel eller sportdryck en bit in i loppet göra slutet lättare. Ta den hellre i god tid än när du redan känner dig tom." },
-        { "h": "Maraton", "p": "Här planerar de flesta energin i förväg. Vanliga riktmärken för löpare är omkring 30–60 gram kolhydrater i timmen, och en del som har tränat magen på det tar mer. En gel innehåller ofta runt 20–30 gram, och en mugg sportdryck några gram till drygt tio beroende på blandning." },
-        { "h": "Praktiska råd", "ul": [
-          "Börja tidigt, till exempel efter 30–45 minuter, och ta sedan lite i taget med jämna mellanrum.",
-          "Ta gelen nära en vätskekontroll och drick vatten till.",
-          "Kolla vad arrangören bjuder på och var vätskekontrollerna ligger, så vet du vad du behöver bära själv.",
-          "Öva på långpassen med exakt det du ska använda i loppet. Magen går att träna."
-        ] },
-        { "h": "Dryck", "p": "Drick efter törst och väder; i värme behöver du mer. Mer är inte alltid bättre – att dricka långt mer än du gör av med kan också vara riskabelt." },
-        { "h": "När magen protesterar", "p": "Sänk takten, ta mindre mängder oftare och byt till sportdryck om gelen inte går ned. Har du återkommande magbesvär eller en sjukdom som påverkar blodsocker, prata med vården före loppet." },
-        { "h": "Så hjälper Mila", "p": "Lägger du till ditt lopp i Mila får du en energiplan för banan. Med Apple Watch kan loppläget påminna dig om energin under loppet." }
+        {"p": "Kroppens förråd av kolhydrater är begränsat. På ett halvmaraton räcker det en bra bit för de flesta, på ett maraton sällan hela vägen. Därför är energin under loppet en del av förberedelsen."},
+        {"h": "Halvmaraton", "p": "Springer du på under ungefär en och en halv timme klarar du dig kanske på vatten och lite sportdryck. Är du ute längre kan en gel eller sportdryck en bit in i loppet göra slutet lättare. Ta den i god tid och vänta inte tills du känner dig tom."},
+        {"h": "Maraton", "p": "Här planerar du energin i förväg. För lopp på två till tre timmar är riktmärket i forskningen upp till ungefär 60 gram kolhydrater i timmen. För riktigt långa lopp nämns omkring 90 gram, men då behövs en blandning av olika sorters kolhydrater och en mage som har övat.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Lopp på två till tre timmar", "v": "högst 60 g", "a": 60}, {"l": "Riktigt långa lopp, med tränad mage", "v": "ca 90 g", "a": 90, "c": "long"}], "cap": "Gram kolhydrater i timmen, enligt en översikt från 2014. Det är övre riktmärken och inget du måste nå upp till."}},
+        {"p": "Springer du i lugnare fart behöver du mindre. Den som är ute i fem timmar på ett maraton kanske inte har nytta av 90 gram i timmen. Hur mycket en gel ger står på förpackningen, ofta mellan 20 och 30 gram."},
+        {"h": "Praktiska råd", "ul": ["Börja tidigt i loppet och ta sedan lite i taget med jämna mellanrum.", "Ta gelen nära en vätskekontroll och drick vatten till.", "Kolla vad arrangören bjuder på och var vätskekontrollerna ligger, så vet du vad du behöver bära själv.", "Öva på långpassen med exakt det du ska använda i loppet. Magen går att träna."]},
+        {"h": "Dryck", "p": "Drick när du är törstig. I värme behöver du mer. Mer är inte alltid bättre: den som dricker långt mer än törsten säger kan få farligt låg salthalt i blodet."},
+        {"h": "När magen protesterar", "p": "Sänk takten, ta mindre mängder oftare och byt till sportdryck om gelen inte går ned. Har du återkommande magbesvär eller en sjukdom som påverkar blodsockret, prata med vården före loppet."},
+        {"h": "Så hjälper Mila", "p": "Lägger du till ditt lopp i Mila får du en energiplan för banan. Med Apple Watch kan loppläget påminna dig om energin under loppet."},
+        {"h": "Källor", "links": [{"t": "Jeukendrup 2014: kolhydrater under träning och tävling", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807"}, {"t": "Hew-Butler m.fl. 2017: låg salthalt i blodet vid idrott", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5334560"}, {"t": "Oliveira m.fl. 2014: magbesvär under träning", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}]}
       ]
     },
     "en": {
       "title": "Carbs during a half marathon and marathon",
       "description": "Do you need gels for a half marathon? How many carbs do runners take in a marathon? A practical guide to fueling and drinking during your race.",
+      "alt": "Illustration: an aid station along the course with cups on a table and a runner coming up to it.",
       "blocks": [
-        { "p": "Your body can only store a limited amount of carbohydrate. In a half marathon that carries most runners a good way; in a marathon it rarely lasts the whole distance. That's why fueling during the race is part of your preparation, not a detail." },
-        { "h": "Half marathon", "p": "If you finish in under about 1.5 hours, many runners get by on water and maybe a little sports drink. If you're out there longer, a gel or some sports drink partway through can make the final stretch easier. Take it in good time rather than once you already feel empty." },
-        { "h": "Marathon", "p": "Here most runners plan their fueling ahead of time. A common guideline is around 30–60 grams of carbohydrate per hour, and some who have trained their gut for it take more. A gel often contains about 20–30 grams, and a cup of sports drink anywhere from a few grams to just over ten, depending on the mix." },
-        { "h": "Practical tips", "ul": [
-          "Start early, for example after 30–45 minutes, and then take a little at a time at regular intervals.",
-          "Take your gel near an aid station and wash it down with water.",
-          "Check what the organizer hands out and where the aid stations are, so you know what you need to carry yourself.",
-          "Practice on your long runs with exactly what you'll use in the race. Your gut can be trained."
-        ] },
-        { "h": "Drinking", "p": "Drink according to thirst and the weather; in the heat you need more. More isn't always better – drinking far more than you lose can also be risky." },
-        { "h": "When your stomach complains", "p": "Ease the pace, take smaller amounts more often and switch to sports drink if gels won't go down. If you have recurring stomach trouble or a condition that affects your blood sugar, talk to a healthcare professional before the race." },
-        { "h": "How Mila helps", "p": "Add your race in Mila and you get a fueling plan for the course. With Apple Watch, race mode can remind you to fuel during the race." }
+        {"p": "Your body can only store a limited amount of carbohydrate. In a half marathon that carries most runners a good way; in a marathon it rarely lasts the whole distance. That's why fueling during the race is part of your preparation."},
+        {"h": "Half marathon", "p": "If you finish in under about an hour and a half, you may get by on water and a little sports drink. If you're out there longer, a gel or some sports drink partway through can make the final stretch easier. Take it in good time and don't wait until you feel empty."},
+        {"h": "Marathon", "p": "Here you plan your fueling ahead of time. For races of two to three hours, the guideline in the research is up to about 60 grams of carbs per hour. For very long races, around 90 grams is mentioned, but that takes a mix of different carbs and a stomach that has practiced.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Races of two to three hours", "v": "up to 60 g", "a": 60}, {"l": "Very long races, with a trained gut", "v": "about 90 g", "a": 90, "c": "long"}], "cap": "Grams of carbs per hour, from a 2014 review. These are upper guidelines, not something you have to reach."}},
+        {"p": "If you run at an easier effort, you need less. Someone who is out for five hours in a marathon may have no use for 90 grams an hour. The pack tells you how much a gel gives, often between 20 and 30 grams."},
+        {"h": "Practical tips", "ul": ["Start early in the race and then take a little at a time at regular intervals.", "Take your gel near an aid station and wash it down with water.", "Check what the organizer hands out and where the aid stations are, so you know what you need to carry yourself.", "Practice on your long runs with exactly what you'll use in the race. Your gut can be trained."]},
+        {"h": "Drinking", "p": "Drink when you're thirsty. In the heat you need more. More isn't always better: drinking far beyond your thirst can make the salt level in your blood dangerously low."},
+        {"h": "When your stomach complains", "p": "Ease the pace, take smaller amounts more often and switch to sports drink if gels won't go down. If you have recurring stomach trouble or a condition that affects your blood sugar, talk to a healthcare professional before the race."},
+        {"h": "How Mila helps", "p": "Add your race in Mila and you get a fueling plan for the course. With Apple Watch, race mode can remind you to fuel during the race."},
+        {"h": "Sources", "links": [{"t": "Jeukendrup 2014: carbs during training and racing", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807"}, {"t": "Hew-Butler et al. 2017: low blood salt during exercise", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5334560"}, {"t": "Oliveira et al. 2014: stomach trouble during exercise", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}]}
       ]
     },
     "de": {
       "title": "Kohlenhydrate im Halbmarathon und Marathon",
       "description": "Brauchst du Gels beim Halbmarathon? Wie viele Kohlenhydrate nehmen Läufer im Marathon zu sich? Ein praktischer Ratgeber zu Energie und Trinken im Rennen.",
+      "alt": "Zeichnung: eine Verpflegungsstelle an der Strecke mit Bechern auf einem Tisch, eine laufende Person kommt näher.",
       "blocks": [
-        { "p": "Dein Körper hat nur einen begrenzten Vorrat an Kohlenhydraten. Im Halbmarathon reicht er bei den meisten ein gutes Stück weit, im Marathon selten bis ins Ziel. Deshalb ist Energie während des Rennens Teil deiner Vorbereitung und kein Detail." },
-        { "h": "Halbmarathon", "p": "Läufst du unter etwa 1,5 Stunden, kommen viele mit Wasser und vielleicht etwas Sportgetränk aus. Bist du länger unterwegs, kann ein Gel oder Sportgetränk nach einem Teil der Strecke das Ende leichter machen. Nimm es lieber rechtzeitig als erst, wenn du dich schon leer fühlst." },
-        { "h": "Marathon", "p": "Hier planen die meisten ihre Energie im Voraus. Ein gängiger Richtwert für Läufer sind etwa 30–60 Gramm Kohlenhydrate pro Stunde, und manche, die ihren Magen daran gewöhnt haben, nehmen mehr. Ein Gel enthält oft rund 20–30 Gramm, ein Becher Sportgetränk je nach Mischung ein paar bis gut zehn Gramm." },
-        { "h": "Praktische Tipps", "ul": [
-          "Fang früh an, zum Beispiel nach 30–45 Minuten, und nimm dann in regelmäßigen Abständen immer ein wenig.",
-          "Nimm das Gel kurz vor einer Verpflegungsstelle und trink Wasser dazu.",
-          "Schau nach, was der Veranstalter anbietet und wo die Verpflegungsstellen liegen, dann weißt du, was du selbst tragen musst.",
-          "Übe bei langen Läufen mit genau dem, was du im Rennen verwenden willst. Den Magen kann man trainieren."
-        ] },
-        { "h": "Trinken", "p": "Trink nach Durst und Wetter; bei Hitze brauchst du mehr. Mehr ist nicht immer besser – deutlich mehr zu trinken, als du verlierst, kann ebenfalls riskant sein." },
-        { "h": "Wenn der Magen streikt", "p": "Nimm das Tempo raus, nimm öfter kleinere Mengen und steig auf Sportgetränk um, wenn das Gel nicht runtergeht. Hast du wiederkehrende Magenprobleme oder eine Erkrankung, die deinen Blutzucker beeinflusst, sprich vor dem Rennen mit deiner Ärztin oder deinem Arzt." },
-        { "h": "So hilft Mila", "p": "Fügst du dein Rennen in Mila hinzu, bekommst du einen Verpflegungsplan für die Strecke. Mit der Apple Watch kann dich der Wettkampfmodus während des Rennens an die Verpflegung erinnern." }
+        {"p": "Dein Körper hat nur einen begrenzten Vorrat an Kohlenhydraten. Im Halbmarathon reicht er bei den meisten ein gutes Stück weit, im Marathon selten bis ins Ziel. Deshalb gehört die Energie im Rennen zu deiner Vorbereitung."},
+        {"h": "Halbmarathon", "p": "Läufst du unter etwa eineinhalb Stunden, kommst du vielleicht mit Wasser und etwas Sportgetränk aus. Bist du länger unterwegs, kann ein Gel oder Sportgetränk nach einem Teil der Strecke das Ende leichter machen. Nimm es rechtzeitig und warte nicht, bis du dich leer fühlst."},
+        {"h": "Marathon", "p": "Hier planst du deine Energie im Voraus. Für Rennen von zwei bis drei Stunden nennt die Forschung bis zu etwa 60 Gramm Kohlenhydrate pro Stunde als Richtwert. Für sehr lange Rennen sind es rund 90 Gramm, aber dafür brauchst du eine Mischung verschiedener Kohlenhydrate und einen Magen, der das geübt hat.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Rennen von zwei bis drei Stunden", "v": "bis 60 g", "a": 60}, {"l": "Sehr lange Rennen, mit trainiertem Magen", "v": "ca. 90 g", "a": 90, "c": "long"}], "cap": "Gramm Kohlenhydrate pro Stunde, laut einer Übersicht von 2014. Das sind obere Richtwerte, die du nicht erreichen musst."}},
+        {"p": "Läufst du ruhiger, brauchst du weniger. Wer im Marathon fünf Stunden unterwegs ist, hat von 90 Gramm pro Stunde vielleicht keinen Nutzen. Wie viel ein Gel liefert, steht auf der Packung, oft zwischen 20 und 30 Gramm."},
+        {"h": "Praktische Tipps", "ul": ["Fang früh im Rennen an und nimm dann in regelmäßigen Abständen immer ein wenig.", "Nimm das Gel kurz vor einer Verpflegungsstelle und trink Wasser dazu.", "Schau nach, was der Veranstalter anbietet und wo die Verpflegungsstellen liegen, dann weißt du, was du selbst tragen musst.", "Übe bei langen Läufen mit genau dem, was du im Rennen verwenden willst. Den Magen kann man trainieren."]},
+        {"h": "Trinken", "p": "Trink, wenn du Durst hast. Bei Hitze brauchst du mehr. Mehr ist nicht immer besser: Wer weit über den Durst hinaus trinkt, kann einen gefährlich niedrigen Salzgehalt im Blut bekommen."},
+        {"h": "Wenn der Magen streikt", "p": "Nimm das Tempo raus, nimm öfter kleinere Mengen und steig auf Sportgetränk um, wenn das Gel nicht runtergeht. Hast du wiederkehrende Magenprobleme oder eine Erkrankung, die deinen Blutzucker beeinflusst, sprich vor dem Rennen mit deiner Ärztin oder deinem Arzt."},
+        {"h": "So hilft Mila", "p": "Fügst du dein Rennen in Mila hinzu, bekommst du einen Verpflegungsplan für die Strecke. Mit der Apple Watch kann dich der Wettkampfmodus während des Rennens an die Verpflegung erinnern."},
+        {"h": "Quellen", "links": [{"t": "Jeukendrup 2014: Kohlenhydrate im Training und Wettkampf (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807"}, {"t": "Hew-Butler et al. 2017: niedriger Salzgehalt im Blut beim Sport (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5334560"}, {"t": "Oliveira et al. 2014: Magenprobleme beim Sport (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/"}]}
       ]
     }
   },
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "trana-efter-dagsform", "en": "train-by-how-you-feel", "de": "training-nach-tagesform" },
+    "approved": true, "art": "form", "updated": "2027-01-01",
+    "slug": {"sv": "trana-efter-dagsform", "en": "train-by-how-you-feel", "de": "training-nach-tagesform"},
     "sv": {
       "title": "Träna efter dagsform",
-      "description": "Rätt pass på rätt dag. Så tränar du efter hur kroppen och livet faktiskt ser ut i dag – och varför det ofta ger mer än att följa schemat till punkt och pricka.",
+      "description": "Rätt pass på rätt dag. Så tränar du efter hur kroppen och livet ser ut i dag, och därför får schemat gärna ändra sig.",
+      "alt": "Tecknad bild: en stig som delar sig i två i gryningen, med en löpare som väljer väg.",
       "blocks": [
-        { "p": "Ett träningsschema är skrivet innan du vet hur veckan blir. Du sover dåligt, jobbar sent, är förkyld eller känner dig piggare än någonsin. Att träna efter dagsform betyder att schemat får anpassa sig efter dig – inte tvärtom." },
-        { "h": "Lyssna på flera signaler, inte en", "ul": [
-          "Hur har du sovit de senaste nätterna?",
-          "Hur känns benen när du går i trappan?",
-          "Hur stressigt är livet just nu?",
-          "Hur kändes de senaste passen?"
-        ] },
-        { "p": "En enstaka dålig natt betyder sällan något." },
-        { "h": "Byt plats hellre än att stryka", "p": "Känns det tungt en dag med ett hårt pass inplanerat, kan du ofta flytta det en dag eller två och springa lugnt i dag. Det hårda passet gör mest nytta när kroppen är redo för det." },
-        { "h": "De lugna passen ska vara lugna", "p": "Det vanligaste misstaget är att springa de lätta passen för fort. Då blir du för trött för att få ut något av de hårda." },
-        { "h": "Var ärlig om sjukdom", "p": "Feber, ont i halsen med allmänpåverkan eller en skada som gör att du ändrar steget är skäl att vila. Är du osäker, avstå hellre och fråga vården om något inte går över." },
-        { "h": "Det är helheten som räknas", "p": "Ett missat pass spelar nästan aldrig någon roll. Det som bygger formen är veckorna och månaderna av lagom träning som du orkar med." },
-        { "h": "Så hjälper Mila", "p": "Varje morgon får du coachens besked och dagens pass. Säg till coachen med egna ord när livet ändras." }
+        {"p": "Ett träningsschema skrivs innan du vet hur veckan blir. Du sover dåligt, jobbar sent, blir förkyld eller känner dig piggare än på länge. Att träna efter dagsform betyder att schemat anpassar sig efter dig."},
+        {"h": "Lyssna på flera signaler", "ul": ["Hur har du sovit de senaste nätterna?", "Hur känns benen när du går i trappan?", "Hur stressigt är livet just nu?", "Hur kändes de senaste passen?"]},
+        {"p": "En enda dålig natt behöver inte betyda så mycket. I en genomgång av många studier blev uthålligheten i snitt omkring 3 procent sämre efter en natt med kort sömn."},
+        {"h": "Byt plats hellre än att stryka", "p": "Känns det tungt en dag med ett hårt pass inplanerat kan du ofta flytta det en dag eller två och springa lugnt i dag. Det hårda passet går lättare att göra bra när du är utvilad."},
+        {"h": "Håll de lugna passen lugna", "p": "Springer du de lugna passen för fort kan du bli för trött för att få ut något av de hårda. På ett lugnt pass ska du kunna prata obehindrat."},
+        {"h": "Var ärlig om sjukdom", "p": "Träna aldrig med feber. Har du ont i halsen eller i kroppen, eller känner dig sjuk, väntar du tills du mår bra. Har du en skada som gör att du ändrar steget vilar du från löpningen. Fråga vården om något inte går över."},
+        {"h": "Det är helheten som räknas", "p": "Formen byggs av veckor och månader med träning som du orkar med. En forskningsöversikt visar att uthålligheten kan hålla i sig i upp till 15 veckor med två pass i veckan, om du behåller ansträngningen i dem. Ett missat pass är därför sällan något att oroa sig för."},
+        {"h": "Så hjälper Mila", "p": "Varje morgon får du coachens besked och dagens pass. Säg till coachen med egna ord när livet ändras."},
+        {"h": "Källor", "links": [{"t": "1177: Kan man träna fast man är lite sjuk?", "u": "https://www.1177.se/liv--halsa/fysisk-aktivitet-och-traning/olika-satt-att-trana/kan-man-trana-fast-man-ar-lite-sjuk/"}, {"t": "Craven m.fl. 2022: sömnbrist och fysisk prestation", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}, {"t": "Spiering m.fl. 2021: hur lite träning som räcker för att hålla formen", "u": "https://pubmed.ncbi.nlm.nih.gov/33629972"}, {"t": "Pratprovet hos vältränade personer", "u": "https://pubmed.ncbi.nlm.nih.gov/21311346/"}]}
       ]
     },
     "en": {
       "title": "Train by how you feel today",
-      "description": "The right session on the right day. How to train around how your body and life actually look today – and why it often beats following the plan to the letter.",
+      "description": "The right session on the right day. How to train around how your body and life look today, and why your plan should be allowed to change.",
+      "alt": "Illustration: a trail that splits in two at dawn, with a runner choosing which way to go.",
       "blocks": [
-        { "p": "A training plan is written before you know how your week will go. You sleep badly, work late, catch a cold or feel fresher than ever. Training by how you feel means the plan adapts to you – not the other way around." },
-        { "h": "Listen to several signals, not just one", "ul": [
-          "How have you slept the last few nights?",
-          "How do your legs feel when you take the stairs?",
-          "How stressful is life right now?",
-          "How did your last few runs feel?"
-        ] },
-        { "p": "A single bad night rarely means much." },
-        { "h": "Move it rather than skip it", "p": "If you feel heavy on a day with a hard session planned, you can often push it back a day or two and run easy today. The hard session does the most good when your body is ready for it." },
-        { "h": "Keep your easy runs easy", "p": "The most common mistake is running the easy days too fast. Then you're too tired to get anything out of the hard ones." },
-        { "h": "Be honest about illness", "p": "A fever, a sore throat that makes you feel unwell all over, or an injury that changes your stride are reasons to rest. If you're unsure, it's better to hold off, and see a healthcare professional if something doesn't go away." },
-        { "h": "It's the big picture that counts", "p": "One missed run almost never matters. What builds fitness is weeks and months of sensible training you can keep up." },
-        { "h": "How Mila helps", "p": "Every morning you get the coach's call and today's session. Tell the coach in your own words when life changes." }
+        {"p": "A training plan is written before you know how your week will go. You sleep badly, work late, catch a cold or feel fresher than you have in ages. Training by how you feel means the plan adapts to you."},
+        {"h": "Listen to several signals", "ul": ["How have you slept the last few nights?", "How do your legs feel when you take the stairs?", "How stressful is life right now?", "How did your last few runs feel?"]},
+        {"p": "A single bad night doesn't have to mean much. In a review of many studies, endurance dropped by about 3 percent on average after a short night."},
+        {"h": "Move it rather than skip it", "p": "If you feel heavy on a day with a hard session planned, you can often push it back a day or two and run easy today. The hard session is easier to do well when you're rested."},
+        {"h": "Keep your easy runs easy", "p": "If you run the easy days too fast, you can end up too tired to get anything out of the hard ones. On an easy run you should be able to talk freely."},
+        {"h": "Be honest about illness", "p": "Never train with a fever. If your whole body aches, or the symptoms are in your chest, wait until you feel well. If an injury changes your stride, rest from running. See a healthcare professional if something doesn't go away."},
+        {"h": "It's the big picture that counts", "p": "Fitness is built by weeks and months of training you can keep up. A research review shows that endurance can last for up to 15 weeks on two runs a week, if you keep up the effort in them. So one missed run is rarely anything to worry about."},
+        {"h": "How Mila helps", "p": "Every morning you get the coach's call and today's session. Tell the coach in your own words when life changes."},
+        {"h": "Sources", "links": [{"t": "Mayo Clinic: Can you work out with a cold?", "u": "https://www.mayoclinic.org/healthy-lifestyle/fitness/expert-answers/exercise/faq-20058494"}, {"t": "Craven et al. 2022: sleep loss and physical performance", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}, {"t": "Spiering et al. 2021: how little training it takes to stay fit", "u": "https://pubmed.ncbi.nlm.nih.gov/33629972"}, {"t": "The talk test in well-trained people", "u": "https://pubmed.ncbi.nlm.nih.gov/21311346/"}]}
       ]
     },
     "de": {
       "title": "Training nach Tagesform",
-      "description": "Die richtige Einheit am richtigen Tag. So trainierst du danach, wie Körper und Alltag heute wirklich aussehen – und warum das oft mehr bringt als sturer Plan.",
+      "description": "Die richtige Einheit am richtigen Tag. So trainierst du danach, wie Körper und Alltag heute aussehen, und darum darf sich dein Plan ändern.",
+      "alt": "Zeichnung: ein Weg, der sich im Morgenlicht gabelt, und eine laufende Person, die ihre Richtung wählt.",
       "blocks": [
-        { "p": "Ein Trainingsplan wird geschrieben, bevor du weißt, wie deine Woche wird. Du schläfst schlecht, arbeitest lange, bist erkältet oder fühlst dich fitter als je zuvor. Nach Tagesform zu trainieren heißt, dass sich der Plan nach dir richtet – nicht umgekehrt." },
-        { "h": "Achte auf mehrere Signale, nicht nur auf eins", "ul": [
-          "Wie hast du in den letzten Nächten geschlafen?",
-          "Wie fühlen sich deine Beine auf der Treppe an?",
-          "Wie stressig ist dein Leben gerade?",
-          "Wie haben sich deine letzten Läufe angefühlt?"
-        ] },
-        { "p": "Eine einzelne schlechte Nacht hat selten etwas zu bedeuten." },
-        { "h": "Lieber verschieben als streichen", "p": "Fühlst du dich an einem Tag mit einer harten Einheit schwer, kannst du sie oft um einen oder zwei Tage verschieben und heute locker laufen. Die harte Einheit bringt am meisten, wenn dein Körper bereit dafür ist." },
-        { "h": "Lockere Läufe bleiben locker", "p": "Der häufigste Fehler ist, die lockeren Läufe zu schnell zu laufen. Dann bist du zu müde, um aus den harten etwas herauszuholen." },
-        { "h": "Sei ehrlich bei Krankheit", "p": "Fieber, Halsschmerzen, die dich insgesamt angeschlagen machen, oder eine Verletzung, durch die sich dein Laufschritt verändert, sind Gründe für eine Pause. Wenn du unsicher bist, lass es lieber und geh zur Ärztin oder zum Arzt, wenn etwas nicht besser wird." },
-        { "h": "Das große Ganze zählt", "p": "Ein ausgelassener Lauf spielt fast nie eine Rolle. Was deine Form aufbaut, sind Wochen und Monate mit maßvollem Training, das du durchhältst." },
-        { "h": "So hilft Mila", "p": "Jeden Morgen bekommst du die Einschätzung des Coachs und deine Einheit des Tages. Sag dem Coach in deinen eigenen Worten, wenn sich in deinem Leben etwas ändert." }
+        {"p": "Ein Trainingsplan wird geschrieben, bevor du weißt, wie deine Woche wird. Du schläfst schlecht, arbeitest lange, bist erkältet oder fühlst dich so fit wie lange nicht. Nach Tagesform zu trainieren heißt, dass sich der Plan nach dir richtet."},
+        {"h": "Achte auf mehrere Signale", "ul": ["Wie hast du in den letzten Nächten geschlafen?", "Wie fühlen sich deine Beine auf der Treppe an?", "Wie stressig ist dein Leben gerade?", "Wie haben sich deine letzten Läufe angefühlt?"]},
+        {"p": "Eine einzelne schlechte Nacht muss nicht viel bedeuten. In einer Auswertung vieler Studien sank die Ausdauer nach einer kurzen Nacht im Schnitt um etwa 3 Prozent."},
+        {"h": "Lieber verschieben als streichen", "p": "Fühlst du dich an einem Tag mit einer harten Einheit schwer, kannst du sie oft um einen oder zwei Tage verschieben und heute locker laufen. Die harte Einheit gelingt leichter, wenn du ausgeruht bist."},
+        {"h": "Lockere Läufe bleiben locker", "p": "Läufst du die lockeren Läufe zu schnell, bist du vielleicht zu müde, um aus den harten etwas herauszuholen. Bei einem lockeren Lauf solltest du ganz normal reden können."},
+        {"h": "Sei ehrlich bei Krankheit", "p": "Trainiere nie mit Fieber. Fühlst du dich richtig krank oder hast du starke Beschwerden, warte, bis es dir gut geht. Verändert eine Verletzung deinen Laufschritt, mach Pause vom Laufen. Geh zur Ärztin oder zum Arzt, wenn etwas nicht besser wird."},
+        {"h": "Das große Ganze zählt", "p": "Deine Form entsteht in Wochen und Monaten mit Training, das du durchhältst. Eine Übersichtsarbeit zeigt, dass die Ausdauer mit zwei Einheiten pro Woche bis zu 15 Wochen erhalten bleiben kann, wenn du dich dabei gleich stark anstrengst. Ein verpasster Lauf ist deshalb selten ein Grund zur Sorge."},
+        {"h": "So hilft Mila", "p": "Jeden Morgen bekommst du die Einschätzung des Coachs und deine Einheit des Tages. Sag dem Coach in deinen eigenen Worten, wenn sich in deinem Leben etwas ändert."},
+        {"h": "Quellen", "links": [{"t": "AOK: Sport bei Erkältung", "u": "https://www.aok.de/pk/magazin/sport/fitness/sport-bei-erkaeltung-das-sollten-sie-beachten/"}, {"t": "Craven et al. 2022: Schlafmangel und körperliche Leistung (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}, {"t": "Spiering et al. 2021: wie wenig Training reicht, um die Form zu halten (englisch)", "u": "https://pubmed.ncbi.nlm.nih.gov/33629972"}, {"t": "Der Sprechtest bei gut Trainierten (englisch)", "u": "https://pubmed.ncbi.nlm.nih.gov/21311346/"}]}
       ]
     }
   },
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "forsta-loppet", "en": "preparing-for-your-first-race", "de": "dein-erster-wettkampf" },
+    "approved": true, "art": "race", "updated": "2027-01-01", "race": [0, 15],
+    "slug": {"sv": "forsta-loppet", "en": "preparing-for-your-first-race", "de": "dein-erster-wettkampf"},
     "sv": {
       "title": "Inför ditt första lopp",
-      "description": "Ska du springa ditt första lopp? Så förbereder du dig veckorna före, kvällen före och på startlinjen – från nummerlapp till mål.",
+      "description": "Ska du springa ditt första lopp? Så förbereder du dig veckorna före, kvällen före och på startlinjen, från nummerlapp till mål.",
+      "alt": "Tecknad bild: löpare på väg mot en målbåge med vimplar i gryningen.",
       "blocks": [
-        { "p": "Det första loppet är något särskilt. Med lite förberedelse blir det en dag du minns för rätt saker." },
-        { "h": "Välj ett lopp som passar dig", "p": "5 eller 10 km är en bra start. Kolla datum, starttid, banan och om det finns maxtid. Anmäl dig i god tid – populära lopp blir fulla." },
-        { "h": "Veckorna före", "ul": [
-          "Spring regelbundet och öka lugnt. Mängden ska kännas hanterbar.",
-          "Gör minst ett par pass i det tempo du tänker springa loppet i.",
-          "Bestäm skor och kläder i förväg och spring i dem. Inga nyheter på tävlingsdagen."
-        ] },
-        { "h": "Sista veckan", "p": "Minska mängden, men spring några korta pass så att benen håller sig pigga. Sov ordentligt de sista nätterna – natten före är inte lika viktig som du tror." },
-        { "h": "Kvällen före", "p": "Lägg fram allt: nummerlapp, säkerhetsnålar eller nummerlappsbälte, kläder efter väder, klocka och något att äta efter målgång. Ät en vanlig middag." },
-        { "h": "Loppdagen", "ul": [
-          "Ät frukost i god tid och var på plats tidigt. Köerna till toaletterna är längre än man tror.",
-          "Värm upp med lugn jogg och några korta stegringar.",
-          "Ställ dig i rätt startfålla. Det är lätt att springa för fort de första kilometrarna, så håll igen.",
-          "Ta vatten vid vätskekontrollerna om det är varmt eller om loppet är långt."
-        ] },
-        { "h": "Efter målgång", "p": "Gå en stund, drick och ät något. Njut – du har gjort det." },
-        { "h": "Så hjälper Mila", "p": "Hitta ditt lopp i Milas loppregister och lägg till det i din plan. Coachen planerar veckorna fram till start efter din form, och inför loppet får du en prognos, en tempoplan, en energiplan, Är jag redo? och loppmorgon. Efteråt jämför du kilometertiderna med planen och får coachens loppanalys." }
+        {"p": "Det första loppet är något särskilt. Med lite förberedelse blir det en dag du minns för rätt saker."},
+        {"h": "Välj ett lopp som passar dig", "p": "5 eller 10 km är en bra start. Kolla datum, starttid, banan och om det finns maxtid. Anmäl dig i god tid, för populära lopp kan bli fulla."},
+        {"h": "Veckorna före", "ul": ["Spring regelbundet och öka lugnt. Mängden ska kännas hanterbar.", "Gör ett par pass i det tempo du tänker springa loppet i.", "Bestäm skor och kläder i förväg och spring i dem. Inga nyheter på tävlingsdagen."]},
+        {"h": "Sista veckan", "p": "Spring kortare, men behåll några pass så att benen är vana. Forskare som har gått igenom 14 studier på vältränade idrottare såg bäst effekt när mängden minskade med 41 till 60 procent och farten och antalet pass var som vanligt. För dig som springer ditt första lopp är det mer en riktning än ett recept."},
+        {"p": "Sov ordentligt de sista nätterna. Det är vanligt att sova dåligt natten före, och en kort natt behöver inte förstöra loppet. I snitt tar den omkring 3 procent av uthålligheten."},
+        {"h": "Kvällen före", "p": "Lägg fram allt: nummerlapp, säkerhetsnålar eller nummerlappsbälte, kläder efter väder, klocka och något att äta efter målgång. Ät en vanlig middag."},
+        {"h": "Loppdagen", "ul": ["Ät frukost i god tid och var på plats tidigt. Köerna till toaletterna kan vara långa.", "Värm upp med lugn jogg och några korta stegringar.", "Ställ dig i rätt startfålla. Det är lätt att springa för fort de första kilometrarna, så håll igen.", "Ta vatten vid vätskekontrollerna om det är varmt eller om loppet är långt."]},
+        {"h": "Efter målgång", "p": "Gå en stund, drick och ät något. Njut av det, du har sprungit ditt första lopp."},
+        {"h": "Så hjälper Mila", "p": "Hitta ditt lopp i Milas loppregister och lägg till det i din plan. Coachen planerar veckorna fram till start efter din form, och inför loppet får du en prognos, en tempoplan, en energiplan, Är jag redo? och loppmorgon. Efteråt jämför du kilometertiderna med planen och får coachens loppanalys."},
+        {"h": "Källor", "links": [{"t": "Wang m.fl. 2023: att trappa ned före en tävling", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171681/"}, {"t": "Craven m.fl. 2022: sömnbrist och fysisk prestation", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}]}
       ]
     },
     "en": {
       "title": "Getting ready for your first race",
-      "description": "Running your first race? How to prepare in the weeks before, the night before and on the start line – from race bib to finish.",
+      "description": "Running your first race? How to prepare in the weeks before, the night before and on the start line, from race bib to finish.",
+      "alt": "Illustration: runners heading for a finish arch with bunting at dawn.",
       "blocks": [
-        { "p": "Your first race is something special. With a little preparation, it becomes a day you remember for the right reasons." },
-        { "h": "Pick a race that suits you", "p": "A 5K or 10K is a great place to start. Check the date, start time, course and whether there's a cutoff time. Sign up early – popular races fill up." },
-        { "h": "The weeks before", "ul": [
-          "Run regularly and build up gradually. The volume should feel manageable.",
-          "Do at least a couple of runs at the pace you plan to race.",
-          "Decide on shoes and clothes in advance and run in them. Nothing new on race day."
-        ] },
-        { "h": "The last week", "p": "Cut back on volume, but do a few short runs to keep your legs fresh. Sleep well the last few nights – the night before matters less than you think." },
-        { "h": "The night before", "p": "Lay everything out: race bib, safety pins or a race belt, clothes for the weather, your watch and something to eat after the finish. Have a normal dinner." },
-        { "h": "Race day", "ul": [
-          "Eat breakfast in good time and get there early. The lines for the restrooms are longer than you'd expect.",
-          "Warm up with an easy jog and a few short strides.",
-          "Line up in the right start corral. It's easy to go out too fast in the first kilometers, so hold back.",
-          "Take water at the aid stations if it's hot or the race is long."
-        ] },
-        { "h": "After the finish", "p": "Keep walking for a bit, drink and eat something. Enjoy it – you did it." },
-        { "h": "How Mila helps", "p": "Find your race in Mila's race directory and add it to your plan. The coach plans the weeks up to race day around your form, and before the race you get a forecast, a pace plan, a fueling plan, Am I ready? and Race morning. Afterwards you compare your kilometer splits with the plan and get the coach's race analysis." }
+        {"p": "Your first race is something special. With a little preparation, it becomes a day you remember for the right reasons."},
+        {"h": "Pick a race that suits you", "p": "A 5K or 10K is a great place to start. Check the date, start time, course and whether there's a cutoff time. Sign up early, because popular races can fill up."},
+        {"h": "The weeks before", "ul": ["Run regularly and build up gradually. The volume should feel manageable.", "Do a couple of runs at the pace you plan to race.", "Decide on shoes and clothes in advance and run in them. Nothing new on race day."]},
+        {"h": "The last week", "p": "Run shorter, but keep a few runs so your legs stay used to it. Researchers who went through 14 studies of well-trained athletes saw the best effect when volume dropped by 41 to 60 percent while pace and number of sessions stayed the same. For your first race, take that as a direction rather than a recipe."},
+        {"p": "Sleep well the last few nights. It's common to sleep badly the night before, and a short night doesn't have to ruin your race. On average it takes about 3 percent off your endurance."},
+        {"h": "The night before", "p": "Lay everything out: race bib, safety pins or a race belt, clothes for the weather, your watch and something to eat after the finish. Have a normal dinner."},
+        {"h": "Race day", "ul": ["Eat breakfast in good time and get there early. The lines for the restrooms can be long.", "Warm up with an easy jog and a few short strides.", "Line up in the right start corral. It's easy to go out too fast in the first kilometers, so hold back.", "Take water at the aid stations if it's hot or the race is long."]},
+        {"h": "After the finish", "p": "Keep walking for a bit, drink and eat something. Enjoy it, you've run your first race."},
+        {"h": "How Mila helps", "p": "Find your race in Mila's race directory and add it to your plan. The coach plans the weeks up to race day around your form, and before the race you get a forecast, a pace plan, a fueling plan, Am I ready? and Race morning. Afterwards you compare your kilometer splits with the plan and get the coach's race analysis."},
+        {"h": "Sources", "links": [{"t": "Wang et al. 2023: tapering before a competition", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171681/"}, {"t": "Craven et al. 2022: sleep loss and physical performance", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}]}
       ]
     },
     "de": {
       "title": "Vor deinem ersten Wettkampf",
-      "description": "Du läufst deinen ersten Wettkampf? So bereitest du dich in den Wochen davor, am Vorabend und an der Startlinie vor – von der Startnummer bis ins Ziel.",
+      "description": "Du läufst deinen ersten Wettkampf? So bereitest du dich in den Wochen davor, am Vorabend und am Start vor, von der Startnummer bis ins Ziel.",
+      "alt": "Zeichnung: Laufende auf dem Weg zu einem Zielbogen mit Wimpeln im Morgenlicht.",
       "blocks": [
-        { "p": "Der erste Wettkampf ist etwas Besonderes. Mit ein wenig Vorbereitung wird er zu einem Tag, an den du dich aus den richtigen Gründen erinnerst." },
-        { "h": "Wähl einen Lauf, der zu dir passt", "p": "5 oder 10 km sind ein guter Einstieg. Prüf Datum, Startzeit, Strecke und ob es ein Zeitlimit gibt. Melde dich rechtzeitig an – beliebte Läufe sind schnell ausgebucht." },
-        { "h": "Die Wochen davor", "ul": [
-          "Lauf regelmäßig und steigere dich behutsam. Der Umfang sollte sich machbar anfühlen.",
-          "Lauf mindestens ein paar Einheiten in dem Tempo, das du im Wettkampf laufen willst.",
-          "Leg Schuhe und Kleidung vorher fest und lauf darin. Nichts Neues am Wettkampftag."
-        ] },
-        { "h": "Die letzte Woche", "p": "Reduzier den Umfang, aber lauf ein paar kurze Einheiten, damit die Beine frisch bleiben. Schlaf in den letzten Nächten gut – die Nacht direkt davor ist nicht so wichtig, wie du denkst." },
-        { "h": "Am Vorabend", "p": "Leg alles bereit: Startnummer, Sicherheitsnadeln oder Startnummernband, Kleidung passend zum Wetter, Uhr und etwas zu essen für nach dem Ziel. Iss ein ganz normales Abendessen." },
-        { "h": "Am Wettkampftag", "ul": [
-          "Frühstücke rechtzeitig und sei früh vor Ort. Die Schlangen vor den Toiletten sind länger, als man denkt.",
-          "Wärm dich mit lockerem Traben und ein paar kurzen Steigerungen auf.",
-          "Stell dich in den richtigen Startblock. Auf den ersten Kilometern läuft man leicht zu schnell, also halte dich zurück.",
-          "Nimm an den Verpflegungsstellen Wasser, wenn es warm ist oder der Lauf lang."
-        ] },
-        { "h": "Nach dem Ziel", "p": "Geh noch eine Weile, trink und iss etwas. Genieß es – du hast es geschafft." },
-        { "h": "So hilft Mila", "p": "Finde deinen Lauf in Milas Wettkampfverzeichnis und füge ihn deinem Plan hinzu. Der Coach plant die Wochen bis zum Start nach deiner Form, und vor dem Rennen bekommst du eine Prognose, einen Pace-Plan, einen Verpflegungsplan, Bin ich bereit? und den Wettkampfmorgen. Danach vergleichst du deine Kilometerzeiten mit dem Plan und bekommst die Rennanalyse des Coachs." }
+        {"p": "Der erste Wettkampf ist etwas Besonderes. Mit ein wenig Vorbereitung wird er zu einem Tag, an den du dich aus den richtigen Gründen erinnerst."},
+        {"h": "Wähl einen Lauf, der zu dir passt", "p": "5 oder 10 km sind ein guter Einstieg. Prüf Datum, Startzeit, Strecke und ob es ein Zeitlimit gibt. Melde dich rechtzeitig an, denn beliebte Läufe können ausgebucht sein."},
+        {"h": "Die Wochen davor", "ul": ["Lauf regelmäßig und steigere dich behutsam. Der Umfang sollte sich machbar anfühlen.", "Lauf ein paar Einheiten in dem Tempo, das du im Wettkampf laufen willst.", "Leg Schuhe und Kleidung vorher fest und lauf darin. Nichts Neues am Wettkampftag."]},
+        {"h": "Die letzte Woche", "p": "Lauf kürzer, aber behalte ein paar Einheiten bei, damit deine Beine im Rhythmus bleiben. Forschende, die 14 Studien mit gut trainierten Sportlern ausgewertet haben, sahen die beste Wirkung, wenn der Umfang um 41 bis 60 Prozent sank und Tempo und Zahl der Einheiten gleich blieben. Für deinen ersten Wettkampf ist das eher eine Richtung als ein Rezept."},
+        {"p": "Schlaf in den letzten Nächten gut. Viele schlafen in der Nacht davor schlecht, und eine kurze Nacht muss dein Rennen nicht verderben. Im Schnitt kostet sie etwa 3 Prozent Ausdauer."},
+        {"h": "Am Vorabend", "p": "Leg alles bereit: Startnummer, Sicherheitsnadeln oder Startnummernband, Kleidung passend zum Wetter, Uhr und etwas zu essen für nach dem Ziel. Iss ein ganz normales Abendessen."},
+        {"h": "Am Wettkampftag", "ul": ["Frühstücke rechtzeitig und sei früh vor Ort. Die Schlangen vor den Toiletten können lang sein.", "Wärm dich mit lockerem Traben und ein paar kurzen Steigerungen auf.", "Stell dich in den richtigen Startblock. Auf den ersten Kilometern läuft man leicht zu schnell, also halte dich zurück.", "Nimm an den Verpflegungsstellen Wasser, wenn es warm ist oder der Lauf lang."]},
+        {"h": "Nach dem Ziel", "p": "Geh noch eine Weile, trink und iss etwas. Genieß es, du hast deinen ersten Wettkampf geschafft."},
+        {"h": "So hilft Mila", "p": "Finde deinen Lauf in Milas Wettkampfverzeichnis und füge ihn deinem Plan hinzu. Der Coach plant die Wochen bis zum Start nach deiner Form, und vor dem Rennen bekommst du eine Prognose, einen Pace-Plan, einen Verpflegungsplan, Bin ich bereit? und den Wettkampfmorgen. Danach vergleichst du deine Kilometerzeiten mit dem Plan und bekommst die Rennanalyse des Coachs."},
+        {"h": "Quellen", "links": [{"t": "Wang et al. 2023: weniger Training vor dem Wettkampf (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171681/"}, {"t": "Craven et al. 2022: Schlafmangel und körperliche Leistung (englisch)", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"}]}
       ]
     }
   },
   {
-    "approved": true,
-    "updated": "2026-10-16",
-    "slug": { "sv": "kladsel-kyla-regn", "en": "running-in-cold-and-rain-what-to-wear", "de": "laufbekleidung-kaelte-regen" },
+    "approved": true, "art": "cold", "updated": "2027-01-01",
+    "slug": {"sv": "kladsel-kyla-regn", "en": "running-in-cold-and-rain-what-to-wear", "de": "laufbekleidung-kaelte-regen"},
     "sv": {
-      "title": "Löpning i kyla och regn – kläder",
-      "description": "Vad ska jag ha på mig när jag springer i kyla, blåst eller regn? Lager för lager – så håller du dig varm och torr utan att bli för varm.",
+      "title": "Löpning i kyla och regn: kläder",
+      "description": "Vad ska jag ha på mig när jag springer i kyla, blåst eller regn? Lager för lager, så att du håller dig varm utan att bli för varm.",
+      "alt": "Tecknad bild: en löpare i mössa och jacka på en snöig stig mellan granar, med regn och snö i luften.",
       "blocks": [
-        { "p": "Det finns sällan dåligt väder för löpning, bara kläder som inte passar vädret. Grundtanken: klä dig så att du fryser lite de första minuterna. Efter en kilometer eller två är du varm." },
-        { "h": "En tumregel", "p": "Klä dig som om det vore ungefär 10 grader varmare än termometern visar. Blåst, regn och fart gör det kallare; sol och lugnt väder varmare." },
-        { "h": "Lager för lager", "ul": [
-          "Närmast kroppen: funktionsmaterial eller ull som transporterar bort fukt. Undvik bomull – den blir blöt och kall.",
-          "Mellanlager när det är kallt: en tunn tröja med lite värme.",
-          "Ytterst: en vindjacka eller en lätt regnjacka. Det viktigaste plagget i blåst."
-        ] },
-        { "h": "Ungefärligt, för de flesta", "ul": [
-          "10 grader och uppåt: kortärmat eller tunn långärmad, shorts eller tights.",
-          "0–10 grader: långärmad tröja, tights, kanske tunna handskar.",
-          "Under noll: ett lager till, vindtät jacka, mössa eller pannband och handskar. Vid riktig kyla: skydda ansikte och händer."
-        ] },
-        { "h": "Regn", "p": "En lätt jacka med luftning räcker oftast; helt vattentätt blir varmt på insidan. En keps håller regnet borta från ögonen. Byt om direkt efter passet, för det är när du står still du blir kall." },
-        { "h": "Halka och mörker", "p": "Broddar eller dubbade skor på is. Reflexer och lampa när det är mörkt – syns du inte, finns du inte." },
-        { "h": "Glöm inte att dricka", "p": "Törsten känns mindre i kyla, men du gör av med vätska även då." },
-        { "h": "Så hjälper Mila", "p": "Varje morgon säger Mila vad du ska ha på dig för vädret, och när på dagen det är bäst att springa. Coachens pass kan också läggas i din kalender vid den tid som passar vädret bäst." }
+        {"p": "Klä dig så att du är lite sval de första minuterna. När du har sprungit en stund är du varm, och har du för mycket på dig blir kläderna blöta av svett."},
+        {"h": "En tumregel", "p": "Många löpare klär sig som om det vore ungefär 10 grader varmare än termometern visar. Det är en tumregel och ingen forskning, så justera efter hur du själv brukar frysa. Blåst och regn gör det kallare, sol och lugnt väder varmare."},
+        {"h": "Lager för lager", "cards": [{"i": "shirt", "b": "Närmast kroppen", "t": "Funktionsmaterial eller ull som leder bort fukt. Undvik bomull, som kan bli blöt och kall."}, {"i": "sun", "b": "I mitten", "t": "En tunn tröja med lite värme när det är kallt."}, {"i": "wind", "b": "Ytterst", "t": "En vindjacka eller lätt regnjacka när det blåser eller regnar. Annars klarar du dig ofta utan."}]},
+        {"h": "Ungefär så här", "cards": [{"b": "10 grader och uppåt", "t": "Kortärmat eller tunt långärmat, shorts eller tights."}, {"b": "0 till 10 grader", "t": "Långärmad tröja, tights och kanske tunna handskar."}, {"b": "Under noll", "t": "Ett lager till, vindtät jacka, mössa eller pannband och handskar. I riktig kyla skyddar du ansiktet också."}]},
+        {"p": "Alla fryser olika. Skriv gärna upp vad du hade på dig och hur det kändes, så vet du till nästa gång."},
+        {"h": "Regn", "p": "En lätt jacka som släpper ut fukt räcker ofta, för en helt tät blir varm på insidan. En keps håller regnet borta från ögonen. Är det både kallt och blött blir du kall fortare, så spring kortare eller välj en annan dag. Byt om direkt efter passet."},
+        {"h": "Halka och mörker", "p": "Ta broddar eller dubbade skor på is. Ha reflexer och lampa när det är mörkt, så att andra ser dig."},
+        {"h": "Glöm inte att dricka", "p": "Kyla kan göra dig upp till 40 procent mindre törstig, enligt en amerikansk studie, men du gör av med vätska även då."},
+        {"h": "Om du har hjärt- eller lungbesvär", "p": "Kall luft kan göra det tyngre att andas. Fråga vården vad som gäller för dig, och spring hellre inomhus de kallaste dagarna."},
+        {"h": "Så hjälper Mila", "p": "Varje morgon säger Mila vad du ska ha på dig för vädret, och när på dagen det är bäst att springa. Coachens pass kan också läggas i din kalender vid den tid som passar vädret bäst."},
+        {"h": "Källor", "links": [{"t": "Amerikanska idrottsmedicinska sällskapet 2021: träning i kyla", "u": "https://discovery.ucl.ac.uk/10138556/"}, {"t": "Mayo Clinic: träna säkert på vintern", "u": "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-how-to-exercise-safely-during-the-winter/"}, {"t": "British Heart Foundation: kallt väder och hjärtat", "u": "https://www.bhf.org.uk/informationsupport/support/practical-support/will-cold-weather-affect-my-heart-condition"}, {"t": "University of New Hampshire 2005: törst i kyla", "u": "https://www.newswise.com/articles/why-we-feel-less-thirsty-in-the-cold"}]}
       ]
     },
     "en": {
       "title": "Running in cold and rain: what to wear",
-      "description": "What should you wear to run in the cold, wind or rain? Layer by layer – how to stay warm and dry without overheating.",
+      "description": "What should you wear to run in the cold, wind or rain? Layer by layer, so you stay warm without overheating.",
+      "alt": "Illustration: a runner in a hat and jacket on a snowy trail between spruces, with rain and snow in the air.",
       "blocks": [
-        { "p": "There's rarely bad weather for running, only clothes that don't suit the weather. The basic idea: dress so you feel a little chilly for the first few minutes. After a kilometer or two, you'll be warm." },
-        { "h": "A rule of thumb", "p": "Dress as if it were about 10 °C (18 °F) warmer than the thermometer says. Wind, rain and speed make it feel colder; sun and calm weather, warmer." },
-        { "h": "Layer by layer", "ul": [
-          "Next to your skin: technical fabric or wool that wicks moisture away. Avoid cotton – it gets wet and cold.",
-          "A mid layer when it's cold: a thin top with a little warmth.",
-          "Outer layer: a wind jacket or a light rain jacket. Your most important piece in the wind."
-        ] },
-        { "h": "Roughly, for most runners", "ul": [
-          "10 °C and above: short sleeves or a thin long-sleeve top, shorts or tights.",
-          "0–10 °C: a long-sleeve top, tights, maybe thin gloves.",
-          "Below freezing: one more layer, a windproof jacket, a hat or headband, and gloves. In real cold, protect your face and hands."
-        ] },
-        { "h": "Rain", "p": "A light jacket with vents is usually enough; fully waterproof gets hot inside. A cap keeps the rain out of your eyes. Change right after your run, because standing still is when you get cold." },
-        { "h": "Ice and darkness", "p": "Traction devices or studded shoes on ice. Reflective gear and a light when it's dark – if you can't be seen, you're not safe." },
-        { "h": "Don't forget to drink", "p": "You feel less thirsty in the cold, but you still lose fluids." },
-        { "h": "How Mila helps", "p": "Every morning Mila tells you what to wear for the weather, and when in the day it's best to run. The coach's sessions can also go into your calendar at the time that suits the weather best." }
+        {"p": "Dress so you feel a little chilly for the first few minutes. Once you've been running for a while you'll be warm, and if you wear too much your clothes get wet with sweat."},
+        {"h": "A rule of thumb", "p": "Many runners dress as if it were about 10 °C (18 °F) warmer than the thermometer says. It's a rule of thumb, not research, so adjust for how easily you get cold. Wind and rain make it feel colder; sun and calm weather, warmer."},
+        {"h": "Layer by layer", "cards": [{"i": "shirt", "b": "Next to your skin", "t": "Technical fabric or wool that wicks moisture away. Avoid cotton, which can get wet and cold."}, {"i": "sun", "b": "In the middle", "t": "A thin top with a little warmth when it's cold."}, {"i": "wind", "b": "On the outside", "t": "A wind jacket or light rain jacket when it's windy or raining. Otherwise you can often do without."}]},
+        {"h": "Roughly like this", "cards": [{"b": "10 °C and above", "t": "Short sleeves or a thin long-sleeve top, shorts or tights."}, {"b": "0 to 10 °C", "t": "A long-sleeve top, tights and maybe thin gloves."}, {"b": "Below freezing", "t": "One more layer, a windproof jacket, a hat or headband, and gloves. In real cold, protect your face too."}]},
+        {"p": "Everyone feels the cold differently. Try noting what you wore and how it felt, so you know for next time."},
+        {"h": "Rain", "p": "A light jacket that lets moisture out is often enough, because a fully sealed one gets hot inside. A cap keeps the rain out of your eyes. When it's both cold and wet you get cold faster, so run shorter or pick another day. Change right after your run."},
+        {"h": "Ice and darkness", "p": "Use traction devices or studded shoes on ice. Wear reflective gear and a light when it's dark, so others can see you."},
+        {"h": "Don't forget to drink", "p": "The cold can make you up to 40 percent less thirsty, according to an American study, but you still lose fluids."},
+        {"h": "If you have a heart or lung condition", "p": "Cold air can make it harder to breathe. Ask your doctor what applies to you, and run indoors on the coldest days."},
+        {"h": "How Mila helps", "p": "Every morning Mila tells you what to wear for the weather, and when in the day it's best to run. The coach's sessions can also go into your calendar at the time that suits the weather best."},
+        {"h": "Sources", "links": [{"t": "American College of Sports Medicine 2021: exercise in cold weather", "u": "https://discovery.ucl.ac.uk/10138556/"}, {"t": "Mayo Clinic: how to exercise safely during the winter", "u": "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-how-to-exercise-safely-during-the-winter/"}, {"t": "British Heart Foundation: cold weather and your heart", "u": "https://www.bhf.org.uk/informationsupport/support/practical-support/will-cold-weather-affect-my-heart-condition"}, {"t": "University of New Hampshire 2005: thirst in the cold", "u": "https://www.newswise.com/articles/why-we-feel-less-thirsty-in-the-cold"}]}
       ]
     },
     "de": {
       "title": "Laufen bei Kälte und Regen: die richtige Kleidung",
-      "description": "Was ziehst du an, wenn du bei Kälte, Wind oder Regen läufst? Schicht für Schicht – so bleibst du warm und trocken, ohne zu überhitzen.",
+      "description": "Was ziehst du an, wenn du bei Kälte, Wind oder Regen läufst? Schicht für Schicht, damit du warm bleibst, ohne zu überhitzen.",
+      "alt": "Zeichnung: Eine Person läuft mit Mütze und Jacke auf einem verschneiten Weg zwischen Fichten, Regen und Schnee liegen in der Luft.",
       "blocks": [
-        { "p": "Es gibt selten schlechtes Laufwetter, nur Kleidung, die nicht zum Wetter passt. Der Grundgedanke: Zieh dich so an, dass dir in den ersten Minuten etwas kühl ist. Nach ein, zwei Kilometern ist dir warm." },
-        { "h": "Eine Faustregel", "p": "Zieh dich so an, als wäre es etwa 10 °C wärmer, als das Thermometer zeigt. Wind, Regen und Tempo machen es kälter, Sonne und Windstille wärmer." },
-        { "h": "Schicht für Schicht", "ul": [
-          "Direkt auf der Haut: Funktionsmaterial oder Wolle, die Feuchtigkeit nach außen leitet. Verzichte auf Baumwolle – sie wird nass und kalt.",
-          "Mittelschicht, wenn es kalt ist: ein dünnes Oberteil, das etwas wärmt.",
-          "Außen: eine Windjacke oder eine leichte Regenjacke. Das wichtigste Kleidungsstück bei Wind."
-        ] },
-        { "h": "Grob, für die meisten", "ul": [
-          "Ab 10 °C: kurzärmlig oder ein dünnes Langarmshirt, Shorts oder Tights.",
-          "0–10 °C: Langarmshirt, Tights, vielleicht dünne Handschuhe.",
-          "Unter null: eine Schicht mehr, eine winddichte Jacke, Mütze oder Stirnband und Handschuhe. Bei richtiger Kälte: Gesicht und Hände schützen."
-        ] },
-        { "h": "Regen", "p": "Eine leichte Jacke mit Belüftung reicht meistens; komplett wasserdicht wird es innen warm. Eine Kappe hält dir den Regen aus den Augen. Zieh dich direkt nach dem Lauf um, denn wenn du stillstehst, wird dir kalt." },
-        { "h": "Glätte und Dunkelheit", "p": "Spikes zum Überziehen oder Schuhe mit Spikes auf Eis. Reflektoren und eine Lampe, wenn es dunkel ist – wer nicht gesehen wird, ist nicht sicher." },
-        { "h": "Vergiss das Trinken nicht", "p": "Bei Kälte spürst du weniger Durst, verlierst aber trotzdem Flüssigkeit." },
-        { "h": "So hilft Mila", "p": "Jeden Morgen sagt dir Mila, was du bei dem Wetter anziehen solltest und wann am Tag du am besten läufst. Die Einheiten des Coachs lassen sich auch zu der Zeit in deinen Kalender legen, die am besten zum Wetter passt." }
+        {"p": "Zieh dich so an, dass dir in den ersten Minuten etwas kühl ist. Nach einer Weile ist dir warm, und wenn du zu viel anhast, werden die Sachen nass vom Schweiß."},
+        {"h": "Eine Faustregel", "p": "Viele ziehen sich an, als wäre es etwa 10 °C wärmer, als das Thermometer zeigt. Das ist eine Faustregel und keine Forschung, also pass sie daran an, wie leicht du frierst. Wind und Regen machen es kälter, Sonne und Windstille wärmer."},
+        {"h": "Schicht für Schicht", "cards": [{"i": "shirt", "b": "Direkt auf der Haut", "t": "Funktionsmaterial oder Wolle, die Feuchtigkeit nach außen leitet. Verzichte auf Baumwolle, sie kann nass und kalt werden."}, {"i": "sun", "b": "In der Mitte", "t": "Ein dünnes Oberteil, das etwas wärmt, wenn es kalt ist."}, {"i": "wind", "b": "Außen", "t": "Eine Windjacke oder leichte Regenjacke, wenn es windig ist oder regnet. Sonst geht es oft ohne."}]},
+        {"h": "Ungefähr so", "cards": [{"b": "Ab 10 °C", "t": "Kurzärmlig oder ein dünnes Langarmshirt, Shorts oder Tights."}, {"b": "0 bis 10 °C", "t": "Langarmshirt, Tights und vielleicht dünne Handschuhe."}, {"b": "Unter null", "t": "Eine Schicht mehr, eine winddichte Jacke, Mütze oder Stirnband und Handschuhe. Bei richtiger Kälte schützt du auch dein Gesicht."}]},
+        {"p": "Jeder friert anders. Schreib dir auf, was du anhattest und wie es war, dann weißt du es fürs nächste Mal."},
+        {"h": "Regen", "p": "Eine leichte Jacke, die Feuchtigkeit nach außen lässt, reicht oft, denn in einer ganz dichten wird es warm. Eine Kappe hält dir den Regen aus den Augen. Ist es kalt und nass zugleich, kühlst du schneller aus. Lauf dann kürzer oder an einem anderen Tag. Zieh dich direkt nach dem Lauf um."},
+        {"h": "Glätte und Dunkelheit", "p": "Nimm auf Eis Spikes zum Überziehen oder Schuhe mit Spikes. Trag im Dunkeln Reflektoren und eine Lampe, damit dich andere sehen."},
+        {"h": "Vergiss das Trinken nicht", "p": "Bei Kälte kannst du laut einer amerikanischen Studie bis zu 40 Prozent weniger Durst spüren, verlierst aber trotzdem Flüssigkeit."},
+        {"h": "Wenn du Herz- oder Lungenprobleme hast", "p": "Kalte Luft kann das Atmen schwerer machen. Frag deine Ärztin oder deinen Arzt, was für dich gilt, und lauf an den kältesten Tagen lieber drinnen."},
+        {"h": "So hilft Mila", "p": "Jeden Morgen sagt dir Mila, was du bei dem Wetter anziehen solltest und wann am Tag du am besten läufst. Die Einheiten des Coachs lassen sich auch zu der Zeit in deinen Kalender legen, die am besten zum Wetter passt."},
+        {"h": "Quellen", "links": [{"t": "Techniker Krankenkasse: Laufen an kalten Tagen", "u": "https://www.tk.de/techniker/magazin/sport/outdoorsport/laufen-an-kalten-tagen-2006178"}, {"t": "American College of Sports Medicine 2021: Sport bei Kälte (englisch)", "u": "https://discovery.ucl.ac.uk/10138556/"}, {"t": "Mayo Clinic: sicher trainieren im Winter (englisch)", "u": "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-how-to-exercise-safely-during-the-winter/"}, {"t": "British Heart Foundation: kaltes Wetter und das Herz (englisch)", "u": "https://www.bhf.org.uk/informationsupport/support/practical-support/will-cold-weather-affect-my-heart-condition"}, {"t": "University of New Hampshire 2005: Durst bei Kälte (englisch)", "u": "https://www.newswise.com/articles/why-we-feel-less-thirsty-in-the-cold"}]}
       ]
     }
   },
@@ -401,6 +329,7 @@
     "sv": {
       "title": "Ont i knät när du springer",
       "description": "Vad kan du ändra i träningen när knät gör ont, och när ska du söka vård? Råd med källor för dig som vill kunna fortsätta springa.",
+      "alt": "Tecknad bild: ett ben i löparsko på en skogsstig i gryningen, med ljusa ringar runt knät.",
       "short": "Vila några dagar och börja sedan om med kortare och lugnare pass. Går det bra ökar du lite i taget. Kontakta vården om besvären inte går över. Vänta inte om knät låser sig, svullnar kraftigt eller inte bär dig.",
       "blocks": [
         {"h": "Var gör det ont?", "fig": {"k": "knee", "alt": "Ett knä sett framifrån med två markeringar: 1 vid knäskålen och 2 på utsidan av knät.", "items": [{"b": "Runt eller bakom knäskålen", "t": "Det är vanligt när knät har fått mer belastning än det är vant vid. Ofta känns det också i trappor, på huk och när du har suttit länge."}, {"b": "På utsidan av knät", "t": "Det är det som 1177 kallar löparknä. Smärtan kommer under passet och ökar efter hand."}]}},
@@ -416,6 +345,7 @@
     "en": {
       "title": "Knee pain when you run",
       "description": "What can you change in your training when your knee hurts, and when should you get help? Advice with sources for runners who want to keep running.",
+      "alt": "Illustration: a runner's leg on a forest trail at dawn, with rings of light around the knee.",
       "short": "Rest for a few days, then start again with shorter, easier runs. If that goes well, add a little at a time. Get help if it doesn't settle. Don't wait if your knee locks, swells badly or won't take your weight.",
       "blocks": [
         {"h": "Where does it hurt?", "fig": {"k": "knee", "alt": "A knee seen from the front with two markers: 1 at the kneecap and 2 on the outside of the knee.", "items": [{"b": "Around or behind the kneecap", "t": "This is common when the knee has taken more load than it's used to. It's often called runner's knee. You may also feel it on stairs, when you squat and after sitting for a long time."}, {"b": "On the outside of the knee", "t": "This is often iliotibial band syndrome. The pain comes on during the run and builds as you go."}]}},
@@ -431,6 +361,7 @@
     "de": {
       "title": "Knieschmerzen beim Laufen",
       "description": "Was kannst du im Training ändern, wenn das Knie wehtut, und wann solltest du zum Arzt? Rat mit Quellen für alle, die weiterlaufen möchten.",
+      "alt": "Zeichnung: ein Bein im Laufschuh auf einem Waldweg im Morgenlicht, mit hellen Ringen um das Knie.",
       "short": "Mach ein paar Tage Pause und fang dann mit kürzeren, ruhigeren Läufen wieder an. Klappt das gut, steigerst du dich nach und nach. Lass dir helfen, wenn es nicht weggeht. Warte nicht, wenn das Knie blockiert, stark anschwillt oder dich nicht trägt.",
       "blocks": [
         {"h": "Wo tut es weh?", "fig": {"k": "knee", "alt": "Ein Knie von vorn mit zwei Markierungen: 1 an der Kniescheibe und 2 an der Außenseite des Knies.", "items": [{"b": "Um die Kniescheibe oder dahinter", "t": "Das ist häufig, wenn das Knie mehr belastet wurde, als es gewohnt ist. Oft spürst du es auch auf Treppen, in der Hocke und nach langem Sitzen."}, {"b": "An der Außenseite des Knies", "t": "Das wird meist Läuferknie genannt. Der Schmerz kommt während des Laufs und nimmt mit der Zeit zu."}]}},
@@ -446,6 +377,7 @@
     "nb": {
       "title": "Vondt i kneet når du løper",
       "description": "Hva kan du endre i treningen når kneet gjør vondt, og når bør du søke hjelp? Råd med kilder for deg som vil fortsette å løpe.",
+      "alt": "Tegning: et bein i løpesko på en skogssti ved daggry, med lyse ringer rundt kneet.",
       "short": "Hvil noen dager, og start igjen med kortere og roligere økter. Går det bra, øker du litt om gangen. Kontakt helsevesenet hvis plagene ikke gir seg. Ikke vent hvis kneet låser seg, hovner kraftig opp eller ikke bærer deg.",
       "blocks": [
         {"h": "Hvor gjør det vondt?", "fig": {"k": "knee", "alt": "Et kne sett forfra med to markeringer: 1 ved kneskålen og 2 på utsiden av kneet.", "items": [{"b": "Rundt eller bak kneskålen", "t": "Det er vanlig når kneet har fått mer belastning enn det er vant til. Ofte kjennes det også i trapper, på huk og når du har sittet lenge."}, {"b": "På utsiden av kneet", "t": "Dette kalles ofte løperkne eller langdistansekne. Smerten kommer etter en stund på turen, og gir seg gjerne når du hviler."}]}},
@@ -461,6 +393,7 @@
     "da": {
       "title": "Ondt i knæet, når du løber",
       "description": "Hvad kan du ændre i træningen, når knæet gør ondt, og hvornår skal du søge læge? Råd med kilder til dig, der gerne vil blive ved med at løbe.",
+      "alt": "Tegning: et ben i løbesko på en skovsti ved daggry, med lyse ringe om knæet.",
       "short": "Hvil et par dage, og begynd så igen med kortere og roligere ture. Går det godt, øger du lidt ad gangen. Søg læge, hvis det ikke går over. Vent ikke, hvis knæet låser, hæver kraftigt eller ikke kan bære dig.",
       "blocks": [
         {"h": "Hvor gør det ondt?", "fig": {"k": "knee", "alt": "Et knæ set forfra med to markeringer: 1 ved knæskallen og 2 på ydersiden af knæet.", "items": [{"b": "Rundt om eller bag knæskallen", "t": "Det er almindeligt, når knæet har fået mere belastning, end det er vant til. Ofte mærkes det også på trapper, på hug, og når du har siddet længe."}, {"b": "På ydersiden af knæet", "t": "Det er det, der kaldes løberknæ. Smerten kommer typisk efter 5 til 10 minutters løb og bliver så hurtigt værre."}]}},
@@ -476,6 +409,7 @@
     "fi": {
       "title": "Polvi kipeä juostessa",
       "description": "Mitä voit muuttaa harjoittelussa, kun polveen sattuu, ja milloin kannattaa hakeutua hoitoon? Neuvoja lähteineen sinulle, joka haluat jatkaa juoksemista.",
+      "alt": "Piirros: juoksijan jalka metsäpolulla aamunkoitteessa, polven ympärillä vaaleita renkaita.",
       "short": "Lepää muutama päivä ja aloita sitten uudelleen lyhyemmillä ja kevyemmillä lenkeillä. Jos se sujuu, lisää vähän kerrallaan. Hakeudu hoitoon, jos vaiva ei mene ohi. Älä odota, jos polvi lukkiutuu, turpoaa voimakkaasti tai ei kanna.",
       "blocks": [
         {"h": "Mihin sattuu?", "fig": {"k": "knee", "alt": "Polvi edestä kuvattuna, kaksi merkkiä: 1 polvilumpion kohdalla ja 2 polven ulkosyrjällä.", "items": [{"b": "Polvilumpion ympärille tai taakse", "t": "Tämä on tavallista, kun polvi on saanut enemmän kuormitusta kuin mihin se on tottunut. Kipu tuntuu usein myös portaissa, kyykyssä ja pitkän istumisen jälkeen."}, {"b": "Polven ulkosyrjälle", "t": "Tätä kutsutaan usein juoksijan polveksi. Kipu tulee lenkin aikana ja pahenee vähitellen."}]}},
@@ -491,6 +425,7 @@
     "fr": {
       "title": "Mal au genou en courant",
       "description": "Que changer à l’entraînement quand le genou fait mal, et quand consulter ? Des conseils avec leurs sources pour continuer à courir.",
+      "alt": "Dessin : une jambe de coureur sur un sentier de forêt à l’aube, avec des cercles de lumière autour du genou.",
       "short": "Repose-toi quelques jours, puis reprends avec des sorties plus courtes et plus calmes. Si tout va bien, augmente petit à petit. Consulte si la douleur ne passe pas. N’attends pas si ton genou est très gonflé, rouge et chaud, ou s’il ne te porte plus.",
       "blocks": [
         {"h": "Où as-tu mal ?", "fig": {"k": "knee", "alt": "Un genou vu de face avec deux repères : 1 sur la rotule et 2 sur le côté extérieur du genou.", "items": [{"b": "Autour de la rotule ou derrière", "t": "C’est fréquent quand le genou a été plus sollicité que d’habitude. On le sent souvent aussi dans les escaliers, en position accroupie et après être resté longtemps assis."}, {"b": "Sur le côté extérieur du genou", "t": "C’est souvent ce qu’on appelle le syndrome de l’essuie-glace. La douleur arrive après plusieurs minutes de course et passe en général au repos."}]}},
@@ -506,6 +441,7 @@
     "es": {
       "title": "Dolor de rodilla al correr",
       "description": "¿Qué puedes cambiar en el entreno cuando te duele la rodilla y cuándo ir al médico? Consejos con fuentes para quien quiere seguir corriendo.",
+      "alt": "Dibujo: la pierna de un corredor en un sendero del bosque al amanecer, con aros de luz alrededor de la rodilla.",
       "short": "Descansa unos días y vuelve con salidas más cortas y suaves. Si va bien, aumenta poco a poco. Pide ayuda si no se pasa. No esperes si la rodilla se bloquea, se hincha mucho o no te sostiene.",
       "blocks": [
         {"h": "¿Dónde te duele?", "fig": {"k": "knee", "alt": "Una rodilla vista de frente con dos marcas: 1 en la rótula y 2 en la cara externa de la rodilla.", "items": [{"b": "Alrededor o detrás de la rótula", "t": "Es habitual cuando la rodilla ha recibido más carga de la que está acostumbrada. A menudo se nota también en las escaleras, en cuclillas y después de estar mucho rato sentado."}, {"b": "En la cara externa de la rodilla", "t": "Suele ser el síndrome de la cintilla iliotibial, frecuente en corredores de fondo. El dolor aparece durante la salida y va a más."}]}},
@@ -525,6 +461,7 @@
     "sv": {
       "title": "Börja springa igen efter sjukdom eller uppehåll",
       "description": "När kan du springa igen efter en förkylning, och hur mycket form försvinner på två veckor? Så kommer du i gång utan att ta i för mycket.",
+      "alt": "Tecknad bild: en löpare joggar lugnt på en skogsstig mot soluppgången.",
       "short": "Vänta tills febern är borta och du känner dig bättre. Börja med ett kort, lugnt pass och känn efter både under passet och dagen efter. Utgå från vad du har sprungit den senaste månaden, även om du var i bättre form före uppehållet.",
       "blocks": [
         {"h": "Efter en förkylning eller feber", "p": "Träna aldrig med feber. Har du ont i halsen eller i kroppen, eller känner dig sjuk, väntar du tills du mår bra. Är du bara snuvig råder 1177 dig att vila de första dagarna. När du känner dig bättre kan du börja försiktigt, och när du är helt frisk kan du träna som vanligt."},
@@ -540,6 +477,7 @@
     "en": {
       "title": "Running again after illness or a break",
       "description": "When can you run again after a cold, and how much fitness do you lose in two weeks? How to get going again without doing too much too soon.",
+      "alt": "Illustration: a runner jogging gently along a forest trail towards the sunrise.",
       "short": "Wait until the fever has gone and you feel better. Start with a short, easy run and notice how you feel, both during it and the day after. Go by what you've run in the past month, even if you were fitter before the break.",
       "blocks": [
         {"h": "After a cold or a fever", "p": "Never train with a fever. If your whole body aches, or the symptoms are in your chest, wait until you feel well. If you only have a runny nose or a mild sore throat, an easy run is usually fine, but make it shorter and slower than usual."},
@@ -555,6 +493,7 @@
     "de": {
       "title": "Wieder laufen nach Krankheit oder Pause",
       "description": "Wann darfst du nach einer Erkältung wieder laufen, und wie viel Form verlierst du in zwei Wochen? So steigst du ein, ohne zu viel zu wollen.",
+      "alt": "Zeichnung: Eine Person joggt ruhig auf einem Waldweg dem Sonnenaufgang entgegen.",
       "short": "Warte, bis das Fieber weg ist und es dir besser geht. Beginne mit einem kurzen, ruhigen Lauf und achte darauf, wie es dir dabei und am Tag danach geht. Richte dich nach dem, was du im letzten Monat gelaufen bist, auch wenn du vor der Pause fitter warst.",
       "blocks": [
         {"h": "Nach einer Erkältung oder Fieber", "p": "Trainiere nie mit Fieber. Fühlst du dich richtig krank oder hast du starke Beschwerden, warte, bis es dir gut geht. Bei Schnupfen oder leichtem Halskratzen ist vorsichtiges Training laut AOK möglich. Nach einem milden Infekt kannst du nach zwei bis drei Tagen ohne Beschwerden wieder normal trainieren. Steigere dich dabei schrittweise."},
@@ -570,6 +509,7 @@
     "nb": {
       "title": "Begynne å løpe igjen etter sykdom eller pause",
       "description": "Når kan du løpe igjen etter en forkjølelse, og hvor mye form forsvinner på to uker? Slik kommer du i gang uten å ta i for mye.",
+      "alt": "Tegning: en løper jogger rolig på en skogssti mot soloppgangen.",
       "short": "Vent til feberen er borte og du føler deg bedre. Begynn med en kort, rolig økt, og kjenn etter både underveis og dagen etter. Ta utgangspunkt i det du har løpt den siste måneden, selv om du var i bedre form før pausen.",
       "blocks": [
         {"h": "Etter en forkjølelse eller feber", "p": "Tren aldri med feber. Har du vondt i kroppen eller føler deg syk, venter du til du er bra. Er du bare tett i nesen eller litt sår i halsen, går lett trening som regel fint. Blir du uvanlig sliten, er det et tegn på at du må ta det roligere."},
@@ -585,6 +525,7 @@
     "da": {
       "title": "Begynd at løbe igen efter sygdom eller pause",
       "description": "Hvornår kan du løbe igen efter en forkølelse, og hvor meget form forsvinder på to uger? Sådan kommer du i gang uden at gøre for meget.",
+      "alt": "Tegning: en løber jogger roligt ad en skovsti mod solopgangen.",
       "short": "Vent, til feberen er væk, og du har det bedre. Begynd med en kort, rolig tur, og mærk efter både undervejs og dagen efter. Gå ud fra det, du har løbet den seneste måned, også selv om du var i bedre form før pausen.",
       "blocks": [
         {"h": "Efter en forkølelse eller feber", "p": "Træn aldrig med feber. Har du ondt i halsen, hoste eller føler dig syg, hviler du, til symptomerne er væk. Løber din næse bare lidt, og har du det ellers godt, er træning forsvarlig ifølge Sundhedsstyrelsen. Hold dog fri de første dage, så du kan se, om det bliver til mere."},
@@ -600,6 +541,7 @@
     "fi": {
       "title": "Takaisin juoksemaan sairauden tai tauon jälkeen",
       "description": "Milloin voit juosta taas flunssan jälkeen, ja paljonko kunto laskee kahdessa viikossa? Näin pääset alkuun ottamatta liikaa kerralla.",
+      "alt": "Piirros: juoksija hölkkää rauhallisesti metsäpolulla kohti auringonnousua.",
       "short": "Odota, että kuume on poissa ja olosi on parempi. Aloita lyhyellä, kevyellä lenkillä ja kuulostele oloasi sekä lenkin aikana että seuraavana päivänä. Lähde siitä, mitä olet juossut viimeisen kuukauden aikana, vaikka olisit ollut paremmassa kunnossa ennen taukoa.",
       "blocks": [
         {"h": "Flunssan tai kuumeen jälkeen", "p": "Älä koskaan harjoittele kuumeessa. Jos lihaksia tai niveliä särkee tai olet muuten kipeä, odota, että voit hyvin. Jos vain nenä vuotaa ja olosi on muuten hyvä, tarkkaile vointiasi pari päivää ja palaa sitten harjoitteluun vähitellen."},
@@ -615,6 +557,7 @@
     "fr": {
       "title": "Reprendre la course après une maladie ou une pause",
       "description": "Quand recourir après un rhume, et combien de forme perd-on en deux semaines ? Comment reprendre sans en faire trop.",
+      "alt": "Dessin : une personne trottine doucement sur un sentier de forêt, face au lever du soleil.",
       "short": "Attends que la fièvre soit passée et que tu ailles mieux. Commence par une sortie courte et tranquille, et observe comment tu te sens pendant la sortie et le lendemain. Pars de ce que tu as couru ce dernier mois, même si tu étais plus en forme avant la pause.",
       "blocks": [
         {"h": "Après un rhume ou de la fièvre", "p": "Ne t’entraîne jamais avec de la fièvre. Si tu as des courbatures partout ou des symptômes dans la poitrine, attends d’aller bien. Après une grippe, le Club des cardiologues du sport conseille d’éviter le sport intense pendant huit jours. Si tu as seulement le nez qui coule, une sortie courte et tranquille est en général possible."},
@@ -630,6 +573,7 @@
     "es": {
       "title": "Volver a correr tras una enfermedad o un parón",
       "description": "¿Cuándo puedes volver a correr tras un resfriado y cuánta forma se pierde en dos semanas? Cómo retomarlo sin pasarte.",
+      "alt": "Dibujo: una persona trota con calma por un sendero del bosque hacia el amanecer.",
       "short": "Espera a que se vaya la fiebre y te encuentres mejor. Empieza con una salida corta y suave, y fíjate en cómo te sientes durante la salida y al día siguiente. Parte de lo que has corrido en el último mes, aunque antes del parón estuvieras más en forma.",
       "blocks": [
         {"h": "Después de un resfriado o fiebre", "p": "No entrenes nunca con fiebre. Si te duele todo el cuerpo o tienes síntomas en el pecho, espera hasta encontrarte bien. Si solo tienes mocos o un leve dolor de garganta, el ejercicio suave suele ir bien, pero que sea más corto y tranquilo de lo normal. Vuelve a tu rutina poco a poco cuando te sientas mejor."},
@@ -644,11 +588,12 @@
     }
   },
   {
-    "approved": true, "art": "missed", "updated": "2026-12-30",
+    "approved": true, "art": "missed", "updated": "2026-12-30", "race": [0, 1000],
     "slug": {"sv": "missat-traningspass", "en": "missed-a-run", "de": "lauf-verpasst", "nb": "mistet-en-okt", "da": "misset-en-lobetur", "fi": "lenkki-jai-valiin", "fr": "sortie-manquee", "es": "te-has-saltado-un-entreno"},
     "sv": {
       "title": "Missat ett träningspass: ta igen eller hoppa över?",
       "description": "Ska du ta igen ett missat löppass eller gå vidare? Vad forskningen säger om uppehåll, och hur du gör med långpasset och de hårda passen.",
+      "alt": "Tecknad bild: en vecka som sju runda märken över en skogsstig, där det tredje är tomt.",
       "short": "Hoppa över det och fortsätt med nästa pass i planen. Var det veckans viktigaste pass kan du flytta det en dag eller två, om det får plats utan att två tunga dagar hamnar efter varandra. Pressa inte in allt du missat i slutet av veckan.",
       "blocks": [
         {"h": "Gå vidare eller ta igen?", "fig": {"k": "weeks", "alt": "Två veckor med ett missat pass på onsdagen. I den första fortsätter planen som vanligt. I den andra läggs de missade kilometrarna på helgen, som blir mycket tyngre.", "rows": [{"b": "Gå vidare", "t": "Onsdagens pass blev inte av. Resten av veckan ser ut som den var tänkt.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Pressa in allt", "t": "Samma vecka, men kilometrarna hamnar på helgen i stället.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Lugnt pass"}, {"d": "q", "t": "Hårt pass"}, {"d": "l", "t": "Långpass"}, {"d": "m", "t": "Missat"}, {"d": "r", "t": "Vila"}]}},
@@ -664,6 +609,7 @@
     "en": {
       "title": "Missed a run: make it up or move on?",
       "description": "Should you make up a missed run or carry on? What research says about breaks, and what to do about the long run and the hard sessions.",
+      "alt": "Illustration: a week as seven round markers above a forest trail, with the third one empty.",
       "short": "Skip it and carry on with the next run in your plan. If it was the most important run of the week, you can move it a day or two, as long as two heavy days don't end up back to back. Don't squeeze everything you missed into the end of the week.",
       "blocks": [
         {"h": "Move on or make it up?", "fig": {"k": "weeks", "alt": "Two weeks with a missed run on Wednesday. In the first, the plan carries on as usual. In the second, the missed kilometres are added to the weekend, which gets much heavier.", "rows": [{"b": "Move on", "t": "Wednesday's run didn't happen. The rest of the week looks the way it was planned.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Squeeze it all in", "t": "The same week, but the kilometres land on the weekend instead.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Easy run"}, {"d": "q", "t": "Hard run"}, {"d": "l", "t": "Long run"}, {"d": "m", "t": "Missed"}, {"d": "r", "t": "Rest"}]}},
@@ -679,6 +625,7 @@
     "de": {
       "title": "Lauf verpasst: nachholen oder auslassen?",
       "description": "Solltest du einen verpassten Lauf nachholen oder weitermachen? Was die Forschung zu Pausen sagt und was mit langem Lauf und Tempolauf passiert.",
+      "alt": "Zeichnung: eine Woche als sieben runde Punkte über einem Waldweg, der dritte ist leer.",
       "short": "Lass ihn aus und mach mit dem nächsten Lauf im Plan weiter. War es der wichtigste Lauf der Woche, kannst du ihn um ein oder zwei Tage verschieben, solange nicht zwei schwere Tage aufeinander folgen. Pack nicht alles Verpasste ans Ende der Woche.",
       "blocks": [
         {"h": "Weitermachen oder nachholen?", "fig": {"k": "weeks", "alt": "Zwei Wochen mit einem verpassten Lauf am Mittwoch. In der ersten geht der Plan normal weiter. In der zweiten kommen die verpassten Kilometer aufs Wochenende, das dadurch viel schwerer wird.", "rows": [{"b": "Weitermachen", "t": "Der Lauf am Mittwoch ist ausgefallen. Der Rest der Woche bleibt wie geplant.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Alles nachholen", "t": "Dieselbe Woche, aber die Kilometer landen am Wochenende.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Lockerer Lauf"}, {"d": "q", "t": "Harter Lauf"}, {"d": "l", "t": "Langer Lauf"}, {"d": "m", "t": "Verpasst"}, {"d": "r", "t": "Ruhe"}]}},
@@ -694,6 +641,7 @@
     "nb": {
       "title": "Mistet en økt: ta den igjen eller hoppe over?",
       "description": "Bør du ta igjen en løpeøkt du gikk glipp av, eller gå videre? Hva forskningen sier om pauser, og hva du gjør med langturen og de harde øktene.",
+      "alt": "Tegning: en uke som sju runde merker over en skogssti, der det tredje er tomt.",
       "short": "Hopp over den og fortsett med neste økt i planen. Var det ukens viktigste økt, kan du flytte den en dag eller to, hvis det er plass uten at to tunge dager havner etter hverandre. Ikke press alt du mistet inn på slutten av uken.",
       "blocks": [
         {"h": "Gå videre eller ta igjen?", "fig": {"k": "weeks", "alt": "To uker der onsdagens økt falt bort. I den første fortsetter planen som vanlig. I den andre legges kilometerne på helgen, som blir mye tyngre.", "rows": [{"b": "Gå videre", "t": "Onsdagens økt ble ikke noe av. Resten av uken ser ut som planlagt.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Presse inn alt", "t": "Samme uke, men kilometerne havner på helgen i stedet.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Rolig økt"}, {"d": "q", "t": "Hard økt"}, {"d": "l", "t": "Langtur"}, {"d": "m", "t": "Falt bort"}, {"d": "r", "t": "Hvile"}]}},
@@ -709,6 +657,7 @@
     "da": {
       "title": "Misset en løbetur: indhent den eller spring over?",
       "description": "Skal du indhente en misset løbetur eller gå videre? Hvad forskningen siger om pauser, og hvad du gør med den lange tur og de hårde pas.",
+      "alt": "Tegning: en uge som syv runde mærker over en skovsti, hvor det tredje er tomt.",
       "short": "Spring den over, og fortsæt med den næste tur i planen. Var det ugens vigtigste tur, kan du flytte den en dag eller to, hvis der er plads, uden at to hårde dage kommer lige efter hinanden. Pres ikke alt det missede ind sidst på ugen.",
       "blocks": [
         {"h": "Gå videre eller indhente?", "fig": {"k": "weeks", "alt": "To uger, hvor onsdagens tur blev misset. I den første fortsætter planen som normalt. I den anden lægges kilometerne på weekenden, som bliver meget hårdere.", "rows": [{"b": "Gå videre", "t": "Onsdagens tur blev ikke til noget. Resten af ugen ser ud som planlagt.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Prop det hele ind", "t": "Samme uge, men kilometerne havner i weekenden i stedet.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Rolig tur"}, {"d": "q", "t": "Hårdt pas"}, {"d": "l", "t": "Lang tur"}, {"d": "m", "t": "Misset"}, {"d": "r", "t": "Hvile"}]}},
@@ -724,6 +673,7 @@
     "fi": {
       "title": "Lenkki jäi väliin: korvaatko vai jatkatko?",
       "description": "Pitääkö väliin jäänyt lenkki korvata vai jatkaa eteenpäin? Mitä tutkimus sanoo tauoista ja mitä teet pitkälle lenkille ja koville harjoituksille.",
+      "alt": "Piirros: viikko seitsemänä pyöreänä merkkinä metsäpolun yllä, kolmas on tyhjä.",
       "short": "Jätä se väliin ja jatka ohjelman seuraavasta lenkistä. Jos se oli viikon tärkein harjoitus, voit siirtää sitä päivällä tai kahdella, kunhan kaksi raskasta päivää ei tule peräkkäin. Älä ahda kaikkea väliin jäänyttä loppuviikkoon.",
       "blocks": [
         {"h": "Jatkaako vai korvatako?", "fig": {"k": "weeks", "alt": "Kaksi viikkoa, joissa keskiviikon lenkki jäi väliin. Ensimmäisessä ohjelma jatkuu normaalisti. Toisessa kilometrit siirretään viikonloppuun, josta tulee paljon raskaampi.", "rows": [{"b": "Jatka eteenpäin", "t": "Keskiviikon lenkki jäi väliin. Loppuviikko menee, kuten oli suunniteltu.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Ahda kaikki mukaan", "t": "Sama viikko, mutta kilometrit kasautuvat viikonlopulle.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Kevyt lenkki"}, {"d": "q", "t": "Kova harjoitus"}, {"d": "l", "t": "Pitkä lenkki"}, {"d": "m", "t": "Jäi väliin"}, {"d": "r", "t": "Lepo"}]}},
@@ -739,6 +689,7 @@
     "fr": {
       "title": "Sortie manquée : la rattraper ou passer à la suite ?",
       "description": "Faut-il rattraper une sortie manquée ou continuer ? Ce que dit la recherche sur les pauses, et quoi faire de la sortie longue et des séances dures.",
+      "alt": "Dessin : une semaine en sept pastilles rondes au-dessus d’un sentier de forêt, la troisième est vide.",
       "short": "Laisse tomber et continue avec la sortie suivante du plan. Si c’était la plus importante de la semaine, tu peux la décaler d’un jour ou deux, à condition que deux jours difficiles ne se suivent pas. N’entasse pas tout ce que tu as manqué en fin de semaine.",
       "blocks": [
         {"h": "Passer à la suite ou rattraper ?", "fig": {"k": "weeks", "alt": "Deux semaines avec une sortie manquée le mercredi. Dans la première, le plan continue normalement. Dans la seconde, les kilomètres manqués s’ajoutent au week-end, qui devient bien plus lourd.", "rows": [{"b": "Passer à la suite", "t": "La sortie de mercredi n’a pas eu lieu. Le reste de la semaine se passe comme prévu.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Tout caser quand même", "t": "La même semaine, mais les kilomètres tombent sur le week-end.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Sortie facile"}, {"d": "q", "t": "Séance dure"}, {"d": "l", "t": "Sortie longue"}, {"d": "m", "t": "Manquée"}, {"d": "r", "t": "Repos"}]}},
@@ -754,6 +705,7 @@
     "es": {
       "title": "¿Te has saltado un entreno? Recuperarlo o seguir",
       "description": "¿Hay que recuperar una salida perdida o seguir adelante? Qué dice la investigación sobre los parones y qué hacer con la tirada larga y las series.",
+      "alt": "Dibujo: una semana en siete marcas redondas sobre un sendero del bosque, con la tercera vacía.",
       "short": "Sáltatela y sigue con la próxima salida del plan. Si era la más importante de la semana, puedes moverla uno o dos días, siempre que no queden dos días duros seguidos. No metas todo lo perdido al final de la semana.",
       "blocks": [
         {"h": "¿Seguir o recuperar?", "fig": {"k": "weeks", "alt": "Dos semanas con una salida perdida el miércoles. En la primera, el plan sigue como siempre. En la segunda, los kilómetros se suman al fin de semana, que se vuelve mucho más duro.", "rows": [{"b": "Seguir adelante", "t": "La salida del miércoles no salió. El resto de la semana sigue como estaba previsto.", "days": ["e", "r", "m", "q", "r", "e", "l"]}, {"b": "Meterlo todo", "t": "La misma semana, pero los kilómetros caen en el fin de semana.", "days": ["e", "r", "m", "q", "r", "e+", "l+"]}], "legend": [{"d": "e", "t": "Salida suave"}, {"d": "q", "t": "Sesión dura"}, {"d": "l", "t": "Tirada larga"}, {"d": "m", "t": "Perdida"}, {"d": "r", "t": "Descanso"}]}},
@@ -768,11 +720,12 @@
     }
   },
   {
-    "approved": true, "art": "sleep", "updated": "2026-12-30",
+    "approved": true, "art": "sleep", "updated": "2026-12-30", "race": [0, 1000],
     "slug": {"sv": "springa-efter-dalig-somn", "en": "running-after-a-bad-nights-sleep", "de": "laufen-nach-schlechtem-schlaf", "nb": "lope-etter-darlig-sovn", "da": "lob-efter-darlig-sovn", "fi": "juokseminen-huonosti-nukutun-yon-jalkeen", "fr": "courir-apres-une-mauvaise-nuit", "es": "correr-despues-de-dormir-mal"},
     "sv": {
       "title": "Sovit dåligt: ska du springa ändå?",
       "description": "Kan du springa efter en dålig natt? Vad sömnbrist gör med orken, när ett lugnt pass går bra och när det är bättre att vila.",
+      "alt": "Tecknad bild: ett hus med ett tänt fönster vid skogen en stjärnklar natt med måne.",
       "short": "Efter en enstaka dålig natt går det oftast bra att springa lugnt, om du känner dig frisk. Flytta det hårda passet till en dag när du har sovit. Har du sovit dåligt flera nätter i rad är vila eller en promenad ofta ett bättre val.",
       "blocks": [
         {"h": "Vad händer med orken?", "p": "Du orkar lite mindre, och det känns tyngre. I en genomgång av många studier blev uthålligheten i snitt omkring 3 procent sämre efter en natt med kort sömn, och omkring 7 procent sämre efter en natt helt utan sömn. Långa pass påverkas mer än korta.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Uthållighet när du är utvilad", "v": "100 %", "a": 100}, {"l": "Efter en natt med kort sömn", "v": "ca 97 %", "a": 97}, {"l": "Efter en natt utan sömn", "v": "ca 93 %", "a": 93}], "cap": "Snitt av många studier. Skillnaderna mellan dem är stora, så du kan märka av det mer eller mindre än så."}},
@@ -788,6 +741,7 @@
     "en": {
       "title": "Slept badly: should you still run?",
       "description": "Can you run after a bad night? What too little sleep does to your endurance, when an easy run is fine and when you're better off resting.",
+      "alt": "Illustration: a house with one lit window by the forest on a starry night with a moon.",
       "short": "After a single bad night, an easy run is usually fine if you feel well. Move the hard session to a day when you've slept. If you've slept badly several nights in a row, rest or a walk is often the better choice.",
       "blocks": [
         {"h": "What happens to your endurance?", "p": "You can do a little less, and it feels harder. In a review of many studies, endurance dropped by about 3 percent on average after a short night, and by about 7 percent after a night with no sleep at all. Long runs suffer more than short ones.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Endurance when you're rested", "v": "100%", "a": 100}, {"l": "After a short night", "v": "about 97%", "a": 97}, {"l": "After a night with no sleep", "v": "about 93%", "a": 93}], "cap": "The average of many studies. They differ a lot, so you may notice more or less than this."}},
@@ -803,6 +757,7 @@
     "de": {
       "title": "Schlecht geschlafen: trotzdem laufen?",
       "description": "Kannst du nach einer schlechten Nacht laufen? Was zu wenig Schlaf mit der Ausdauer macht, wann ein lockerer Lauf passt und wann Ruhe besser ist.",
+      "alt": "Zeichnung: ein Haus mit einem erleuchteten Fenster am Wald in einer Sternennacht mit Mond.",
       "short": "Nach einer einzelnen schlechten Nacht ist ein lockerer Lauf meist in Ordnung, wenn du dich gesund fühlst. Verschieb die harte Einheit auf einen Tag, an dem du geschlafen hast. Nach mehreren schlechten Nächten hintereinander ist Ruhe oder ein Spaziergang oft die bessere Wahl.",
       "blocks": [
         {"h": "Was passiert mit der Ausdauer?", "p": "Du schaffst etwas weniger, und es fühlt sich schwerer an. In einer Auswertung vieler Studien sank die Ausdauer nach einer kurzen Nacht im Schnitt um etwa 3 Prozent und nach einer Nacht ganz ohne Schlaf um etwa 7 Prozent. Lange Läufe leiden mehr als kurze.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Ausdauer, wenn du ausgeruht bist", "v": "100 %", "a": 100}, {"l": "Nach einer kurzen Nacht", "v": "ca. 97 %", "a": 97}, {"l": "Nach einer Nacht ohne Schlaf", "v": "ca. 93 %", "a": 93}], "cap": "Durchschnitt vieler Studien. Sie unterscheiden sich stark, du kannst also mehr oder weniger davon merken."}},
@@ -818,6 +773,7 @@
     "nb": {
       "title": "Sovet dårlig: bør du løpe likevel?",
       "description": "Kan du løpe etter en dårlig natt? Hva for lite søvn gjør med utholdenheten, når en rolig økt går fint og når det er bedre å hvile.",
+      "alt": "Tegning: et hus med ett opplyst vindu ved skogen en stjerneklar natt med måne.",
       "short": "Etter én dårlig natt går det som regel fint å løpe rolig, hvis du føler deg frisk. Flytt den harde økten til en dag da du har sovet. Har du sovet dårlig flere netter på rad, er hvile eller en gåtur ofte et bedre valg.",
       "blocks": [
         {"h": "Hva skjer med utholdenheten?", "p": "Du orker litt mindre, og det kjennes tyngre. I en gjennomgang av mange studier ble utholdenheten i snitt omtrent 3 prosent dårligere etter en natt med lite søvn, og omtrent 7 prosent dårligere etter en natt helt uten søvn. Lange økter påvirkes mer enn korte.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Utholdenhet når du er uthvilt", "v": "100 %", "a": 100}, {"l": "Etter en natt med lite søvn", "v": "ca. 97 %", "a": 97}, {"l": "Etter en natt uten søvn", "v": "ca. 93 %", "a": 93}], "cap": "Snitt av mange studier. Forskjellene mellom dem er store, så du kan merke mer eller mindre enn dette."}},
@@ -833,6 +789,7 @@
     "da": {
       "title": "Sovet dårligt: skal du løbe alligevel?",
       "description": "Kan du løbe efter en dårlig nat? Hvad for lidt søvn gør ved udholdenheden, hvornår en rolig tur er fin, og hvornår det er bedre at hvile.",
+      "alt": "Tegning: et hus med ét oplyst vindue ved skoven en stjerneklar nat med måne.",
       "short": "Efter en enkelt dårlig nat går det som regel fint at løbe roligt, hvis du føler dig rask. Flyt det hårde pas til en dag, hvor du har sovet. Har du sovet dårligt flere nætter i træk, er hvile eller en gåtur ofte et bedre valg.",
       "blocks": [
         {"h": "Hvad sker der med udholdenheden?", "p": "Du kan lidt mindre, og det føles hårdere. I en gennemgang af mange studier blev udholdenheden i snit cirka 3 procent dårligere efter en nat med lidt søvn og cirka 7 procent dårligere efter en nat helt uden søvn. Lange ture påvirkes mere end korte.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Udholdenhed, når du er udhvilet", "v": "100 %", "a": 100}, {"l": "Efter en nat med lidt søvn", "v": "ca. 97 %", "a": 97}, {"l": "Efter en nat uden søvn", "v": "ca. 93 %", "a": 93}], "cap": "Gennemsnit af mange studier. Forskellene mellem dem er store, så du kan mærke mere eller mindre end det."}},
@@ -848,6 +805,7 @@
     "fi": {
       "title": "Nukuitko huonosti: kannattaako silti juosta?",
       "description": "Voiko huonosti nukutun yön jälkeen juosta? Mitä univaje tekee kestävyydelle, milloin kevyt lenkki sopii ja milloin on parempi levätä.",
+      "alt": "Piirros: talo metsän reunassa tähtikirkkaana yönä, yhdessä ikkunassa palaa valo ja kuu loistaa.",
       "short": "Yhden huonon yön jälkeen kevyt lenkki sujuu yleensä hyvin, jos tunnet olosi terveeksi. Siirrä kova harjoitus päivään, jota ennen olet nukkunut. Jos olet nukkunut huonosti monta yötä peräkkäin, lepo tai kävely on usein parempi valinta.",
       "blocks": [
         {"h": "Mitä kestävyydelle tapahtuu?", "p": "Jaksat vähän vähemmän, ja juoksu tuntuu raskaammalta. Monien tutkimusten yhteenvedossa kestävyys heikkeni keskimäärin noin 3 prosenttia lyhyeksi jääneen yön jälkeen ja noin 7 prosenttia kokonaan valvotun yön jälkeen. Pitkät lenkit kärsivät enemmän kuin lyhyet.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Kestävyys levänneenä", "v": "100 %", "a": 100}, {"l": "Lyhyeksi jääneen yön jälkeen", "v": "n. 97 %", "a": 97}, {"l": "Kokonaan valvotun yön jälkeen", "v": "n. 93 %", "a": 93}], "cap": "Monen tutkimuksen keskiarvo. Tutkimusten väliset erot ovat suuria, joten voit huomata vaikutuksen enemmän tai vähemmän."}},
@@ -863,6 +821,7 @@
     "fr": {
       "title": "Mal dormi : faut-il quand même courir ?",
       "description": "Peut-on courir après une mauvaise nuit ? L’effet du manque de sommeil sur l’endurance, et quand préférer une sortie facile ou le repos.",
+      "alt": "Dessin : une maison à la fenêtre allumée près de la forêt, une nuit étoilée avec la lune.",
       "short": "Après une seule mauvaise nuit, une sortie facile passe en général bien si tu te sens en bonne santé. Décale la séance dure à un jour où tu as dormi. Après plusieurs mauvaises nuits de suite, le repos ou une marche est souvent un meilleur choix.",
       "blocks": [
         {"h": "Que devient l’endurance ?", "p": "Tu peux en faire un peu moins, et ça paraît plus dur. Dans une synthèse de nombreuses études, l’endurance baissait en moyenne d’environ 3 % après une nuit courte et d’environ 7 % après une nuit sans dormir du tout. Les longues sorties en souffrent plus que les courtes.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Ton endurance quand tu es reposé", "v": "100 %", "a": 100}, {"l": "Après une nuit courte", "v": "env. 97 %", "a": 97}, {"l": "Après une nuit sans sommeil", "v": "env. 93 %", "a": 93}], "cap": "Moyenne de nombreuses études. Elles varient beaucoup, tu peux donc le sentir plus ou moins que ça."}},
@@ -878,6 +837,7 @@
     "es": {
       "title": "¿Has dormido mal? Cuándo correr y cuándo no",
       "description": "¿Se puede correr tras una mala noche? Qué le hace la falta de sueño a tu resistencia, cuándo va bien una salida suave y cuándo es mejor descansar.",
+      "alt": "Dibujo: una casa con una ventana encendida junto al bosque en una noche estrellada con luna.",
       "short": "Después de una sola mala noche, una salida suave suele ir bien si te sientes sano. Mueve la sesión dura a un día en que hayas dormido. Si llevas varias noches durmiendo mal, descansar o caminar suele ser mejor opción.",
       "blocks": [
         {"h": "¿Qué pasa con la resistencia?", "p": "Rindes un poco menos y se hace más duro. En un análisis de muchos estudios, la resistencia bajó de media alrededor de un 3 % tras una noche corta y alrededor de un 7 % tras una noche sin dormir nada. Las salidas largas se resienten más que las cortas.", "fig": {"k": "bars", "max": 100, "rows": [{"l": "Tu resistencia cuando has descansado", "v": "100 %", "a": 100}, {"l": "Tras una noche corta", "v": "aprox. 97 %", "a": 97}, {"l": "Tras una noche sin dormir", "v": "aprox. 93 %", "a": 93}], "cap": "Media de muchos estudios. Varían mucho entre sí, así que puedes notarlo más o menos que esto."}},
@@ -897,6 +857,7 @@
     "sv": {
       "title": "Få ihop löpningen när jobbet krockar",
       "description": "Sena möten, resor eller skift? Så flyttar och kortar du löppassen utan att veckan faller ihop, och så lite räcker för att hålla formen.",
+      "alt": "Tecknad bild: en kalender framför skogen, där ett pass flyttas från en dag till en annan.",
       "short": "Bestäm vilka ett eller två pass som är viktigast den här veckan och ge dem en tid i kalendern. Resten kortar du, flyttar eller stryker. Två pass i veckan kan räcka för att hålla formen under en stressig period.",
       "blocks": [
         {"h": "Hur lite räcker?", "p": "En forskningsöversikt visar att motionärer kan behålla sin uthållighet i upp till 15 veckor med så lite som två pass i veckan. Det går också att behålla antalet pass och göra dem kortare, ner till ungefär 13 till 26 minuter. Villkoret är att du håller uppe ansträngningen i passen. Det räcker för att hålla formen. Vill du bli bättre eller klara ett långt lopp behöver du mer."},
@@ -910,6 +871,7 @@
     "en": {
       "title": "Fitting running in when work gets in the way",
       "description": "Late meetings, travel or shifts? How to move and shorten your runs without the week falling apart, and how little it takes to stay fit.",
+      "alt": "Illustration: a calendar in front of the forest, with one run moving from one day to another.",
       "short": "Decide which one or two runs matter most this week and give them a time in your calendar. Shorten, move or drop the rest. Two runs a week can be enough to stay fit through a stressful spell.",
       "blocks": [
         {"h": "How little is enough?", "p": "A research review shows that recreational exercisers can keep their endurance for up to 15 weeks on as little as two sessions a week. You can also keep the number of runs and make them shorter, down to about 13 to 26 minutes. The condition is that you keep up the effort. That's enough to stay fit. To improve, or to finish a long race, you need more."},
@@ -923,6 +885,7 @@
     "de": {
       "title": "Laufen, wenn der Job dazwischenkommt",
       "description": "Späte Termine, Reisen oder Schichten? So verschiebst und kürzt du Läufe, ohne dass die Woche zerfällt, und so wenig reicht, um fit zu bleiben.",
+      "alt": "Zeichnung: ein Kalender vor dem Wald, in dem ein Lauf von einem Tag auf einen anderen wandert.",
       "short": "Entscheide, welche ein oder zwei Läufe diese Woche am wichtigsten sind, und gib ihnen einen Termin im Kalender. Den Rest kürzt, verschiebst oder streichst du. In einer stressigen Zeit können zwei Läufe pro Woche reichen, um die Form zu halten.",
       "blocks": [
         {"h": "Wie wenig reicht?", "p": "Eine Übersichtsarbeit zeigt, dass Freizeitsportler ihre Ausdauer bis zu 15 Wochen halten können, schon mit zwei Einheiten pro Woche. Du kannst auch die Zahl der Läufe behalten und sie kürzen, bis auf etwa 13 bis 26 Minuten. Bedingung ist, dass du dich dabei gleich stark anstrengst. Das reicht, um die Form zu halten. Willst du besser werden oder einen langen Wettkampf schaffen, brauchst du mehr."},
@@ -936,6 +899,7 @@
     "nb": {
       "title": "Få plass til løpingen når jobben krasjer",
       "description": "Sene møter, reiser eller skift? Slik flytter og korter du ned løpeøktene uten at uken faller fra hverandre, og så lite skal til for å holde formen.",
+      "alt": "Tegning: en kalender foran skogen, der en økt flyttes fra én dag til en annen.",
       "short": "Bestem hvilke én eller to økter som er viktigst denne uken, og gi dem en tid i kalenderen. Resten korter du ned, flytter eller stryker. To økter i uken kan være nok til å holde formen i en travel periode.",
       "blocks": [
         {"h": "Hvor lite er nok?", "p": "En forskningsoversikt viser at mosjonister kan beholde utholdenheten i opptil 15 uker med så lite som to økter i uken. Du kan også beholde antall økter og gjøre dem kortere, ned til omtrent 13 til 26 minutter. Betingelsen er at du holder oppe innsatsen i øktene. Det er nok til å holde formen. Vil du bli bedre eller klare et langt løp, trenger du mer."},
@@ -949,6 +913,7 @@
     "da": {
       "title": "Få plads til løbet, når arbejdet driller",
       "description": "Sene møder, rejser eller skiftehold? Sådan flytter og forkorter du løbeturene, uden at ugen falder fra hinanden, og så lidt skal der til.",
+      "alt": "Tegning: en kalender foran skoven, hvor et løb flyttes fra én dag til en anden.",
       "short": "Bestem, hvilke en eller to ture der er vigtigst i denne uge, og giv dem en tid i kalenderen. Resten gør du kortere, flytter eller stryger. To ture om ugen kan være nok til at holde formen i en travl periode.",
       "blocks": [
         {"h": "Hvor lidt er nok?", "p": "En forskningsoversigt viser, at motionister kan bevare deres udholdenhed i op til 15 uger med så lidt som to pas om ugen. Du kan også beholde antallet af ture og gøre dem kortere, ned til cirka 13 til 26 minutter. Betingelsen er, at du bevarer indsatsen i dem. Det er nok til at holde formen. Vil du blive bedre eller gennemføre et langt løb, skal der mere til."},
@@ -962,6 +927,7 @@
     "fi": {
       "title": "Näin juoksu mahtuu työviikkoon",
       "description": "Myöhäisiä kokouksia, matkoja tai vuorotyötä? Näin siirrät ja lyhennät lenkkejä ilman, että viikko hajoaa, ja näin vähän riittää kunnon ylläpitoon.",
+      "alt": "Piirros: kalenteri metsän edessä, yksi lenkki siirtyy päivästä toiseen.",
       "short": "Päätä, mitkä yksi tai kaksi lenkkiä ovat tällä viikolla tärkeimmät, ja varaa niille aika kalenterista. Loput lyhennät, siirrät tai jätät pois. Kiireisenä aikana kaksi lenkkiä viikossa voi riittää kunnon ylläpitoon.",
       "blocks": [
         {"h": "Miten vähän riittää?", "p": "Tutkimuskatsauksen mukaan kuntoilija voi säilyttää kestävyytensä jopa 15 viikkoa vain kahdella harjoituksella viikossa. Voit myös pitää lenkkien määrän ennallaan ja lyhentää niitä, noin 13–26 minuuttiin. Ehtona on, että pidät harjoitusten tehon ennallaan. Se riittää kunnon ylläpitoon. Jos haluat kehittyä tai selvitä pitkästä kisasta, tarvitset enemmän."},
@@ -975,6 +941,7 @@
     "fr": {
       "title": "Courir quand le travail déborde",
       "description": "Réunions tardives, déplacements ou horaires décalés ? Comment déplacer et raccourcir tes sorties sans perdre ta semaine, et le minimum qui suffit.",
+      "alt": "Dessin : un calendrier devant la forêt, où une sortie passe d’un jour à un autre.",
       "short": "Choisis la ou les deux sorties les plus importantes de la semaine et donne-leur une heure dans ton agenda. Le reste, tu le raccourcis, tu le déplaces ou tu l’enlèves. Deux sorties par semaine peuvent suffire pour garder la forme pendant une période chargée.",
       "blocks": [
         {"h": "Quel est le minimum ?", "p": "Une revue de la recherche montre que des sportifs amateurs peuvent garder leur endurance jusqu’à 15 semaines avec seulement deux séances par semaine. Tu peux aussi garder le même nombre de sorties et les raccourcir, jusqu’à environ 13 à 26 minutes. La condition est de garder la même intensité. Ça suffit pour garder la forme. Pour progresser ou finir une longue course, il en faut plus."},
@@ -988,6 +955,7 @@
     "es": {
       "title": "Correr cuando el trabajo se complica",
       "description": "¿Reuniones tarde, viajes o turnos? Cómo mover y acortar tus salidas sin que se venga abajo la semana, y qué poco basta para mantener la forma.",
+      "alt": "Dibujo: un calendario delante del bosque, donde un entreno pasa de un día a otro.",
       "short": "Decide qué una o dos salidas son las más importantes de esta semana y dales una hora en el calendario. El resto lo acortas, lo mueves o lo quitas. Dos salidas por semana pueden bastar para mantener la forma en una época de mucho trabajo.",
       "blocks": [
         {"h": "¿Con qué poco basta?", "p": "Una revisión muestra que los aficionados pueden mantener la resistencia hasta 15 semanas con solo dos sesiones por semana. También puedes mantener el número de salidas y acortarlas, hasta unos 13 a 26 minutos. La condición es mantener la intensidad. Eso basta para conservar la forma. Si quieres mejorar o terminar una carrera larga, necesitas más."},
@@ -1000,11 +968,12 @@
     }
   },
   {
-    "approved": true, "art": "easy", "updated": "2026-12-30",
+    "approved": true, "art": "easy", "updated": "2026-12-30", "race": [0, 1000],
     "slug": {"sv": "hur-langsamt-ar-lugnt-tempo", "en": "how-slow-is-an-easy-run", "de": "wie-langsam-ist-lockeres-laufen", "nb": "hvor-sakte-er-rolig-loping", "da": "hvor-langsomt-er-roligt-tempo", "fi": "miten-hidas-on-kevyt-vauhti", "fr": "allure-facile-a-quelle-vitesse", "es": "que-es-un-ritmo-suave"},
     "sv": {
       "title": "Hur långsamt är lugnt tempo?",
       "description": "Lugnt tempo är så långsamt att du kan prata i hela meningar. Så hittar du din fart utan att stirra på klockan, och så vet du om det går för fort.",
+      "alt": "Tecknad bild: två löpare joggar sida vid sida på en skogsstig och pratar.",
       "short": "Så långsamt att du kan prata i hela meningar utan att bli andfådd. Farten skiljer sig mellan löpare och mellan dagar, så det finns inget tempo som är rätt för alla. Behöver du gå i uppförsbackarna för att hålla det lugnt gör du det.",
       "blocks": [
         {"h": "Gör pratprovet", "p": "Säg ett par meningar högt medan du springer.", "fig": {"k": "talk", "items": [{"q": "Vi kan ta vägen förbi sjön i dag, det är så fint där nu.", "b": "Du pratar obehindrat", "t": "Det är lugnt."}, {"q": "Vi kan ta vägen … förbi sjön … i dag.", "b": "Du måste hämta andan mitt i meningen", "t": "Sakta ner."}, {"q": "Sjön … ja …", "b": "Du får bara fram enstaka ord", "t": "Det är ett hårt pass."}]}},
@@ -1021,6 +990,7 @@
     "en": {
       "title": "How slow is an easy run?",
       "description": "Easy pace is slow enough to talk in full sentences. How to find yours without staring at your watch, and how to tell if you're going too fast.",
+      "alt": "Illustration: two runners jogging side by side on a forest trail, talking.",
       "short": "Slow enough to talk in full sentences without getting out of breath. The pace differs between runners and between days, so no single pace is right for everyone. If you need to walk the uphills to keep it easy, do.",
       "blocks": [
         {"h": "Try the talk test", "p": "Say a couple of sentences out loud while you run.", "fig": {"k": "talk", "items": [{"q": "Let's go past the lake today, it's so lovely down there now.", "b": "You can talk freely", "t": "That's easy."}, {"q": "Let's go past … the lake … today.", "b": "You need a breath mid-sentence", "t": "Slow down."}, {"q": "Lake … yeah …", "b": "You only manage single words", "t": "That's a hard run."}]}},
@@ -1037,6 +1007,7 @@
     "de": {
       "title": "Wie langsam ist lockeres Laufen?",
       "description": "Locker heißt: Du kannst in ganzen Sätzen reden. So findest du dein Tempo, ohne auf die Uhr zu starren, und so merkst du, wenn es zu schnell ist.",
+      "alt": "Zeichnung: Zwei Personen joggen nebeneinander auf einem Waldweg und unterhalten sich.",
       "short": "So langsam, dass du in ganzen Sätzen reden kannst, ohne außer Atem zu kommen. Das Tempo ist bei jedem und an jedem Tag anders, es gibt also kein Tempo, das für alle stimmt. Musst du bergauf gehen, damit es locker bleibt, dann geh.",
       "blocks": [
         {"h": "Mach den Sprechtest", "p": "Sag beim Laufen ein paar Sätze laut.", "fig": {"k": "talk", "items": [{"q": "Lass uns heute am See entlang laufen, da ist es gerade so schön.", "b": "Du redest ganz normal", "t": "Das ist locker."}, {"q": "Lass uns heute … am See … entlang.", "b": "Du musst mitten im Satz Luft holen", "t": "Lauf langsamer."}, {"q": "See … ja …", "b": "Du bringst nur einzelne Wörter heraus", "t": "Das ist ein harter Lauf."}]}},
@@ -1053,6 +1024,7 @@
     "nb": {
       "title": "Hvor sakte er rolig løping?",
       "description": "Rolig tempo er så sakte at du kan prate i hele setninger. Slik finner du farten din uten å stirre på klokken, og slik merker du at det går for fort.",
+      "alt": "Tegning: to løpere jogger side om side på en skogssti og prater.",
       "short": "Så sakte at du kan prate i hele setninger uten å bli andpusten. Farten er forskjellig fra løper til løper og fra dag til dag, så det finnes ikke ett tempo som er riktig for alle. Må du gå i motbakkene for å holde det rolig, så gjør det.",
       "blocks": [
         {"h": "Ta prateprøven", "p": "Si et par setninger høyt mens du løper.", "fig": {"k": "talk", "items": [{"q": "Vi kan ta veien forbi vannet i dag, det er så fint der nå.", "b": "Du prater uanstrengt", "t": "Det er rolig."}, {"q": "Vi kan ta veien … forbi vannet … i dag.", "b": "Du må hente pusten midt i setningen", "t": "Senk farten."}, {"q": "Vannet … ja …", "b": "Du får bare frem enkeltord", "t": "Det er en hard økt."}]}},
@@ -1069,6 +1041,7 @@
     "da": {
       "title": "Hvor langsomt er roligt tempo?",
       "description": "Roligt tempo er så langsomt, at du kan tale i hele sætninger. Sådan finder du din fart uden at stirre på uret, og sådan mærker du, om det går for hurtigt.",
+      "alt": "Tegning: to løbere jogger side om side på en skovsti og snakker.",
       "short": "Så langsomt, at du kan tale i hele sætninger uden at blive forpustet. Farten er forskellig fra løber til løber og fra dag til dag, så der er ikke ét tempo, som er rigtigt for alle. Må du gå op ad bakkerne for at holde det roligt, så gør det.",
       "blocks": [
         {"h": "Tag snakketesten", "p": "Sig et par sætninger højt, mens du løber.", "fig": {"k": "talk", "items": [{"q": "Lad os tage vejen forbi søen i dag, der er så smukt lige nu.", "b": "Du taler ubesværet", "t": "Det er roligt."}, {"q": "Lad os tage vejen … forbi søen … i dag.", "b": "Du må trække vejret midt i sætningen", "t": "Sæt farten ned."}, {"q": "Søen … ja …", "b": "Du får kun enkelte ord frem", "t": "Det er et hårdt pas."}]}},
@@ -1085,6 +1058,7 @@
     "fi": {
       "title": "Miten hidas on kevyt vauhti?",
       "description": "Kevyt vauhti on niin hidas, että pystyt puhumaan kokonaisin lausein. Näin löydät oman vauhtisi kelloa tuijottamatta ja huomaat, jos se on liian kova.",
+      "alt": "Piirros: kaksi juoksijaa hölkkää rinnakkain metsäpolulla ja juttelee.",
       "short": "Niin hidas, että pystyt puhumaan kokonaisin lausein hengästymättä. Vauhti vaihtelee juoksijasta ja päivästä toiseen, joten kaikille sopivaa vauhtia ei ole. Jos sinun pitää kävellä ylämäet, jotta lenkki pysyy kevyenä, kävele.",
       "blocks": [
         {"h": "Tee puhetesti", "p": "Sano pari lausetta ääneen juostessasi.", "fig": {"k": "talk", "items": [{"q": "Mennään tänään järven ohi, siellä on juuri nyt niin kaunista.", "b": "Puhut vaivatta", "t": "Vauhti on kevyt."}, {"q": "Mennään tänään … järven … ohi.", "b": "Joudut vetämään henkeä kesken lauseen", "t": "Hidasta."}, {"q": "Järvi … joo …", "b": "Saat sanottua vain yksittäisiä sanoja", "t": "Se on kova harjoitus."}]}},
@@ -1101,6 +1075,7 @@
     "fr": {
       "title": "Courir en allure facile, c’est à quelle vitesse ?",
       "description": "L’allure facile, c’est pouvoir parler en phrases complètes. Trouve la tienne sans fixer ta montre et remarque quand tu vas trop vite.",
+      "alt": "Dessin : deux personnes trottinent côte à côte sur un sentier de forêt en discutant.",
       "short": "Assez lentement pour parler en phrases complètes sans t’essouffler. L’allure change d’une personne à l’autre et d’un jour à l’autre, il n’y a donc pas une vitesse qui convient à tout le monde. S’il faut marcher dans les montées pour que ça reste facile, marche.",
       "blocks": [
         {"h": "Fais le test de la parole", "p": "Dis quelques phrases à voix haute en courant.", "fig": {"k": "talk", "items": [{"q": "On passe par le lac aujourd’hui, c’est tellement beau en ce moment.", "b": "Tu parles sans effort", "t": "C’est facile."}, {"q": "On passe … par le lac … aujourd’hui.", "b": "Tu dois reprendre ton souffle en pleine phrase", "t": "Ralentis."}, {"q": "Le lac … oui …", "b": "Tu ne sors que des mots isolés", "t": "C’est une séance dure."}]}},
@@ -1117,6 +1092,7 @@
     "es": {
       "title": "¿Cómo de lento es un ritmo suave?",
       "description": "Ritmo suave es poder hablar con frases enteras. Cómo encontrar el tuyo sin mirar el reloj todo el rato y cómo notar que vas demasiado rápido.",
+      "alt": "Dibujo: dos personas trotan juntas por un sendero del bosque mientras hablan.",
       "short": "Tan lento que puedas hablar con frases enteras sin quedarte sin aire. El ritmo cambia de una persona a otra y de un día a otro, así que no hay uno que sirva para todos. Si tienes que subir las cuestas caminando para que siga siendo suave, hazlo.",
       "blocks": [
         {"h": "Haz la prueba del habla", "p": "Di un par de frases en voz alta mientras corres.", "fig": {"k": "talk", "items": [{"q": "Hoy podemos ir por el lago, que ahora está precioso.", "b": "Hablas sin esfuerzo", "t": "Es suave."}, {"q": "Hoy podemos ir … por … el lago.", "b": "Tienes que coger aire a mitad de frase", "t": "Baja el ritmo."}, {"q": "Lago … sí …", "b": "Solo te salen palabras sueltas", "t": "Es una sesión dura."}]}},

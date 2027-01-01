@@ -2,9 +2,10 @@
 // account is ever created here); the session stays on this browser while it is used, at most 30 days after the code (session.js: the
 // refresh token kept on this device under one key, the access token in memory, renewed before it runs out; a network error never logs out,
 // it shows "Offline" and retries), then the function `dashboard` answers aggregates only (_shared/dashboard.ts). Everything is drawn with the
-// DOM's own text nodes and hand-made SVG: never markup from strings, no script from anywhere else. Five tabs (dash-flikar): Produktion,
-// TestFlight, Morgonrapport, Övrigt, Vägar (#503: the anonymous paths, visits and never runners) and Grind, and Kod (b41-kod-dash) right after Produktion when the server sends it (grind-flik: the gate followed live, polled on its own while shown); the last one chosen is remembered in this tab only (sessionStorage), the mail's link (#dag=) opens
-// the Morgonrapport.
+// DOM's own text nodes and hand-made SVG: never markup from strings, no script from anywhere else. The living
+// map (setup.js, rymd.js) is the page itself (2026-12-30, the owner: "ta bort alla flikar och bara ha detta"): the figures stand round it
+// as stations, Produktion, Kod (when the server sends it), Vägar, Morgonrapport, Grind, TestFlight and Övrigt, each with its latest number
+// and a way in to everything its tab held. The address names the open one (#flik=tf, #dag=), so the browser's Back leads to the map again.
 (function () {
   "use strict";
   var SUPABASE = "https://vfjofaniwtudzvadxpsd.supabase.co";
@@ -197,38 +198,85 @@
     call_latency: "svarstid för direkta coachanrop", push_failures: "misslyckade pushnotiser", function_errors: "fel i funktionerna (bara larmen syns)", auto_renew_off: "avstängd förnyelse",
     installs: "installationer (finns i App Store Connect)", eval_runs: "busfröets utvärdering (körs lokalt)", deploys: "senaste driftsättningar" };
 
-  // ---- the tabs (dash-flikar, Patrik 2026-10-19): Produktion (the App Store's runners), TestFlight (the testers'), Morgonrapport (the
-  // daily report, both builds side by side) and Övrigt (App Review's likely accounts and the unknown build). Every per-runner number on a
-  // tab is that tab's builds' only (the server asks per build); what has no runner behind it is shown once per tab under "Gemensamt".
-  var TABS = [["as", "Produktion", "App Store"], ["kod", "Kod", "Kod"], ["tf", "TestFlight", "TestFlight"], ["rapport", "Morgonrapport", ""], ["ovr", "Övrigt", "Granskning och okänd"], ["vagar", "Vägar", ""], ["gate", "Grind", ""]];
-  var TABKEY = "mila-dash-tab";
+  // ---- the stations (dash-flikar, 2026-10-19; round the map since 2026-12-30): Produktion (the App Store's runners), TestFlight (the
+  // testers'), Morgonrapport (the daily report, both builds side by side) and Övrigt (App Review's likely accounts and the unknown build).
+  // Every per-runner number in one is its builds' only (the server asks per build); what has no runner behind it is shown once in each
+  // under "Gemensamt". "setup" is the map itself.
+  var TABS = [["as", "Produktion", "App Store"], ["kod", "Kod", "Kod"], ["tf", "TestFlight", "TestFlight"], ["rapport", "Morgonrapport", ""], ["ovr", "Övrigt", "Granskning och okänd"], ["vagar", "Vägar", ""], ["gate", "Grind", ""], ["setup", "Kartan", ""]];
   function tabColor(t) { return css(t === "tf" ? "--s2" : t === "ovr" || t === "kod" ? "--s4" : "--s1"); }
-  // the Kod tab exists only when the server sends envs.kod
+  // Kod exists only when the server sends envs.kod
   function shownTabs() { var k = !!(data && data.envs && data.envs.kod); return TABS.filter(function (x) { return x[0] !== "kod" || k; }); }
-  function savedTab() { try { var t = sessionStorage.getItem(TABKEY); return TABS.some(function (x) { return x[0] === t; }) ? t : null; } catch (e) { return null; } }
-  // a link may name the tab (#flik=tf); the mail's #dag= opens the report; else the last one chosen, else Produktion
-  var hashTab = /[#&]flik=(as|kod|tf|rapport|ovr|vagar|gate)\b/.exec(location.hash);
-  var tab = hashTab ? hashTab[1] : /#dag=/.test(location.hash) ? "rapport" : savedTab() || "as";
-  function setTab(t) {
-    tab = t; try { sessionStorage.setItem(TABKEY, t); } catch (e) { /* memory only */ }
-    if (/#dag=|flik=/.test(location.hash)) history.replaceState(null, "", location.pathname + (DEMO ? "#demo" : ""));
-    render(); scrollTo(0, 0);
+  // a link may name the station (#flik=tf); the mail's #dag= opens the report; else the map
+  function hashTab() { var m = /[#&]flik=(as|kod|tf|rapport|ovr|vagar|gate|setup)\b/.exec(location.hash); return m ? m[1] : /#dag=/.test(location.hash) ? "rapport" : "setup"; }
+  var tab = hashTab(), kartRull = 0, vaxlar = null;   // where the map was scrolled; the change of view that is about to be drawn
+  /** Open a station or go back to the map; `fran` is the card pressed, so that the view grows out of it. */
+  function setTab(t, fran) {
+    if (t === tab) return;
+    history.pushState(null, "", location.pathname + (t === "setup" ? (DEMO ? "#demo" : "") : (DEMO ? "#demo&" : "#") + "flik=" + t)); byt(t, fran);
   }
-  function drawTabs() {
-    var nav = $("tabs"); while (nav.firstChild) nav.removeChild(nav.firstChild);
-    shownTabs().forEach(function (t) {
-      var b = el("button", t[0] === tab ? "on" : null); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", t[0] === tab ? "true" : "false");
-      if (t[0] === "as" || t[0] === "tf") { var sw = el("span", "sw"); sw.style.background = tabColor(t[0]); b.appendChild(sw); }
-      b.appendChild(document.createTextNode(t[1]));
-      b.addEventListener("click", function () { if (tab !== t[0]) setTab(t[0]); });
-      nav.appendChild(b);
-    });
+  function byt(t, fran) {
+    var fore = tab, r = fran && fran.getBoundingClientRect(); if (fore === "setup") kartRull = scrollY;
+    tab = t; hideTip(); vaxlar = { fran: fore, x: r ? r.left + r.width / 2 : innerWidth / 2, y: r ? r.top + r.height / 2 : innerHeight / 2 };
+    render(); scrollTo(0, t === "setup" ? kartRull : 0);
+    var f = t === "setup" ? document.querySelector('[data-rum="' + fore + '"]') : $("tillbaka"); if (f) f.focus({ preventScroll: true });
   }
-  // keys 1–7 switch tabs (not while typing)
+  addEventListener("popstate", function () { var t = hashTab(); if (t !== tab && data) byt(t); });
+  /** A station's own head: its name and the way back. */
+  function rumTopp(root) {
+    var h = el("div", "rumtopp"), b = el("button", null, "Tillbaka till kartan"); b.type = "button"; b.id = "tillbaka"; b.addEventListener("click", function () { setTab("setup"); });
+    h.appendChild(b); h.appendChild(el("h2", null, TABS.filter(function (x) { return x[0] === tab; })[0][1])); root.appendChild(h);
+  }
+  // keys 1–8 open the stations and the map, Escape goes back to it (not while typing)
   addEventListener("keydown", function (ev) {
-    if (ev.metaKey || ev.ctrlKey || ev.altKey || !data || /input|textarea/i.test((ev.target && ev.target.tagName) || "")) return;
-    var st = shownTabs(), i = "1234567".indexOf(ev.key); if (i >= 0 && i < st.length) setTab(st[i][0]);
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || !data || $("app").hidden || /input|textarea|select/i.test((ev.target && ev.target.tagName) || "")) return;
+    if (ev.key === "Escape" && tab !== "setup") return setTab("setup");
+    var st = shownTabs(), i = "12345678".indexOf(ev.key); if (i >= 0 && i < st.length) setTab(st[i][0]);
   });
+
+  // ---- the stations' cards beside the map: the latest number, never a verdict of the page's own
+  /** A small line of the latest days; the numbers stand in the card and in the station. */
+  function gnist(v, farg) {
+    var svg = sv("svg", { viewBox: "0 0 200 40", preserveAspectRatio: "none", class: "k-linje", "aria-hidden": "true" }), max = Math.max.apply(null, v.concat(1));
+    var d = v.map(function (x, i) { return (i ? "L" : "M") + (i / Math.max(1, v.length - 1) * 200).toFixed(1) + " " + (37 - num(x) / max * 33).toFixed(1); }).join("");
+    svg.appendChild(sv("path", { d: d + "L200 40L0 40Z", fill: farg, opacity: .14 })); svg.appendChild(sv("path", { d: d, fill: "none", stroke: farg, "stroke-width": 1.8, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" })); return svg;
+  }
+  /** One card: o = {v, l, sma: [[value, label]], text, status: [class, text], linje: values}. */
+  function rumKort(id, till, sida, o) {
+    var namn = TABS.filter(function (x) { return x[0] === id; })[0][1], farg = { as: "--s1", tf: "--s2", ovr: "--s4", kod: "--s4", vagar: "--s1", rapport: "--s3", gate: "--s4" }[id], b = el("button", "k-kort"); b.type = "button"; b.setAttribute("data-rum", id); b.style.setProperty("--k", css(farg));
+    b.appendChild(el("span", "k-namn", namn));
+    if (o.v !== undefined) { var h = el("span", "k-stor"); h.appendChild(el("b", null, o.v)); h.appendChild(el("span", null, o.l)); b.appendChild(h); }
+    if (o.status) b.appendChild(el("span", "status " + o.status[0], o.status[1]));
+    if (o.text) b.appendChild(el("span", "k-text", o.text));
+    if (o.linje && o.linje.length > 1) b.appendChild(gnist(o.linje, css(farg)));
+    if (o.sma) { var s = el("span", "k-sma"); o.sma.forEach(function (x) { var y = el("span"); y.appendChild(el("b", null, x[0])); y.appendChild(document.createTextNode(" " + x[1])); s.appendChild(y); }); b.appendChild(s); }
+    b.addEventListener("click", function () { setTab(id, b); });
+    return { id: id, namn: namn, till: till, sida: sida, farg: css(farg), serie: o.linje, el: b };
+  }
+  /** Every station with what it has to say now, in the order they stand: the left side, then the right. */
+  function rummen() {
+    var d = data || {}, E = d.envs || {}, ut = [], as = E.as || {}, tf = E.tf || {}, ov = E.ovr || {}, g = as.growth || {}, m = as.money, c = as.coach || {}, v, r;
+    // the day that is not over yet would look like a fall
+    var idag = new Date(d.at || Date.now()).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
+    var dau = function (e) { return (((e || {}).growth || {}).daily || []).filter(function (x) { return x.d < idag; }).slice(-30).map(function (x) { return sum(x.dau); }); }, tal = function (o) { return o ? f0(sum(o)) : "–"; };
+    ut.push(rumKort("as", ["iphone", "appstore"], "v", { v: tal(g.active_1d), l: "aktiva senaste dygnet", linje: dau(as), status: num(c.stuck) ? ["warn", "Coachjobb som fastnat: " + f0(c.stuck)] : null,
+      sma: [[m ? tal(m.active) : "–", "betalar"], [m ? tal(m.trial) : "–", "i gratisveckan"], [tal(g.new_7d), "nya på 7 dagar"]] }));
+    if (E.kod) { var ko = E.kod.outcome || {}; ut.push(rumKort("kod", ["appstore"], "v", { v: f0(E.kod.in_code), l: "i kodperiod nu", sma: [[f0(ko.paying), "betalar efter koden"], [f0(ko.ended), "koden slut"]] })); }
+    v = (((d.vagar || {}).spans || []).filter(function (s) { return num(s.weeks) === 4; })[0] || {}).all;
+    ut.push(rumKort("vagar", ["vagar"], "v", !d.vagar ? { text: "Kunde inte hämtas just nu." } : !d.vagar.open && !(v && (v.visits === null || num(v.visits))) ? { text: "Räkningen börjar när fler löpare har sagt ja." }
+      : { v: v && v.visits !== null ? f0(v.visits) : "Färre än 100", l: "besök på 4 veckor", sma: ((v && v.pages) || []).filter(function (x) { return x.p !== "ovrigt"; }).slice(0, 2).map(function (x) { return [few(x.n), pg(x.p)]; }) }));
+    r = (d.reports || [])[0];
+    ut.push(rumKort("rapport", ["j-dagsrapport"], "h", !d.reports ? { text: "Kunde inte hämtas just nu." } : !r ? { text: "Den första sparas nästa morgon kl 07." } : { status: ["", "Dygnet " + short(r.day)], text: r.analysis || "Ingen analys den dagen." }));
+    ut.push(rumKort("gate", ["grind"], "h", gateKort(d.gate)));
+    ut.push(rumKort("tf", ["testflight"], "h", { v: tal((tf.growth || {}).active_7d), l: "aktiva på 7 dagar", linje: dau(tf), sma: [[tal((tf.growth || {}).new_7d), "nya på 7 dagar"]] }));
+    ut.push(rumKort("ovr", ["appreview"], "h", { v: tal((ov.growth || {}).accounts), l: "från granskning och okänt bygge" }));
+    return ut;
+  }
+  function gateKort(g) {
+    if (!g) return { text: "Kunde inte hämtas just nu." };
+    var runs = g.runs || [], r = runs.filter(function (x) { return x.status === "running" && !stale(x); })[0] || runs[0]; if (!r) return { text: "Inga körningar rapporterade än." };
+    var st = stale(r) ? "lost" : r.status, s = GSTATUS[st] || [st, ""], ton = { ok: "ok", bad: "bad", warn: "warn", run: "run" }[s[1]] || "";
+    return { status: [ton, s[0] + (st === "running" && r.step ? ": " + stepLabel(r.step) : st === "failed" && r.failed_step ? " i " + stepLabel(r.failed_step) : "")], text: (r.branch || "–") + ", " + (st === "running" ? "startade " : "") + when(st === "lost" ? r.beat_at : r.ended_at && st !== "running" ? r.ended_at : r.started_at) };
+  }
 
   /** A section: its heading, then its own grid (so dense packing never pulls a card above its heading). */
   function section(title, tag) {
@@ -238,13 +286,22 @@
 
   // ---- the panels
   function render() {
-    var root = $("board");
+    var root = $("board"), y = scrollY;
     while (root.firstChild) root.removeChild(root.firstChild);
-    board = el("div", "grid"); root.appendChild(board);
     var d = data || {}, envs = d.envs || {};
     $("asof").textContent = d.at ? "Uppdaterad " + new Date(d.at).toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short" }) : "";
-    if (tab === "kod" && !envs.kod) tab = "as";
-    drawTabs();
+    if (tab === "kod" && !envs.kod) tab = "setup";
+    if (tab === "setup") { setupTab(y); return vaxla(root); }
+    rumTopp(root); rum(d, envs); if (scrollY !== y) scrollTo(0, y); vaxla(root);
+  }
+  /** The view just opened grows out of the card that was pressed; the map comes back from a little closer. */
+  function vaxla(root) {
+    var v = vaxlar; vaxlar = null; if (!v || !root.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.style.transformOrigin = v.x + "px " + (v.y - 50) + "px";
+    root.animate([{ opacity: 0, transform: tab === "setup" ? "scale(1.05)" : "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }
+  function rum(d, envs) {
+    board = el("div", "grid"); $("board").appendChild(board);
     if (tab === "rapport") return reportTab(d.reports);
     if (tab === "vagar") return vagarTab(d.vagar);
     if (tab === "gate") { gateTab(d.gate); return gatePollSoon(); }
@@ -405,16 +462,16 @@
       if (r.lost > 0) { var d = sv("text", { x: W, y: y + 13, "text-anchor": "end" }); d.textContent = ca + "−" + f0(r.lost); svg.appendChild(d); }
     });
     c.appendChild(svg);
-    note(c, "Startat Mila Coach: gratisvecka " + f0(n("trial")) + ", betalt direkt " + f0(n("paid")) + ", kod " + f0(n("code")) + "."
+    note(c, "Startat Mila Coach: första veckan utan köp " + f0(n("week")) + ", gratisvecka i App Store " + f0(n("trial")) + ", betalt direkt " + f0(n("paid")) + ", kod " + f0(n("code")) + "."
       + (num(t.started_early) ? " Därtill " + f0(t.started_early) + " som startat utan att komma till erbjudandet i introduktionen." : ""));
     var after = function (label, k) { var of = num(t[k + "_of"]); return [label, of ? f0(t[k]) + " av " + f0(of) : { t: "för tidigt", cls: "empty" }, of ? pct(num(t[k]) / of) : ""]; };
     // an account with a code is never counted in the payment (dash_tratt), so on Kod's tab the row could only ever say "för tidigt"
-    table(c, ["Efter starten", "Konton", "Andel"], [after("Tillbaka dag 2", "back_d2"), after("Tillbaka dag 7", "back_d7")].concat(tab === "kod" ? [] : [after("Betalat efter gratisveckan", "converted")]));
+    table(c, ["Efter starten", "Konton", "Andel"], [after("Tillbaka dag 2", "back_d2"), after("Tillbaka dag 7", "back_d7")].concat(tab === "kod" ? [] : [after("Betalat efter första veckan eller gratisveckan", "converted")]));
     var det = el("details", "more"); det.appendChild(el("summary", null, "Så räknas det"));
     note(det, "Bara konton som skapats de senaste 30 dagarna. Varje konto räknas en gång per steg, fram till det steg det kommit längst. Ett steg räknas när skärmen visas, inte när löparen svarat. Procenten är av nya konton, och siffran med minus är hur många som föll bort sedan steget före.");
     note(det, "Den som gått förbi ett steg räknas dit också: den som löst in en kod ser aldrig erbjudandet, och den som inte godkänner coachen går direkt till erbjudandet utan frågor och plan. Utan att godkänna coachen har " + f0(t.declined) + " konton gått vidare.");
     note(det, "Coachen läser är den nya vägen, där löparen skrev före kontot. Om dig är samma steg på den äldre vägen, efter kontot.");
-    note(det, "Dag 1 är dagen då introduktionen kom till väntan på första veckan, eller dagen då coachen godkändes om det var senare. Dag 2 och dag 7 räknas bara för dem vars dag har gått, och betalningen från åtta dagar efter att gratisveckan började. Konton med kod räknas inte i betalningen.");
+    note(det, "Dag 1 är dagen då introduktionen kom till väntan på första veckan, eller dagen då coachen godkändes om det var senare. Dag 2 och dag 7 räknas bara för dem vars dag har gått, och betalningen från åtta dagar efter att första veckan eller gratisveckan började. Konton med kod räknas inte i betalningen.");
     note(det, "På den äldre vägen kom Apple Hälsa och klockor efter kontot: " + f0(t.old_health) + " konton nådde Apple Hälsa och " + f0(t.old_sources) + " klockorna. En ny installation tar dem före kontot, och de räknas då utan konto i Morgonrapporten.");
     if (t.deleted) note(det, "Raderade konton räknas med i staplarna" + (num(gone.accounts) >= 3 ? " (" + f0(gone.accounts) + " av de nya)" : "") + ", men inte i tabellen. För dem finns bara antal per steg, så siffrorna är ungefärliga när de är med." + (num(gone.code_unknown) ? " Ett raderat konto med kod räknas som startat bara när det går att se att det kom till väntan på första veckan." : ""));
     note(det, "Installationer syns bara i App Store Connect.");
@@ -438,7 +495,7 @@
     note(a, "Räknar bara konton som startat gratisvecka eller prenumeration den dagen eller tidigare, även om den sedan gått ut. Det löparen gör före betalväggen räknas inte; siffran är samma regel som Aktiva 1 d ovan." + (g.active_from ? " Dagarna före " + g.active_from + " är minst så många." : ""));
     var co = card("Land", "App Store-land, minst 3 per land", 1);
     co.appendChild(hbars((g.countries || []).map(function (x) { return { label: nm(x.c), value: x.n }; }), { label: "Konton per land", lw: 80, color: tabColor(tab) }));
-    note(co, "Landet från App Store-kontot vid senaste samtycket, för den här flikens konton. Länder med färre än 3 konton här ligger i Övriga, som bara visas när de är minst 3.");
+    note(co, "Landet från App Store-kontot vid senaste samtycket, bara de konton som visas här. Länder med färre än 3 konton här ligger i Övriga, som bara visas när de är minst 3.");
     trattCard(tratt);
     var k = card("Kohorter", "tillbaka dag 1, 7 och 30", 1), rows = (g.cohorts || []).slice().reverse().map(function (x) {
       var cell = function (v) { if (!has(v)) return { t: "–" }; var p = ratio(v, x.n); return { t: pct(p), cls: "heat", bg: "color-mix(in srgb, " + tabColor(tab) + " " + Math.round((p || 0) * 70) + "%, transparent)" }; };
@@ -475,7 +532,7 @@
   }
 
   function aiPanels(ai, est, runner, common, reports) {
-    var c = card("AI-kostnad", "flikens löpare, uppskattning", 2);
+    var c = card("AI-kostnad", "löparna här, uppskattning", 2);
     if (!ai) return missing(c);
     est = est || {}; runner = runner || null;
     var cap = num(((common || {}).ai || {}).cap);
@@ -497,7 +554,7 @@
       k.appendChild(chart(hist.map(function (x) { return x.day; }), [{ label: "USD", color: tabColor(tab), values: hist.map(function (x) { return num((((x.numbers || {}).aiCost || {})[key] || {}).total); }) }],
         { fmt: function (v, axis) { return axis ? "$" + f1(v) : usd(v); }, label: "AI-kostnad per dygn" }));
     } else k.appendChild(el("p", "empty", "Ingen sparad rapport än."));
-    note(k, "Flikens löpare, per inloggning, admin- och granskarkonton inte med. Kostnad per anropstyp, cache och batch saknar löpare: se Gemensamt.");
+    note(k, "Löparna här, per inloggning, admin- och granskarkonton inte med. Kostnad per anropstyp, cache och batch saknar löpare: se Gemensamt.");
   }
 
   function coachPanels(co) {
@@ -543,7 +600,7 @@
   }
 
   function racesPanel(r) {
-    var c = card("Lopp", "flikens löpare", 1);
+    var c = card("Lopp", "löparna här", 1);
     if (!r) return missing(c);
     tiles(c, [{ v: f0(r.user_races), l: "Lopp i löparnas planer", d: "från registret " + f0(r.user_races_register) }, { v: f0(r.results_30d), l: "Resultat hämtade, 30 d", d: "totalt " + f0(r.results) }]);
     note(c, "Registret och upptäckten har inga löpare bakom: se Gemensamt.");
@@ -823,7 +880,7 @@
       path.addEventListener("pointerleave", hideTip); svg.appendChild(path);
     });
     cols.forEach(function (c, j) { Object.keys(c).forEach(function (k) {
-      var n = c[k]; svg.appendChild(sv("rect", { x: n.x, y: n.y, width: bar, height: n.h, rx: 2, fill: css(k === "ovrigt" ? "--s4" : "--s1") }));
+      var n = c[k]; svg.appendChild(sv("rect", { x: n.x, y: n.y, width: bar, height: n.h, rx: 2, fill: css(k === "ovrigt" ? "--gra" : "--s1") }));
       var t = sv("text", { x: n.x + bar + 4, y: n.y + Math.min(n.h / 2 + 4, 11) }); t.textContent = (j ? pg(k) : ENTRY[k] || k) + " " + f0(n.n) + (n.end ? " · slut " + f0(n.end) : ""); t.style.fill = css("--ink"); svg.appendChild(t);
     }); });
     // narrower than the names need: scrolled sideways, never squeezed
@@ -894,6 +951,29 @@
     }).then(done, function () { done(); gatePollSoon(); });
   }
 
+  // The map (#654): everything Mila is made of, asked for when it is shown (dashboard?setup=1) and again when it is older than a tick; its
+  // texts are the server's, never this file's (setup.js draws). The stations stand round it also while it is on its way, or cannot come.
+  // An answer that is kept while a new one fails says how old it is (setup.js). `y`: where the page stood; an emptied page loses it.
+  var setupSvar = null, setupAt = 0, setupBusy = false, setupFel = false, setupKom = 0;
+  function setupTab(y) {
+    if (y === undefined) y = scrollY;
+    var b = $("board"), h = el("div"), envs = (data || {}).envs || {}, live = ["as", "tf", "ovr", "kod"].filter(function (k) { return envs[k] && !envs[k].small; }); b.textContent = ""; b.appendChild(h);
+    // one part that did not come makes the sum unknown, never lower
+    var anrop = live.length && live.every(function (k) { return envs[k].ai; }) ? live.reduce(function (a, k) { return a + num(envs[k].ai.calls_24h); }, 0) : null;
+    MilaSetup.draw(h, setupSvar, { rum: rummen(), fel: setupFel, kom: setupKom, puls: anrop === null ? "" : f0(anrop) + " anrop senaste dygnet", text: setupFel ? "Kartan kunde inte hämtas. Ett nytt försök görs om en stund." : "Hämtar kartan …" });
+    if (scrollY !== y) scrollTo(0, y);
+    if (!setupBusy && Date.now() - setupAt > (setupFel ? 15e3 : TICK - 5e3)) setupLoad();
+  }
+  function setupLoad() {
+    setupBusy = true; setupAt = Date.now();
+    var klar = function (j) { setupBusy = false; setupFel = !(j && j.setup); if (j && j.setup) { setupSvar = j; setupKom = Date.now(); } if (tab === "setup" && data) setupTab(); };
+    if (DEMO) return klar(data);
+    S.fresh(false).then(function (x) {
+      if (!x.ok) return null;
+      return fetch(FN + "?setup=1", { headers: { Authorization: "Bearer " + x.t, apikey: ANON }, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(klar, function () { klar(null); });
+  }
+
   // ---- sign-in (Supabase Auth's e-mail OTP; no account is created from here) and the session (session.js)
   var S = MilaDashSession({ url: SUPABASE, anon: ANON, fetch: function (u, i) { return fetch(u, i); }, locks: navigator.locks });
   var TICK = 120e3, RETRY = [15e3, 30e3, 60e3, 120e3], fails = 0;
@@ -903,7 +983,7 @@
   function offline(on) { $("offline").hidden = !on; }
   function stopTimers() { clearInterval(timer); clearTimeout(retryT); timer = retryT = null; }
   function showLogin(msg) {
-    stopTimers(); offline(false); data = null; $("app").hidden = true; $("login").hidden = false; $("f-mail").hidden = false; $("f-code").hidden = true;
+    stopTimers(); offline(false); data = null; setupSvar = null; setupAt = 0; $("app").hidden = true; $("login").hidden = false; $("f-mail").hidden = false; $("f-code").hidden = true;
     $("msg1").textContent = msg || ""; $("mail").focus();
   }
   // a refresh that did not give a token: Supabase said no (or 30 days passed) → the login; no network → quiet retries
@@ -981,6 +1061,5 @@
   addEventListener("storage", function (ev) { if (ev.key === S.DEVICE && ev.newValue === null && !$("app").hidden && !DEMO) { S.forget(); showLogin("Utloggad."); } });
   var resizeT;
   addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (data) render(); }, 200); });
-  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (data) render(); });
   if (DEMO || S.resumable()) start(); else showLogin("");
 })();

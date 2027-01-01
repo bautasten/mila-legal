@@ -252,6 +252,13 @@
     b.addEventListener("click", function () { setTab(id, b); });
     return { id: id, namn: namn, till: till, sida: sida, farg: css(farg), serie: o.linje, el: b };
   }
+  /** Produktion's free periods now, told apart: { week, code }. dash_money's trial counts both. Under KOD_MIN code accounts they are still
+   *  in Produktion (envs.kod.in_prod) and come off here; from there on the server has already moved them to Kod. Every code gives a free
+   *  period today; one with a price would count as paying and must then be told apart in dash_money instead. */
+  function gratisNu(m) {
+    var kod = (((data || {}).envs) || {}).kod || {}, alla = sum(m.trial), code = kod.in_prod ? Math.min(alla, num(kod.in_code)) : 0;
+    return { week: alla - code, code: code };
+  }
   /** Every station with what it has to say now, in the order they stand: the left side, then the right. */
   function rummen() {
     var d = data || {}, E = d.envs || {}, ut = [], as = E.as || {}, tf = E.tf || {}, ov = E.ovr || {}, g = as.growth || {}, m = as.money, c = as.coach || {}, v, r;
@@ -259,7 +266,7 @@
     var idag = new Date(d.at || Date.now()).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
     var dau = function (e) { return (((e || {}).growth || {}).daily || []).filter(function (x) { return x.d < idag; }).slice(-30).map(function (x) { return sum(x.dau); }); }, tal = function (o) { return o ? f0(sum(o)) : "–"; };
     ut.push(rumKort("as", ["iphone", "appstore"], "v", { v: tal(g.active_1d), l: "aktiva senaste dygnet", linje: dau(as), status: num(c.stuck) ? ["warn", "Coachjobb som fastnat: " + f0(c.stuck)] : null,
-      sma: [[m ? tal(m.active) : "–", "betalar"], [m ? tal(m.trial) : "–", "i gratisveckan"], [tal(g.new_7d), "nya på 7 dagar"]] }));
+      sma: [[m ? tal(m.active) : "–", "betalar"], [m ? f0(gratisNu(m).week) : "–", "i gratisveckan"], [tal(g.new_7d), "nya på 7 dagar"]] }));
     if (E.kod) { var ko = E.kod.outcome || {}; ut.push(rumKort("kod", ["appstore"], "v", { v: f0(E.kod.in_code), l: "i kodperiod nu", sma: [[f0(ko.paying), "betalar efter koden"], [f0(ko.ended), "koden slut"]] })); }
     v = (((d.vagar || {}).spans || []).filter(function (s) { return num(s.weeks) === 4; })[0] || {}).all;
     ut.push(rumKort("vagar", ["vagar"], "v", !d.vagar ? { text: "Kunde inte hämtas just nu." } : !d.vagar.open && !(v && (v.visits === null || num(v.visits))) ? { text: "Räkningen börjar när fler löpare har sagt ja." }
@@ -512,9 +519,10 @@
     est = est || {};
     var via = ((((data || {}).envs || {}).as) || {}).via_code;
     var conv = ratio(m.cohort_converted, m.cohort_trials);
-    tiles(c, [{ v: f0(sum(m.active)), l: sandbox ? "Betalande (sandlåda)" : code ? "Kod med pris" : "Betalande nu", d: tab === "as" && num(via) > 0 ? "varav via kod " + f0(via) : "" }, { v: f0(sum(m.trial)), l: code ? "Gratis kod" : "I gratisveckan" },
+    var fri = tab === "as" ? gratisNu(m) : { week: sum(m.trial), code: 0 };
+    tiles(c, [{ v: f0(sum(m.active)), l: sandbox ? "Betalande (sandlåda)" : code ? "Kod med pris" : "Betalande nu", d: tab === "as" && num(via) > 0 ? "varav via kod " + f0(via) : "" }, { v: f0(fri.week), l: code ? "Gratis kod" : "I gratisveckan" }].concat(fri.code ? [{ v: f0(fri.code), l: "Gratis med kod" }] : []).concat([
       { v: sandbox || code ? "–" : kr(est.mrr_sek), l: "MRR (uppsk., netto)", d: sandbox ? "sandlådan ger inga pengar" : code ? "kodens pris sparas inte" : "ARR " + kr(est.arr_sek) }, { v: code ? "–" : pct(conv), l: "Gratisvecka → betalt", d: f0(m.cohort_converted) + " av " + f0(m.cohort_trials) },
-      { v: f0(m.ended_30d), l: "Avslutade, 30 d" }, { v: f0(m.refunded_30d), l: "Återbetalda, 30 d" }, { v: f0(m.retry), l: "Betalningsproblem nu", d: "grace eller nytt försök" }]);
+      { v: f0(m.ended_30d), l: "Avslutade, 30 d" }, { v: f0(m.refunded_30d), l: "Återbetalda, 30 d" }, { v: f0(m.retry), l: "Betalningsproblem nu", d: "grace eller nytt försök" }]));
     var plans = m.by_plan || {}, pl = [["monthly", "Månad"], ["yearly", "År (och år betalt per månad)"], ["other", "Annan"]].map(function (p) {
       return { label: p[1], value: ENVS.reduce(function (a, e) { return a + num(plans[e[0] + ":" + p[0]]); }, 0) };
     });
